@@ -30,5 +30,10 @@ public class MainInstaller : MonoInstaller
             Container.Bind<InstrumentParameters>().FromInstance(_instrumentParameters).AsSingle();
         else
             Debug.LogError("InstrumentParameters not found!");
+
+        if (_playerSignalBus != null)
+            Container.Bind<PlayerSignalBus>().FromInstance(_playerSignalBus).AsSingle();
+        else
+            Debug.LogError("PlayerSignalBus not found!");
     }
 }

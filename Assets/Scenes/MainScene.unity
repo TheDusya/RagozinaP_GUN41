@@ -459,6 +459,7 @@ GameObject:
   m_Component:
   - component: {fileID: 874895275}
   - component: {fileID: 874895274}
+  - component: {fileID: 874895276}
   m_Layer: 0
   m_Name: Virtual Camera
   m_TagString: Untagged
@@ -521,6 +522,18 @@ Transform:
   - {fileID: 934931607}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &874895276
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 874895273}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ae2e123276ffaa419b80c57603a5fe5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &934931606
 GameObject:
   m_ObjectHideFlags: 3
@@ -730,6 +743,7 @@ GameObject:
   - component: {fileID: 1610125353}
   - component: {fileID: 1610125357}
   - component: {fileID: 1610125356}
+  - component: {fileID: 1610125362}
   m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
@@ -905,6 +919,18 @@ Transform:
   - {fileID: 6312512171011833561}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1610125362
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1610125352}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b2a04c32d4dc694dbb9f54685bc81a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &37709951428999133
 GameObject:
   m_ObjectHideFlags: 0
