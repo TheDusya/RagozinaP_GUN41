@@ -17,7 +17,7 @@ MonoBehaviour:
   _runningSpeed: 10
   _strikePower: 10
   _jumpForce: 70
-  _turningSpeed: 1
+  _turningSpeed: 5
   _turningThreshold: 0.001
   _mouseUsualDeadZone: 5
   _raycastGroundDetectionDist: 0.05

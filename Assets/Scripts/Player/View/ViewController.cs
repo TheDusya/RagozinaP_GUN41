@@ -11,8 +11,8 @@ namespace Assets.Scripts.Player
         AimingParameters _aimingParameters;
         [Inject]
         PlayerParameters _playerParameters;
-        [Inject]
         PlayerSignalBus _signalBus;
+        Rigidbody _rigidbody;
         Vector2 _prevMousePos;
         protected float _deadMouseZone;
         protected float _turningSpeed;
@@ -20,6 +20,8 @@ namespace Assets.Scripts.Player
 
         private void OnEnable()
         {
+            _signalBus = GetComponent<PlayerSignalBus>();
+            _rigidbody = GetComponent<Rigidbody>();
             _prevMousePos = Vector2.positiveInfinity;
             _layerMask = ~LayerMask.GetMask(NameConstants.LayerNames.PlayerLayer);
             _deadMouseZone = _playerParameters.MouseDeadZone;
@@ -45,7 +47,8 @@ namespace Assets.Scripts.Player
                     if (direction != Vector3.zero)
                     {
                         Quaternion targetRotation = Quaternion.LookRotation(direction);
-                        transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.fixedDeltaTime * _turningSpeed);
+                        Quaternion newRotation = Quaternion.Slerp(_rigidbody.rotation, targetRotation, Time.fixedDeltaTime * _turningSpeed);
+                        _rigidbody.MoveRotation(newRotation);
                     }
                 }
             }

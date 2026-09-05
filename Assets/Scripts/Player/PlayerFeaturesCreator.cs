@@ -7,7 +7,6 @@ namespace Assets.Scripts.Player
     [RequireComponent(typeof(PlayerSignalBus))]
     internal class PlayerFeaturesCreator : MonoBehaviour
     {
-        [Inject]
         private void OnEnable()
         {
             var animator = GetComponent<Animator>();
