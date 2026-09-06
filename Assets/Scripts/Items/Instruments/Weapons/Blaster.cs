@@ -19,10 +19,6 @@ namespace Assets.Scripts.Weapons
             }
         }
 
-        public override void Equip(Character character)
-        {
-            
-        }
         public void Reload()
         {
             _currentBulletsNum = _maxBulletsNum;

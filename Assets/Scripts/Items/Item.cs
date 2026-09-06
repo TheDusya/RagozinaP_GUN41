@@ -1,11 +1,11 @@
 ﻿using Assets.Scripts.Parameters;
-using System.Transactions;
+using System;
 using UnityEngine;
 using Zenject;
 
-namespace Assets.Scripts.Instruments
+namespace Assets.Scripts.Items
 {
-    public abstract class Instrument : MonoBehaviour
+    public abstract class Item : MonoBehaviour
     {
         [SerializeField]
         protected Transform _handle;
@@ -15,10 +15,13 @@ namespace Assets.Scripts.Instruments
         //protected AudioManager _audioManager;
 
         public Transform Handle { get => _handle; }
-        public abstract void Equip(Character wielder);
+        public void Equip(Character wielder)
+        {
+            throw new NotImplementedException();
+        }
         public void MakeSound(AudioClip clip)
         {
-            //audioManager.
+            throw new NotImplementedException();
         }
     }
 }
