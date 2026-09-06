@@ -9,12 +9,15 @@ namespace Assets.Scripts.Player
         [Inject]
         PlayerParameters _playerParameters; 
         public Instrument _currentInstrument;
+        private float _maxOil;
+        private float _oil;
 
         public override void SetParameters()
         {
             _health = _playerParameters.MaxHealth;
             _maxHealth = _playerParameters.MaxHealth;
-
+            _oil = _playerParameters.MaxOil;
+            _maxOil = _playerParameters.MaxOil;
         }
 
         public void RangedAttack()

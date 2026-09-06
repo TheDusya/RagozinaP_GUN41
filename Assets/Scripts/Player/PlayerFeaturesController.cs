@@ -4,8 +4,12 @@ using Zenject;
 namespace Assets.Scripts.Player
 {
     [RequireComponent(typeof(Animator))]
+    [RequireComponent(typeof(OilControlller))]
+    [RequireComponent(typeof(PlayerBehaviourController))]
+    [RequireComponent(typeof(PlayerMovementController))]
     [RequireComponent(typeof(PlayerSignalBus))]
-    internal class PlayerFeaturesCreator : MonoBehaviour
+    [RequireComponent(typeof(ViewController))]
+    internal class PlayerFeaturesController : MonoBehaviour
     {
         private void OnEnable()
         {

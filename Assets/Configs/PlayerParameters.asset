@@ -13,6 +13,9 @@ MonoBehaviour:
   m_Name: PlayerParameters
   m_EditorClassIdentifier: 
   _maxHealth: 100
+  _maxOil: 100
+  _oilLossPerSec: 1
+  _checkOilEveryXSec: 0.5
   _walkingSpeed: 5
   _runningSpeed: 10
   _strikePower: 10

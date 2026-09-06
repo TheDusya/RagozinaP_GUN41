@@ -9,6 +9,15 @@ namespace Assets.Scripts
         [SerializeField]
         private int _maxHealth = 100;
         public int MaxHealth { get => _maxHealth; }
+        [SerializeField]
+        private int _maxOil = 100;
+        public int MaxOil { get => _maxOil; }
+        [SerializeField]
+        private float _oilLossPerSec;
+        public float OilLossPerSec { get => _oilLossPerSec; }
+        [SerializeField]
+        private float _checkOilEveryXSec;
+        public float CheckOilEveryXSec { get => _checkOilEveryXSec; }
 
         [SerializeField]
         private float _walkingSpeed = 5;
