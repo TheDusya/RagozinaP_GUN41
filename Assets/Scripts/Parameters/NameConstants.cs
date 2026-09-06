@@ -7,6 +7,8 @@
             public const string PlayerLayer = "Player";
             public const string GroundLayer = "Ground";
             public const string SceneryLayer = "Scenery";
+            public const string WallLayer = "Wall";
+            public const string PickupLayer = "Pickup";
         }
         public static class StateNames
         {

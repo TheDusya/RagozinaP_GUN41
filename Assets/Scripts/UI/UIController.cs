@@ -1,9 +1,10 @@
-﻿using TMPro;
+﻿using Assets.Scripts.Player;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using Zenject;
 
-namespace Assets.Scripts.Player
+namespace Assets.Scripts.UI
 {
     internal class UIController : MonoBehaviour
     {
