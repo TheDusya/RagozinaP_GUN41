@@ -1,6 +1,6 @@
 ﻿namespace Assets.Scripts.Items.Instruments
 {
-    internal class OilCollector : Item
+    internal class OilCollector : Instrument
     {
     }
 }

@@ -1,6 +1,6 @@
-﻿namespace Assets.Scripts.Items.Instruments
+﻿namespace Assets.Scripts.Instruments.Instruments
 {
-    internal class FishingRod : Item
+    internal class FishingRod : Instrument
     {
     }
 }

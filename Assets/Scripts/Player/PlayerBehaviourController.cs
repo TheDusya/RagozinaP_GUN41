@@ -1,4 +1,4 @@
-﻿using Assets.Scripts.Items;
+﻿using Assets.Scripts.Instruments;
 using UnityEngine;
 using Zenject;
 
@@ -8,7 +8,7 @@ namespace Assets.Scripts.Player
     {
         [Inject]
         PlayerParameters _playerParameters; 
-        public Item _currentItem;
+        public Instrument _currentItem;
         private float _maxOil;
         private float _oil;
 
@@ -27,7 +27,7 @@ namespace Assets.Scripts.Player
 
         private void EquipInstrument(GameObject instrumentPrefab)
         {
-            _currentItem = Instantiate(instrumentPrefab).GetComponent<Item>();
+            _currentItem = Instantiate(instrumentPrefab).GetComponent<Instrument>();
             if (_currentItem == null)
             {
                 Debug.LogError("Instrument Not Found!");

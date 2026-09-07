@@ -8,3 +8,5 @@ https://fonts-online.ru/fonts/wadik
 
 https://fonts-online.ru/fonts/cornerita
 
+https://sketchfab.com/3d-models/droplet-96e5e3f7c8e24e71b046478906507486
+
