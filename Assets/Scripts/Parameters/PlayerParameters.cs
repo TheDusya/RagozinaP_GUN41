@@ -59,6 +59,10 @@ namespace Assets.Scripts
         [SerializeField]
         private float _crouchColliderShrinkCoeff = 0.5f;
         public float CrouchColliderShrinkCoeff { get => _crouchColliderShrinkCoeff; }
+        [Header("Game parameters")]
+        [SerializeField]
+        private int _inventorySize = 16;
+        public int InventorySize { get => _inventorySize; }
 
     }
 }

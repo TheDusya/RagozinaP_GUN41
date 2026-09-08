@@ -1,10 +1,11 @@
-﻿using System.Collections.Generic;
+﻿using Assets.Scripts.Utilities;
+using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
 namespace Assets.Scripts
 {
-    public abstract class ObjectPool<T> where T : Component
+    public class ObjectPool<T> where T : Component
     {
         int _poolSize;
         Queue<T> _poolQueue;
