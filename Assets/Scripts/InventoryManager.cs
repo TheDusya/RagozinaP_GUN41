@@ -40,10 +40,5 @@ namespace Assets.Scripts
             ItemList.Add(new InventoryItem { Item = newItem, Num = 1 });
             return true;
         }
-
-        public bool Eq()
-        {
-
-        }
     }
 }
