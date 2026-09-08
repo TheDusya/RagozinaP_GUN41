@@ -1,6 +1,23 @@
-﻿namespace Assets.Scripts.Items.Pickups
+﻿using Assets.Scripts.Items.Utilities;
+using Assets.Scripts.Parameters;
+using Assets.Scripts.Player;
+using Zenject;
+
+namespace Assets.Scripts.Items.Pickups
 {
-    internal class Droplet
+    public class Droplet : IPickable
     {
+        public Item Item => null; //we don't need it for now
+        private float _healingPower;
+
+        [Inject]
+        public void Inject(GameParameters gameParameters)
+        {
+            _healingPower = gameParameters.DropletOilHeal;
+        }
+        public void Pick(Character character)
+        {
+            character.Fuel(_healingPower);
+        }
     }
 }

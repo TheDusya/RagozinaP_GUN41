@@ -1,4 +1,5 @@
 ﻿using Assets.Scripts.Items.Utilities;
+using Assets.Scripts.Parameters;
 using UnityEngine;
 using Zenject;
 
@@ -6,23 +7,19 @@ namespace Assets.Scripts.Player
 {
     public class PlayerBehaviourController : Character
     {
-        [Inject]
-        PlayerParameters _playerParameters; 
+        private OilTank _oilTank;
         public Instrument _currentItem;
-        private float _maxOil;
-        private float _oil;
 
-        public override void SetParameters()
+        [Inject]
+        private void Inject(PlayerParameters _playerParameters, UIManager _UIManager)
         {
-            _health = _playerParameters.MaxHealth;
-            _maxHealth = _playerParameters.MaxHealth;
-            _oil = _playerParameters.MaxOil;
-            _maxOil = _playerParameters.MaxOil;
+            _oilTank = new OilTank(_UIManager.OilBar, _playerParameters.MaxOil, _playerParameters.OilLossPerSec, _playerParameters.CheckOilEveryXSec);
         }
 
-        public void RangedAttack()
+        private void Update()
         {
-
+            if (!_oilTank.TryTick())
+                Die();
         }
 
         private void EquipInstrument(GameObject instrumentPrefab)
@@ -71,5 +68,6 @@ namespace Assets.Scripts.Player
         {
             DisableInstrument();
         }
+        public override void Fuel(float healingPower) => _oilTank.Fuel(healingPower);
     }
 }

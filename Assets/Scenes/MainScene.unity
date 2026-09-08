@@ -2365,6 +2365,51 @@ MonoBehaviour:
   CameraRadius: 0.2
   DampingIntoCollision: 0
   DampingFromCollision: 2
+--- !u!1 &935232025
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 935232026}
+  - component: {fileID: 935232028}
+  m_Layer: 0
+  m_Name: GameManagers
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &935232026
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 935232025}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &935232028
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 935232025}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a54ff1f854036e84c8aac6e8aa6638ec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _oilBbar: {fileID: 1952505033}
 --- !u!1 &976781866
 GameObject:
   m_ObjectHideFlags: 0
@@ -3828,9 +3873,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _aimingParameters: {fileID: 11400000, guid: e6750f97438979b45b5a6146fee19e5e, type: 2}
+  _gameParameters: {fileID: 11400000, guid: 8972c57295b61124b9351714a2c26514, type: 2}
   _playerParameters: {fileID: 11400000, guid: 1bfb68892c236e0498548943360308fb, type: 2}
-  _instrumentParameters: {fileID: 11400000, guid: fbe47182bc518554fafb537d19f127c9, type: 2}
   _playerSignalBus: {fileID: 1610125356}
+  _UIManager: {fileID: 935232028}
 --- !u!114 &1361493110
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5298,6 +5344,10 @@ PrefabInstance:
       propertyPath: _bar
       value: 
       objectReference: {fileID: 1952505033}
+    - target: {fileID: 1277483661894186592, guid: 287b59a5d6c5ea94a9a3a52735908945, type: 3}
+      propertyPath: OilBar
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 2434952655634505032, guid: 287b59a5d6c5ea94a9a3a52735908945, type: 3}
       propertyPath: m_Name
       value: Player
@@ -5352,6 +5402,7 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 1361493111}
+  - {fileID: 935232026}
   - {fileID: 329044850}
   - {fileID: 874895275}
   - {fileID: 163021864}

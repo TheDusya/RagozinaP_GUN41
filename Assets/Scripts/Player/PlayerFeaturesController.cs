@@ -4,7 +4,7 @@ using Zenject;
 namespace Assets.Scripts.Player
 {
     [RequireComponent(typeof(Animator))]
-    [RequireComponent(typeof(OilControlller))]
+    [RequireComponent(typeof(OilTank))]
     [RequireComponent(typeof(PlayerBehaviourController))]
     [RequireComponent(typeof(PlayerMovementController))]
     [RequireComponent(typeof(PlayerSignalBus))]

@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb833200987e579429ea752ca4fd7e92, type: 3}
+  m_Name: Stone
+  m_EditorClassIdentifier: 
+  _itemType: 0
+  _name: Stone
+  _description: The iron content in the rocks on this planet is very high. If only
+    you could find a way to smelt it!
+  _sprite: {fileID: 21300000, guid: 99cae23958994d94a915d684bd3c606f, type: 3}
+  _isStackable: 1
+  _isEquippable: 1
+  _isUsableInCraft: 0

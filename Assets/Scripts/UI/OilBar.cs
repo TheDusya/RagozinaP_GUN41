@@ -4,7 +4,7 @@ using System;
 
 namespace Assets.Scripts.UI
 {
-    internal class OilBar : Bar
+    public class OilBar : Bar
     {
         [Inject]
         PlayerParameters _playerParameters;

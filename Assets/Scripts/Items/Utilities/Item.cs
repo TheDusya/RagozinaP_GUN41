@@ -1,18 +1,32 @@
-﻿using UnityEngine.UI;
+﻿using UnityEngine;
+using UnityEngine.UIElements;
 
 namespace Assets.Scripts.Items.Utilities
 {
-    public readonly struct Item
+    [CreateAssetMenu(fileName = "Items")]
+    public class Item : ScriptableObject
     {
-        public readonly ItemType ItemType;
-        public readonly string Name;
-        public readonly string Description;
-        //public readonly ObjectPool objectPool;
-
-        public readonly Image Sprite;
-        public readonly bool IsStackable;
-        public readonly bool IsEquippable;
-        public readonly bool IsUsableInCraft;
+        [SerializeField] 
+        private ItemType _itemType;
+        public ItemType ItemType => _itemType;
+        [SerializeField] 
+        private string _name;
+        public string Name => _name;
+        [SerializeField] 
+        private string _description;
+        public string Description => _description;
+        [SerializeField] 
+        private Sprite _sprite;
+        public Sprite Sprite => _sprite;
+        [SerializeField] 
+        private bool _isStackable;
+        public bool IsStackable => _isStackable;
+        [SerializeField] 
+        private bool _isEquippable;
+        public bool IsEquippable => _isEquippable;
+        [SerializeField]
+        private bool _isUsableInCraft;
+        public bool IsUsableInCraft => _isUsableInCraft;
 
         public bool IsEqual(Item other) => other.ItemType == ItemType;
     }
