@@ -13,6 +13,5 @@ namespace Assets.Scripts
         public float Speed { get; protected set; }
         public abstract void Die();
         public abstract void TakeDamage(float damage);
-        public abstract void AddFuel(float healingPower);
     }
 }

@@ -5,7 +5,7 @@ using Zenject;
 
 namespace Assets.Scripts.Player
 {
-    public class OilController : MonoBehaviour
+    public class PlayerOilController : MonoBehaviour
     {
         PlayerSignalBus _signalBus;
         float _oil;

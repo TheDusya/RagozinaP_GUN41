@@ -1,7 +1,5 @@
 ﻿using Assets.Scripts.Player;
-using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 using Zenject;
 
 namespace Assets.Scripts.UI
@@ -10,21 +8,26 @@ namespace Assets.Scripts.UI
     {
         [SerializeField]
         private OilBar _oilBar;
-        [Inject]
+        [SerializeField]
+        private GameObject _inventoryWindow;
+        [SerializeField]
+        private GameObject _craftWindow;
+        [SerializeField]
+        private GameObject _pauseWindow;
+
         PlayerSignalBus _playerSignalBus;
-        [Inject]
-        PlayerParameters _playerParameters;
         float _curHealth;
         float _maxHealth;
 
         [Inject]
-        private void Inject()
+        private void Inject(PlayerParameters playerParameters, PlayerSignalBus playerSignalBus)
         {
-            _maxHealth = _playerParameters.MaxHealth;
-            _curHealth = _playerParameters.MaxHealth;
-            _playerSignalBus.AddFuel += AddFuel;
-            _playerSignalBus.TakeDamage += TakeDamage;
-            _playerSignalBus.FuelTick += UpdateFuel;
+            _playerSignalBus = playerSignalBus;
+            _maxHealth = playerParameters.MaxHealth;
+            _curHealth = playerParameters.MaxHealth;
+            playerSignalBus.AddFuel += AddFuel;
+            playerSignalBus.TakeDamage += TakeDamage;
+            playerSignalBus.FuelTick += UpdateFuel;
         }
 
         public void UpdateFuel(float newHealth) => _oilBar.Set(newHealth);
@@ -38,6 +41,9 @@ namespace Assets.Scripts.UI
             _curHealth = Mathf.Max(_curHealth - amount, 0);
             UpdateFuel(_curHealth);
         }
+
+        public void OnOpenInventory() => _inventoryWindow.SetActive(true);
+        public void OnCloseInventory() =>_inventoryWindow.SetActive(false);
 
         public void OnDestroy()
         {

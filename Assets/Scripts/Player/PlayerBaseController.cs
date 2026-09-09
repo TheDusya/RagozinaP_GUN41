@@ -5,7 +5,7 @@ using Zenject;
 
 namespace Assets.Scripts.Player
 {
-    public class PlayerBehaviourController : Character
+    public class PlayerBaseController : Character
     {
         private Instrument _currentItem;
         private PlayerSignalBus _signalBus;
@@ -20,6 +20,8 @@ namespace Assets.Scripts.Player
         {
             _signalBus.Die += Die;
         }
+
+        public void Obtain(Item item) => _signalBus.OnObtain(item);
 
         private void EquipInstrument(GameObject instrumentPrefab)
         {
@@ -51,7 +53,7 @@ namespace Assets.Scripts.Player
         }
 
         public override void TakeDamage(float damage) => _signalBus.OnTakeDamage(damage);
-        public override void AddFuel(float healingPower) => _signalBus.OnAddFuel(healingPower);
+        public void AddFuel(float healingPower) => _signalBus.OnAddFuel(healingPower);
         public override void Die()
         {
             throw new System.NotImplementedException();

@@ -3,15 +3,10 @@ using UnityEngine;
 
 namespace Assets.Scripts.Items.Pickups
 {
-    internal class StoneAsPickup : MonoBehaviour, IPickable
+    internal class StoneAsPickup : InventoryPickup
     {
         [SerializeField]
         private Item _item;
-        public Item Item => _item;
-
-        public void Pick(Character character)
-        {
-            throw new System.NotImplementedException();
-        }
+        public override Item Item => _item;
     }
 }
