@@ -14,8 +14,6 @@ public class MainInstaller : MonoInstaller
     PlayerParameters _playerParameters;
     [SerializeField]
     PlayerSignalBus _playerSignalBus;
-    [SerializeField]
-    UIManager _UIManager;
     public override void InstallBindings()
     {
         if (_aimingParameters != null)
@@ -37,10 +35,5 @@ public class MainInstaller : MonoInstaller
             Container.Bind<PlayerSignalBus>().FromInstance(_playerSignalBus).AsSingle();
         else
             Debug.LogError("PlayerSignalBus not found!");
-
-        if (_UIManager != null)
-            Container.Bind<UIManager>().FromInstance(_UIManager).AsSingle();
-        else
-            Debug.LogError("UI manager not found!");
     }
 }

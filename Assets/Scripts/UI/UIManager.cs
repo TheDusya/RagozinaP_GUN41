@@ -1,0 +1,50 @@
+﻿using Assets.Scripts.Player;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+using Zenject;
+
+namespace Assets.Scripts.UI
+{
+    internal class UIManager : MonoBehaviour
+    {
+        [SerializeField]
+        private OilBar _oilBar;
+        [Inject]
+        PlayerSignalBus _playerSignalBus;
+        [Inject]
+        PlayerParameters _playerParameters;
+        float _curHealth;
+        float _maxHealth;
+
+        [Inject]
+        private void Inject()
+        {
+            _maxHealth = _playerParameters.MaxHealth;
+            _curHealth = _playerParameters.MaxHealth;
+            _playerSignalBus.AddFuel += AddFuel;
+            _playerSignalBus.TakeDamage += TakeDamage;
+            _playerSignalBus.FuelTick += UpdateFuel;
+        }
+
+        public void UpdateFuel(float newHealth) => _oilBar.Set(newHealth);
+        private void AddFuel(float amount)
+        {
+            _curHealth = Mathf.Min(_curHealth + amount, _maxHealth);
+            UpdateFuel(_curHealth);
+        }
+        private void TakeDamage(float amount)
+        {
+            _curHealth = Mathf.Max(_curHealth - amount, 0);
+            UpdateFuel(_curHealth);
+        }
+
+        public void OnDestroy()
+        {
+            _playerSignalBus.AddFuel -= AddFuel;
+            _playerSignalBus.TakeDamage -= TakeDamage;
+            _playerSignalBus.FuelTick -= UpdateFuel;
+
+        }
+    }
+}

@@ -55,7 +55,6 @@ namespace Assets.Scripts
             _signalBus.Move += Move;
             _signalBus.Run += Run;
             _signalBus.Jump += Jump;
-            _signalBus.Crouch += Crouch;
         }
 
         public void FixedUpdate()
@@ -136,7 +135,6 @@ namespace Assets.Scripts
             _signalBus.Move -= Move;
             _signalBus.Run -= Run;
             _signalBus.Jump -= Jump;
-            _signalBus.Crouch -= Crouch;
         }
     }
 }

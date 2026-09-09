@@ -9,10 +9,12 @@ namespace Assets.Scripts.Player
         public event Action<MovementDirection, bool> Move;
         public event Action<bool> Jump;
         public event Action<bool> Run;
-        public event Action<bool> Crouch;
         public event Action<bool> Aim;
         public event Action<Vector2> MoveCamera;
-        public event Action<int> HealthUpdate;
+        public event Action<float> AddFuel;
+        public event Action<float> TakeDamage;
+        public event Action<float> FuelTick;
+        public event Action Die;
 
         public void OnForward(InputValue value) => Move?.Invoke(MovementDirection.Forward, value.isPressed);
 
@@ -24,15 +26,16 @@ namespace Assets.Scripts.Player
 
         public void OnRun(InputValue value) => Run?.Invoke(value.isPressed);
 
-        public void OnCrouch(InputValue value) => Crouch?.Invoke(value.isPressed);
-
         public void OnAim(InputValue value) => Aim?.Invoke(value.isPressed);
 
         public void OnMouseMove(InputValue value) => MoveCamera?.Invoke(value.Get<Vector2>());
 
         public void OnJump() => Jump?.Invoke(true);
         public void OnLand() => Jump?.Invoke(false);
-        public void OnHealthUpdate(int health) => HealthUpdate?.Invoke(health);
+        public void OnAddFuel(float amount) => AddFuel?.Invoke(amount);
+        public void OnTakeDamage(float amount) => TakeDamage?.Invoke(amount);
+        public void OnFuelTick(float current) => FuelTick?.Invoke(current);
+        public void OnDie() => Die?.Invoke();
 
     }
 }

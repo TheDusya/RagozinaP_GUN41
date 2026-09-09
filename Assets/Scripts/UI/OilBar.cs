@@ -10,9 +10,6 @@ namespace Assets.Scripts.UI
         PlayerParameters _playerParameters;
 
         private void OnEnable() => Init(_playerParameters.MaxHealth);
-        protected override void BarEnd()
-        {
-            throw new NotImplementedException();
-        }
+        protected override void BarEnd() {}
     }
 }

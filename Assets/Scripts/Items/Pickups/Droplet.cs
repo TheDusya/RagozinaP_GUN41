@@ -17,7 +17,7 @@ namespace Assets.Scripts.Items.Pickups
         }
         public void Pick(Character character)
         {
-            character.Fuel(_healingPower);
+            character.AddFuel(_healingPower);
         }
     }
 }

@@ -19,7 +19,6 @@ namespace Assets.Scripts.Player
             _signalBus.Jump += OnJump;
             _signalBus.Move += OnMove;
             _signalBus.Run += OnRun;
-            _signalBus.Crouch += OnCrouch;
         }
 
         public void Dispose()
@@ -27,7 +26,6 @@ namespace Assets.Scripts.Player
             _signalBus.Jump -= OnJump;
             _signalBus.Move -= OnMove;
             _signalBus.Run -= OnRun;
-            _signalBus.Crouch -= OnCrouch;
         }
 
         public void OnJump(bool isStarted) => _animator.SetBool(NameConstants.AnimatorParametersNames.IsJumpingParameter, isStarted);

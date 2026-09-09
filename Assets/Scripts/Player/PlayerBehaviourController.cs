@@ -7,19 +7,18 @@ namespace Assets.Scripts.Player
 {
     public class PlayerBehaviourController : Character
     {
-        private OilTank _oilTank;
-        public Instrument _currentItem;
+        private Instrument _currentItem;
+        private PlayerSignalBus _signalBus;
 
         [Inject]
-        private void Inject(PlayerParameters _playerParameters, UIManager _UIManager)
+        private void Inject(PlayerSignalBus signalBus)
         {
-            _oilTank = new OilTank(_UIManager.OilBar, _playerParameters.MaxOil, _playerParameters.OilLossPerSec, _playerParameters.CheckOilEveryXSec);
+            _signalBus = signalBus;
         }
 
-        private void Update()
+        private void OnEnable()
         {
-            if (!_oilTank.TryTick())
-                Die();
+            _signalBus.Die += Die;
         }
 
         private void EquipInstrument(GameObject instrumentPrefab)
@@ -51,23 +50,16 @@ namespace Assets.Scripts.Player
             _currentItem = null;
         }
 
-        public override void TakeDamage(float damage)
-        {
-            throw new System.NotImplementedException();
-        }
-
+        public override void TakeDamage(float damage) => _signalBus.OnTakeDamage(damage);
+        public override void AddFuel(float healingPower) => _signalBus.OnAddFuel(healingPower);
         public override void Die()
         {
             throw new System.NotImplementedException();
         }
-        public Weapon GetWeapon<Weapon>()
-        {
-            throw new System.NotImplementedException("GetWeaponOfType");
-        }
         public void OnDisable()
         {
+            _signalBus.Die -= Die;
             DisableInstrument();
         }
-        public override void Fuel(float healingPower) => _oilTank.Fuel(healingPower);
     }
 }
