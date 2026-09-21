@@ -4,9 +4,10 @@
 TagManager:
   serializedVersion: 2
   tags:
-  - FilledBar
-  - EmptyBar
   - BarElem
+  - Button
+  - Sprite
+  - Border
   layers:
   - Default
   - TransparentFX

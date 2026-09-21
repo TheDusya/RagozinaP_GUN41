@@ -13,6 +13,10 @@ namespace Assets.Scripts.Items.Pickups
 
         [Inject]
         public void Inject(GameParameters gameParameters) => _healingPower = gameParameters.DropletOilHeal;
-        public override void Pick(PlayerBaseController character) => character.AddFuel(_healingPower);
+        public override void Pick()
+        {
+            _player.AddFuel(_healingPower);
+            BackToPool();
+        }
     }
 }

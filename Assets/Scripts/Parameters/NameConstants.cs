@@ -10,6 +10,11 @@
             public const string WallLayer = "Wall";
             public const string PickupLayer = "Pickup";
         }
+        public static class TagNames
+        {
+            public const string BorderTag = "Border";
+            public const string SpriteTag = "Sprite";
+        }
         public static class StateNames
         {
             public const string IdleState = "Idle";

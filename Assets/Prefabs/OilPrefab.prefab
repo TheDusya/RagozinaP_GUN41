@@ -187,6 +187,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4833447382016876530}
   - component: {fileID: 382391265679871640}
+  - component: {fileID: -790302149046837710}
   m_Layer: 9
   m_Name: OilPrefab
   m_TagString: Untagged
@@ -232,3 +233,15 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.3
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &-790302149046837710
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9124256750898622653}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14652c2fc93ef6f4088443336b4cb8dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

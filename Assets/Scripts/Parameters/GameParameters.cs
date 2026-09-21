@@ -11,5 +11,14 @@ namespace Assets.Scripts.Parameters
         [SerializeField]
         private float _dropletOilHeal;
         public float DropletOilHeal { get => _dropletOilHeal; }
+        [SerializeField]
+        private float _areaPickupColliderRadius;
+        public float AreaPickupColliderRadius { get => _areaPickupColliderRadius; }
+        [SerializeField]
+        private float _inventoryPickupColliderRadius;
+        public float InventoryPickupColliderRadius { get => _inventoryPickupColliderRadius; }
+        [SerializeField]
+        private float _itemLightUpRadius;
+        public float ItemLightUpRadius { get => _itemLightUpRadius; }
     }
 }

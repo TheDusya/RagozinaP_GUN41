@@ -7,6 +7,8 @@ using Zenject;
 public class MainInstaller : MonoInstaller
 {
     [SerializeField]
+    PlayerBaseController _player; //no multiplayer
+    [SerializeField]
     AimingParameters _aimingParameters;
     [SerializeField]
     GameParameters _gameParameters;
@@ -16,6 +18,10 @@ public class MainInstaller : MonoInstaller
     PlayerSignalBus _playerSignalBus;
     public override void InstallBindings()
     {
+        if (_player != null)
+            Container.Bind<PlayerBaseController>().FromInstance(_player).AsSingle();
+        else
+            Debug.LogError("Player not found!");
         if (_aimingParameters != null)
             Container.Bind<AimingParameters>().FromInstance(_aimingParameters).AsSingle();
         else
