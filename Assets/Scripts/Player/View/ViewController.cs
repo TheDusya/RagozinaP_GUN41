@@ -23,7 +23,7 @@ namespace Assets.Scripts.Player
             _signalBus = GetComponent<PlayerSignalBus>();
             _rigidbody = GetComponent<Rigidbody>();
             _prevMousePos = Vector2.positiveInfinity;
-            _layerMask = ~LayerMask.GetMask(NameConstants.LayerNames.PlayerLayer, NameConstants.LayerNames.PickupLayer);
+            _layerMask = ~LayerMask.GetMask(NameConstants.LayerNames.PlayerLayer, NameConstants.LayerNames.PickupLayer, NameConstants.LayerNames.UILayer);
             _deadMouseZone = _playerParameters.MouseDeadZone;
             _turningSpeed = _playerParameters.TurningSpeed;
             _signalBus.Aim += ChangeState;
@@ -47,7 +47,7 @@ namespace Assets.Scripts.Player
                     if (direction != Vector3.zero)
                     {
                         Quaternion targetRotation = Quaternion.LookRotation(direction);
-                        Quaternion newRotation = Quaternion.Slerp(_rigidbody.rotation, targetRotation, Time.fixedDeltaTime * _turningSpeed);
+                        Quaternion newRotation = Quaternion.Slerp(_rigidbody.rotation, targetRotation, Time.deltaTime * _turningSpeed);
                         _rigidbody.MoveRotation(newRotation);
                     }
                 }

@@ -26,3 +26,4 @@ MonoBehaviour:
   _raycastGroundDetectionDist: 0.05
   _feetOffset: 0.01
   _crouchColliderShrinkCoeff: 0.5
+  _inventorySize: 16

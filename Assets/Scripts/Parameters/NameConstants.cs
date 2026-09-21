@@ -9,6 +9,7 @@
             public const string SceneryLayer = "Scenery";
             public const string WallLayer = "Wall";
             public const string PickupLayer = "Pickup";
+            public const string UILayer = "UI";
         }
         public static class TagNames
         {
