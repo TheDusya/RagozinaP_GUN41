@@ -6,8 +6,10 @@ namespace Assets.Scripts.UI
 {
     internal class UISignalBus : MonoBehaviour
     {
-        public event Action<InventorySlot> ClickSlot;
+        public event Action<InventorySlot> PickSlot;
+        public event Action<InventorySlot> JustUnpickSlot;
 
-        public void OnClickSlot(InventorySlot slot) => ClickSlot.Invoke(slot);
+        public void OnPickSlot(InventorySlot slot) => PickSlot?.Invoke(slot);
+        public void OnJustUnpickSlot(InventorySlot slot) => JustUnpickSlot?.Invoke(slot);
     }
 }

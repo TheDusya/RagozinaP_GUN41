@@ -24,6 +24,7 @@ namespace Assets.Scripts.UI
         Item _item;
         int _number;
         int _maxNumber;
+        public bool IsPicked { get; private set; }
         public Item Item { get => _item; }
 
         [Inject]
@@ -31,6 +32,8 @@ namespace Assets.Scripts.UI
         {
             _signalBus = signalBus;
             _maxNumber = gameParameters.MaxItemAmount;
+            _signalBus.PickSlot += OnOutsideClick;
+
             _border = gameObject.GetComponentsInChildren<Image>().Where(el => el.gameObject.CompareTag(NameConstants.TagNames.BorderTag)).FirstOrDefault();
             if (_border == null)
                 Debug.LogError("Border not found!");
@@ -40,6 +43,19 @@ namespace Assets.Scripts.UI
             _text = gameObject.GetComponentInChildren<TextMeshProUGUI>();
             if (_text == null)
                 Debug.LogError("Number text not found!");
+        }
+
+        private void Pick()
+        {
+            IsPicked = true;
+            _border.enabled = true;
+            _signalBus.OnPickSlot(this);
+        }
+
+        private void Unpick()
+        {
+            IsPicked = false;
+            _border.enabled = false;
         }
 
         public void SetItem(Item item, int number = 1)
@@ -76,20 +92,25 @@ namespace Assets.Scripts.UI
 
         public void OnPointerClick(PointerEventData eventData)
         {
-            _border.gameObject.SetActive(true);
-            _signalBus.OnClickSlot(this);
+            if (!IsPicked)
+                Pick();
+            else
+            {
+                Unpick();
+                _signalBus.OnJustUnpickSlot(this);
+            }
         }
 
         public void OnOutsideClick(InventorySlot slot)
         {
             if (slot != this)
-                _border.gameObject.SetActive(false);
+                Unpick();
         }
         public bool IsEqual(object other) => other is InventorySlot slot && slot.Item == this.Item;
         private void OnDestroy()
         {
             //TODO: Pool??
-            _signalBus.ClickSlot -= OnOutsideClick;
+            _signalBus.PickSlot -= OnOutsideClick;
         }
     }
 }

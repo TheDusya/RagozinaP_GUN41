@@ -18,3 +18,4 @@ MonoBehaviour:
   _itemLightUpRadius: 20
   _notOkToPickColor: {r: 1, g: 0.5372549, b: 0, a: 1}
   _okToPickColor: {r: 0, g: 1, b: 0.41960785, a: 1}
+  _maxItemAmount: 99
