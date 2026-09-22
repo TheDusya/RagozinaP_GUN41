@@ -15,12 +15,18 @@ namespace Assets.Scripts.Parameters
         [SerializeField]
         private float _areaPickupColliderRadius;
         public float AreaPickupColliderRadius { get => _areaPickupColliderRadius; }
-        [SerializeField]
-        private float _inventoryPickupColliderRadius;
-        public float InventoryPickupColliderRadius { get => _inventoryPickupColliderRadius; }
         */
+        [SerializeField]
+        private float _inventoryPickUpRadius;
+        public float InventoryPickUoRadius { get => _inventoryPickUpRadius; }
         [SerializeField]
         private float _itemLightUpRadius;
         public float ItemLightUpRadius { get => _itemLightUpRadius; }
+        [SerializeField]
+        private Color _notOkToPickColor;
+        public Color NotOkToPickColor { get => _notOkToPickColor; }
+        [SerializeField]
+        private Color _okToPickColor;
+        public Color OkToPickColor { get => _okToPickColor; }
     }
 }

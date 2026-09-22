@@ -12,6 +12,7 @@ namespace Assets.Scripts.Player
         public event Action<bool> Run;
         public event Action<bool> Aim;
         public event Action<Vector2> MoveCamera;
+        public event Action Click;
 
         public event Action<Item> Obtain;
         public event Action InventoryFull;
@@ -26,8 +27,9 @@ namespace Assets.Scripts.Player
         public void OnRight(InputValue value) => Move?.Invoke(MovementDirection.Right, value.isPressed);
         public void OnLeft(InputValue value) => Move?.Invoke(MovementDirection.Left, value.isPressed);
         public void OnRun(InputValue value) => Run?.Invoke(value.isPressed);
-        public void OnAim(InputValue value) => Aim?.Invoke(value.isPressed);
+        public void OnAim(InputValue value) =>  Aim?.Invoke(value.isPressed);
         public void OnMouseMove(InputValue value) => MoveCamera?.Invoke(value.Get<Vector2>());
+        public void OnClick() => Click?.Invoke();
         public void OnJump() => Jump?.Invoke(true);
         public void OnLand() => Jump?.Invoke(false);
 

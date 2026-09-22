@@ -906,6 +906,7 @@ GameObject:
   - component: {fileID: 329044849}
   - component: {fileID: 329044848}
   - component: {fileID: 329044851}
+  - component: {fileID: 329044852}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -1021,6 +1022,22 @@ MonoBehaviour:
   m_CameraActivatedEvent:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &329044852
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 329044847}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c49b4cc203aa6414fae5c798d1d0e7d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_EventMask:
+    serializedVersion: 2
+    m_Bits: 64
+  m_MaxRayIntersections: 0
 --- !u!1 &345750312
 GameObject:
   m_ObjectHideFlags: 0
@@ -2615,7 +2632,6 @@ GameObject:
   m_Component:
   - component: {fileID: 935232026}
   - component: {fileID: 935232028}
-  - component: {fileID: 935232029}
   m_Layer: 0
   m_Name: GameManagers
   m_TagString: Untagged
@@ -2654,18 +2670,6 @@ MonoBehaviour:
   _inventoryWindow: {fileID: 1310435163}
   _craftWindow: {fileID: 0}
   _pauseWindow: {fileID: 0}
---- !u!114 &935232029
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 935232025}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aad2c29607f494943a06c5f1da88abd7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &976781866
 GameObject:
   m_ObjectHideFlags: 0

@@ -6,7 +6,7 @@ using Zenject;
 
 namespace Assets.Scripts.Items.Pickups
 {
-    public class InventoryPickup : MonoBehaviour, IPickable, IPointerClickHandler
+    public class InventoryPickup : MonoBehaviour, IPickable
     {
         PlayerBaseController _player;
         public bool IsReachable { get; set; }
@@ -26,12 +26,6 @@ namespace Assets.Scripts.Items.Pickups
             BackToPool();
         }
         public string GetDescription() => Item.Description;
-        public void OnPointerClick(PointerEventData eventData)
-        {
-            if (!IsReachable)
-                return;
-            Pick();
-        }
         public void BackToPool()
         {
             this.gameObject.SetActive(false); //placeholder

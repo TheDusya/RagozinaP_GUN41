@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _inventorySize: 16
   _dropletOilHeal: 50
-  _areaPickupColliderRadius: 2
-  _inventoryPickupColliderRadius: 2
-  _itemLightUpRadius: 3
+  _inventoryPickUpRadius: 5
+  _itemLightUpRadius: 20
+  _notOkToPickColor: {r: 1, g: 0.5372549, b: 0, a: 1}
+  _okToPickColor: {r: 0, g: 1, b: 0.41960785, a: 1}

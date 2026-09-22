@@ -1,12 +1,11 @@
-﻿using Assets.Scripts.Items.Utilities;
-using Assets.Scripts.Player;
+﻿using Assets.Scripts.Player;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using Zenject;
 
-namespace Assets.Scripts
+namespace Assets.Scripts.Items.Utilities
 {
     public class InventoryManager : MonoBehaviour
     {
