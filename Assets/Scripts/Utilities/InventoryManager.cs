@@ -1,8 +1,10 @@
 ﻿using Assets.Scripts.Player;
-using System;
+using Assets.Scripts.UI;
+using Assets.Scripts.Utilities;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.UI;
 using Zenject;
 
 namespace Assets.Scripts.Items.Utilities
@@ -14,60 +16,75 @@ namespace Assets.Scripts.Items.Utilities
             public Item Item;
             public int Num;
             public void Add() => Num++;
-            public bool TryTakeAndCheckIfLeft()
-            {
-                Debug.Assert(Num > 0, "InventoryItem empty");
-                if (!Item.IsStackable)
-                    return false;
-                Num--;
-                return Num > 0;
-            }
         }
-
         [Inject]
-        private PlayerSignalBus _signalBus;
+        InventorySlotFactory _inventorySlotFactory;
+        [Inject]
+        PlayerSignalBus _signalBus;
         [SerializeField, Min(0)]
         private int _inventorySize;
-        private List<InventoryItem> ItemList;
-        private bool IsFull => _inventorySize >= ItemList.Count;
+        [SerializeField]
+        private InventorySlot _slotPrefab;
+        [SerializeField]
+        private GridLayoutGroup _slotGrid;
+        private List<InventorySlot> _itemList;
+        private ObjectPool<InventorySlot> _slotPool;
+        private bool IsFull => _itemList.Count >= _inventorySize;
 
-        public void OnEnable()
+        private void Start()
         {
+            _slotPool = new ObjectPool<InventorySlot>(_inventorySlotFactory, _slotPrefab, _inventorySize);
             _signalBus.Obtain += AddItem;
+            _itemList = new List<InventorySlot>();
         }
 
-        public void AddItem(Item newItem)
+        public void AddItem(Item newItem, int number = 1) 
         {
-            if (IsFull)
-                _signalBus.OnInventaryFull();
             if (newItem.IsStackable)
-                foreach (var oldItem in ItemList.ToList())
+            {
+                foreach (var oldItem in _itemList.ToList())
                     if (oldItem.Item.IsEqual(newItem))
                     {
-                        oldItem.Add();
+                        oldItem.AddItem(newItem, number);
                         return;
                     }
-            ItemList.Add(new InventoryItem { Item = newItem, Num = 1 });
+            }
+            else if (IsFull)
+                _signalBus.OnInventaryFull();
+            _itemList.Add(NewItemSlot(newItem, number));
         }
 
         public bool TakeItem(Item item)
         {
             int itemToDelete = -1;
             bool res = false;
-            for (int i = 0; i < ItemList.Count; i++)
-                if (ItemList[i].Item.IsEqual(item))
+            for (int i = 0; i < _itemList.Count; i++)
+                if (_itemList[i].Item.IsEqual(item))
                 {
-                    if (!ItemList[i].TryTakeAndCheckIfLeft())
+                    if (!_itemList[i].TryTakeAndCheckIfLeft())
                         itemToDelete = i;
                     res = true;
                 }
             if (itemToDelete != -1)
-                ItemList.RemoveAt(itemToDelete);
+            {
+                var slot = _itemList[itemToDelete];
+                _itemList.RemoveAt(itemToDelete);
+                _slotPool.PutBack(slot);
+            }
             return res;
+        }
+
+        private InventorySlot NewItemSlot(Item item, int number)
+        {
+            var itemSlot = _slotPool.Take();
+            itemSlot.SetItem(item, number);
+            itemSlot.transform.SetParent(_slotGrid.transform);
+            return itemSlot;
         }
 
         public void OnDisable()
         {
+            _slotPool.Destroy();
             _signalBus.Obtain -= AddItem;
         }
     }

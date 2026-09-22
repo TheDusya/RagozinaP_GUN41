@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using Zenject;
 
 namespace Assets.Scripts
 {
@@ -10,7 +11,7 @@ namespace Assets.Scripts
         int _poolSize;
         Queue<T> _poolQueue;
         T _prefab;
-        public ObjectPool(T prefab, int poolSize)
+        public ObjectPool(PlaceholderFactory<T> factory, T prefab, int poolSize)
         {
             _prefab = prefab;
             _poolSize = poolSize;
@@ -18,7 +19,7 @@ namespace Assets.Scripts
 
             for (int i = 0; i < poolSize; i++)
             {
-                T obj = Object.Instantiate(_prefab);
+                T obj = factory.Create();
                 obj.gameObject.SetActive(false);
                 _poolQueue.Enqueue(obj);
             }
@@ -40,6 +41,11 @@ namespace Assets.Scripts
         {
             obj.gameObject.SetActive(false);
             _poolQueue.Enqueue(obj);
+        }
+
+        public void Destroy()
+        {
+            //TODO
         }
     }
 }

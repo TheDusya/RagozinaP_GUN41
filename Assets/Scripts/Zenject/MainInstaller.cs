@@ -1,7 +1,10 @@
 using Assets.Scripts;
 using Assets.Scripts.Parameters;
 using Assets.Scripts.Player;
+using Assets.Scripts.UI;
+using Assets.Scripts.Utilities;
 using UnityEngine;
+using UnityEngine.UI;
 using Zenject;
 
 public class MainInstaller : MonoInstaller
@@ -16,6 +19,12 @@ public class MainInstaller : MonoInstaller
     PlayerParameters _playerParameters;
     [SerializeField]
     PlayerSignalBus _playerSignalBus;
+    [SerializeField, Header("UI")]
+    GameObject _slotPrefab;
+    [SerializeField]
+    GridLayoutGroup _gridLayout;
+    [SerializeField]
+    UISignalBus _UISignalBus;
     public override void InstallBindings()
     {
         if (_player != null)
@@ -41,5 +50,12 @@ public class MainInstaller : MonoInstaller
             Container.Bind<PlayerSignalBus>().FromInstance(_playerSignalBus).AsSingle();
         else
             Debug.LogError("PlayerSignalBus not found!");
+
+        if (_UISignalBus != null)
+            Container.Bind<UISignalBus>().FromInstance(_UISignalBus).AsSingle();
+        else
+            Debug.LogError("UISignalBus not found!");
+
+        Container.BindFactory<InventorySlot, InventorySlotFactory>().FromComponentInNewPrefab(_slotPrefab).UnderTransform(_gridLayout.transform);
     }
 }

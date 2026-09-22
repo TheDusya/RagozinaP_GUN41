@@ -1,5 +1,5 @@
 ﻿using Assets.Scripts.Items.Utilities;
-using Assets.Scripts.Parameters;
+using Assets.Scripts.Utilities;
 using UnityEngine;
 using Zenject;
 

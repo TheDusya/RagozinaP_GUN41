@@ -28,5 +28,8 @@ namespace Assets.Scripts.Parameters
         [SerializeField]
         private Color _okToPickColor;
         public Color OkToPickColor { get => _okToPickColor; }
+        [SerializeField]
+        private int _maxItemAmount;
+        public int MaxItemAmount { get => _maxItemAmount; }
     }
 }

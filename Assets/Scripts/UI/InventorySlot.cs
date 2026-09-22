@@ -1,10 +1,13 @@
 ﻿using Assets.Scripts.Items.Utilities;
 using Assets.Scripts.Parameters;
+using ModestTree;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -14,26 +17,61 @@ namespace Assets.Scripts.UI
 {
     internal class InventorySlot : MonoBehaviour, IPointerClickHandler
     {
-        [Inject]
         UISignalBus _signalBus;
-        private Image _border;
-        private Image _sprite;
-        private Item _item;
+        Image _border;
+        Image _sprite;
+        TextMeshProUGUI _text;
+        Item _item;
+        int _number;
+        int _maxNumber;
+        public Item Item { get => _item; }
 
-        private void OnEnable()
+        [Inject]
+        private void OnInject(UISignalBus signalBus, GameParameters gameParameters)
         {
-            _border = gameObject.GetComponents<Image>().Where(el => el.gameObject.CompareTag(NameConstants.TagNames.BorderTag)).FirstOrDefault();
+            _signalBus = signalBus;
+            _maxNumber = gameParameters.MaxItemAmount;
+            _border = gameObject.GetComponentsInChildren<Image>().Where(el => el.gameObject.CompareTag(NameConstants.TagNames.BorderTag)).FirstOrDefault();
             if (_border == null)
                 Debug.LogError("Border not found!");
-            _sprite = gameObject.GetComponents<Image>().Where(el => el.gameObject.CompareTag(NameConstants.TagNames.SpriteTag)).FirstOrDefault();
+            _sprite = gameObject.GetComponentsInChildren<Image>().Where(el => el.gameObject.CompareTag(NameConstants.TagNames.SpriteTag)).FirstOrDefault();
             if (_sprite == null)
                 Debug.LogError("Sprite not found!");
+            _text = gameObject.GetComponentInChildren<TextMeshProUGUI>();
+            if (_text == null)
+                Debug.LogError("Number text not found!");
         }
 
-        public void SetItem(Item item)
+        public void SetItem(Item item, int number = 1)
         {
             _item = item;
             _sprite.sprite = item.Sprite;
+            SetNumber(number);
+        }
+
+        private void SetNumber(int number)
+        {
+            _number = number;
+            _text.text = number.ToString();
+        }
+
+        public void AddItem(Item item, int addedNumber = 1)
+        {
+            if (item != _item)
+                Debug.LogError("Wrong item added!");
+            else if (_number + addedNumber > _maxNumber)
+                Debug.LogError("Max item number exceeded!");
+            else
+                SetNumber(_number + addedNumber);
+        }
+
+        public bool TryTakeAndCheckIfLeft()
+        {
+            Debug.Assert(_number > 0, "InventoryItem empty");
+            if (!Item.IsStackable)
+                return false;
+            _number--;
+            return _number > 0;
         }
 
         public void OnPointerClick(PointerEventData eventData)
@@ -47,8 +85,10 @@ namespace Assets.Scripts.UI
             if (slot != this)
                 _border.gameObject.SetActive(false);
         }
-        private void OnDisable()
+        public bool IsEqual(object other) => other is InventorySlot slot && slot.Item == this.Item;
+        private void OnDestroy()
         {
+            //TODO: Pool??
             _signalBus.ClickSlot -= OnOutsideClick;
         }
     }

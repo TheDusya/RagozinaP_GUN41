@@ -2,7 +2,7 @@
 using Unity.VisualScripting;
 using UnityEngine;
 
-namespace Assets.Scripts
+namespace Assets.Scripts.Utilities
 {
     public abstract class Character : MonoBehaviour
     {
