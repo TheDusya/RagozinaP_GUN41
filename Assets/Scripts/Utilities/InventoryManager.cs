@@ -17,22 +17,24 @@ namespace Assets.Scripts.Items.Utilities
             public int Num;
             public void Add() => Num++;
         }
-        [Inject]
-        InventorySlotFactory _inventorySlotFactory;
-        [Inject]
-        PlayerSignalBus _signalBus;
         [SerializeField, Min(0)]
         private int _inventorySize;
         [SerializeField]
         private InventorySlot _slotPrefab;
         [SerializeField]
         private GridLayoutGroup _slotGrid;
+
+        private InventorySlotFactory _inventorySlotFactory;
+        private PlayerSignalBus _signalBus;
         private List<InventorySlot> _itemList;
         private ObjectPool<InventorySlot> _slotPool;
         private bool IsFull => _itemList.Count >= _inventorySize;
 
-        private void Start()
+        [Inject]
+        private void OnInject(InventorySlotFactory inventorySlotFactory, PlayerSignalBus signalBus)
         {
+            _inventorySlotFactory = inventorySlotFactory;
+            _signalBus = signalBus;
             _slotPool = new ObjectPool<InventorySlot>(_inventorySlotFactory, _slotPrefab, _inventorySize);
             _signalBus.Obtain += AddItem;
             _itemList = new List<InventorySlot>();
@@ -84,7 +86,7 @@ namespace Assets.Scripts.Items.Utilities
 
         public void OnDisable()
         {
-            _slotPool.Destroy();
+            _slotPool?.Destroy();
             _signalBus.Obtain -= AddItem;
         }
     }
