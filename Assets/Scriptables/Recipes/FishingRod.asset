@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae1ba7b81cab84544adf0fab0cdcc8a9, type: 3}
+  m_Name: FishingRod
+  m_EditorClassIdentifier: 
+  _ingredients:
+  - Item: {fileID: 11400000, guid: 05cfd7ceb89dd874b9597715f3232d9e, type: 2}
+    IsDestroyed: 1
+  - Item: {fileID: 11400000, guid: d5312e932b2b8244a91ae708e92e5be6, type: 2}
+    IsDestroyed: 1
+  Result: {fileID: 11400000, guid: 1255a7098ccaa354482d41336092e887, type: 2}

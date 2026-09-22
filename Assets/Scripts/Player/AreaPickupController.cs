@@ -13,7 +13,7 @@ namespace Assets.Scripts.Player
 
         private void OnEnable()
         {
-            _pickupLayer = LayerMask.NameToLayer(NameConstants.LayerNames.PickupLayer);
+            _pickupLayer = LayerMask.NameToLayer(Constants.LayerNames.PickupLayer);
         }
         void OnTriggerEnter(Collider other)
         {

@@ -37,10 +37,10 @@ namespace Assets.Scripts.UI
             _maxNumber = gameParameters.MaxItemAmount;
             _signalBus.PickSlot += OnOutsideClick;
 
-            _border = gameObject.GetComponentsInChildren<Image>().Where(el => el.gameObject.CompareTag(NameConstants.TagNames.BorderTag)).FirstOrDefault();
+            _border = gameObject.GetComponentsInChildren<Image>().Where(el => el.gameObject.CompareTag(Constants.TagNames.BorderTag)).FirstOrDefault();
             if (_border == null)
                 Debug.LogError("Border not found!");
-            _sprite = gameObject.GetComponentsInChildren<Image>().Where(el => el.gameObject.CompareTag(NameConstants.TagNames.SpriteTag)).FirstOrDefault();
+            _sprite = gameObject.GetComponentsInChildren<Image>().Where(el => el.gameObject.CompareTag(Constants.TagNames.SpriteTag)).FirstOrDefault();
             if (_sprite == null)
                 Debug.LogError("Sprite not found!");
             _text = gameObject.GetComponentInChildren<TextMeshProUGUI>();

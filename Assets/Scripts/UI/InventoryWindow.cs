@@ -50,7 +50,7 @@ namespace Assets.Scripts.UI
             _currentSlot = slot;
             _currentItemImage.sprite = slot.Item.Sprite;
             _confirmButtonImage.sprite = slot.IsEquippable ? _goodSprite : _badSprite;
-            _currentItemText.text = slot.Item.Description;
+            _currentItemText.text = slot.Item.Description ;
         }
         private void JustUnpickSlot(InventorySlot slot)
         {

@@ -24,7 +24,7 @@ namespace Assets.Scripts.Player
         private void OnInject(GameParameters gameParameters, PlayerSignalBus signalBus)
         {
             _current = null;
-            _layerMask = LayerMask.GetMask(NameConstants.LayerNames.PickupLayer, NameConstants.LayerNames.SceneryLayer);
+            _layerMask = LayerMask.GetMask(Constants.LayerNames.PickupLayer, Constants.LayerNames.SceneryLayer);
             _maxPickUpDistance = gameParameters.InventoryPickUoRadius;
             _maxLightUpDistance = gameParameters.ItemLightUpRadius;
             _okToPickColor = gameParameters.OkToPickColor;

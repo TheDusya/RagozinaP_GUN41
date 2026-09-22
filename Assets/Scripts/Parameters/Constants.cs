@@ -1,6 +1,6 @@
 ﻿namespace Assets.Scripts.Parameters
 {
-    public static class NameConstants
+    public static class Constants
     {
         public static class LayerNames
         {
@@ -38,6 +38,10 @@
             public const string PunchParameter = "Punch";
             public const string GetHitParameter = "GetHit";
             public const string DieParameter = "Die";
+        }
+        public static class Numbers
+        {
+            public const int MaxRecipeLength = 3;
         }
     }
 }

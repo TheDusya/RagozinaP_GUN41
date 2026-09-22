@@ -33,7 +33,7 @@ namespace Assets.Scripts
         [Inject]
         public void Inject()
         {
-            _groundAndSceneryLayer = LayerMask.GetMask(NameConstants.LayerNames.GroundLayer, NameConstants.LayerNames.SceneryLayer);
+            _groundAndSceneryLayer = LayerMask.GetMask(Constants.LayerNames.GroundLayer, Constants.LayerNames.SceneryLayer);
             _rigidbody = GetComponent<Rigidbody>();
             _collider = GetComponent<CapsuleCollider>();
             _signalBus = GetComponent<PlayerSignalBus>();

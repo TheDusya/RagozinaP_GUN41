@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae1ba7b81cab84544adf0fab0cdcc8a9, type: 3}
+  m_Name: Knife
+  m_EditorClassIdentifier: 
+  _ingredients:
+  - Item: {fileID: 11400000, guid: f1df1da4fc4b76f4b9059964510c4af6, type: 2}
+    IsDestroyed: 1
+  - Item: {fileID: 11400000, guid: c61d8a2625f436246b1114561a99808c, type: 2}
+    IsDestroyed: 1
+  Result: {fileID: 11400000, guid: 55d8199fe78fdbc4a91da0dac61e5aa9, type: 2}

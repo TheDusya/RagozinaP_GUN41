@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae1ba7b81cab84544adf0fab0cdcc8a9, type: 3}
+  m_Name: OilExtractor
+  m_EditorClassIdentifier: 
+  _ingredients:
+  - Item: {fileID: 11400000, guid: 29023bb40b4dc8248998c066f915ae8b, type: 2}
+    IsDestroyed: 1
+  - Item: {fileID: 11400000, guid: 245557a23b036dd42ae3d7ed1c831667, type: 2}
+    IsDestroyed: 1
+  Result: {fileID: 11400000, guid: 9bd8116304b43f544911d59013f1345b, type: 2}
