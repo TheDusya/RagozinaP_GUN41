@@ -1,5 +1,4 @@
 using Assets.Scripts;
-using Assets.Scripts.Inventory;
 using Assets.Scripts.Parameters;
 using Assets.Scripts.Player;
 using Assets.Scripts.UI;
@@ -20,14 +19,12 @@ public class MainInstaller : MonoInstaller
     PlayerParameters _playerParameters;
     [SerializeField]
     PlayerSignalBus _playerSignalBus;
-    [SerializeField]
-    InventoryBase _inventoryBase;
     [SerializeField, Header("UI")]
     GameObject _slotPrefab;
     [SerializeField]
     GridLayoutGroup _gridLayout;
     [SerializeField]
-    InventorySignalBus _inventorySignalBus;
+    UISignalBus _UISignalBus;
     public override void InstallBindings()
     {
         if (_player != null)
@@ -54,15 +51,10 @@ public class MainInstaller : MonoInstaller
         else
             Debug.LogError("PlayerSignalBus not found!");
 
-        if (_inventorySignalBus != null)
-            Container.Bind<InventorySignalBus>().FromInstance(_inventorySignalBus).AsSingle();
+        if (_UISignalBus != null)
+            Container.Bind<UISignalBus>().FromInstance(_UISignalBus).AsSingle();
         else
-            Debug.LogError("InventorySignalBus not found!");
-
-        if (_inventoryBase != null)
-            Container.Bind<InventoryBase>().FromInstance(_inventoryBase).AsSingle();
-        else
-            Debug.LogError("InventoryBase not found!");
+            Debug.LogError("UISignalBus not found!");
 
         Container.BindFactory<InventorySlot, InventorySlotFactory>().FromComponentInNewPrefab(_slotPrefab).UnderTransform(_gridLayout.transform);
     }

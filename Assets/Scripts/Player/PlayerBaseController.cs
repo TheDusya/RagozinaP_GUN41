@@ -21,6 +21,8 @@ namespace Assets.Scripts.Player
             _signalBus.Die += Die;
         }
 
+        public void Obtain(Item item) => _signalBus.OnObtain(item);
+
         private void EquipInstrument(GameObject instrumentPrefab)
         {
             _currentItem = Instantiate(instrumentPrefab).GetComponent<Instrument>();

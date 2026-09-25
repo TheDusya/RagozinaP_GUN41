@@ -11,7 +11,13 @@ namespace Assets.Scripts.Items.Utilities
 {
     public class InventoryManager : MonoBehaviour
     {
-        /*[SerializeField, Min(0)]
+        private struct InventoryItem
+        {
+            public Item Item;
+            public int Num;
+            public void Add() => Num++;
+        }
+        [SerializeField, Min(0)]
         private int _inventorySize;
         [SerializeField]
         private InventorySlot _slotPrefab;
@@ -19,7 +25,7 @@ namespace Assets.Scripts.Items.Utilities
         private GridLayoutGroup _slotGrid;
 
         private InventorySlotFactory _inventorySlotFactory;
-        private InvalidBindR _signalBus;
+        private PlayerSignalBus _signalBus;
         private List<InventorySlot> _itemList;
         private ObjectPool<InventorySlot> _slotPool;
         private bool IsFull => _itemList.Count >= _inventorySize;
@@ -30,6 +36,7 @@ namespace Assets.Scripts.Items.Utilities
             _inventorySlotFactory = inventorySlotFactory;
             _signalBus = signalBus;
             _slotPool = new ObjectPool<InventorySlot>(_inventorySlotFactory, _slotPrefab, _inventorySize);
+            _signalBus.Obtain += AddItem;
             _itemList = new List<InventorySlot>();
         }
 
@@ -82,6 +89,5 @@ namespace Assets.Scripts.Items.Utilities
             _slotPool?.Destroy();
             _signalBus.Obtain -= AddItem;
         }
-    }*/
     }
 }

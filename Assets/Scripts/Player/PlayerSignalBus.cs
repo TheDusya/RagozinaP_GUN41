@@ -14,6 +14,9 @@ namespace Assets.Scripts.Player
         public event Action<Vector2> MoveCamera;
         public event Action Click;
 
+        public event Action<Item, int> Obtain;
+        public event Action InventoryFull;
+
         public event Action<float> AddFuel;
         public event Action<float> TakeDamage;
         public event Action<float> FuelTick;
@@ -29,6 +32,9 @@ namespace Assets.Scripts.Player
         public void OnClick() => Click?.Invoke();
         public void OnJump() => Jump?.Invoke(true);
         public void OnLand() => Jump?.Invoke(false);
+
+        public void OnObtain(Item item, int number = 1) => Obtain?.Invoke(item, number);
+        public void OnInventaryFull() => InventoryFull.Invoke();
 
         public void OnAddFuel(float amount) => AddFuel?.Invoke(amount);
         public void OnTakeDamage(float amount) => TakeDamage?.Invoke(amount);
