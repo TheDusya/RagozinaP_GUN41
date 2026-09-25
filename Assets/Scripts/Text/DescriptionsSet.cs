@@ -43,5 +43,7 @@ namespace Assets.Scripts.Text
             else
                 _descriptionsDictionary = _descriptionsList.ToDictionary(keySelector: x => x.Entity, x => x.Description);
         }
+
+        public string GetDefault() => _templateText;
     }
 }

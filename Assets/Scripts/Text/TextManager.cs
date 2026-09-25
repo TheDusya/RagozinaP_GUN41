@@ -16,11 +16,15 @@ namespace Assets.Scripts.Text
 
         [SerializeField]
         List<LanguageDescriptionSetPair> DescriptionsOnLanguages;
+        [SerializeField]
+        Language _defaultLanguage;
 
         private Language _currentLanguage = Language.English;
         private DescriptionsSet _currentDescriptionsSet;
 
         public event Action<string> WriteText;
+
+        public void Start() => SetDescription(_defaultLanguage);
 
         public void SetDescription(Language language)
         {
@@ -30,6 +34,8 @@ namespace Assets.Scripts.Text
             else
                 _currentDescriptionsSet = descriptions.First().DescriptionsSet;
         }
+
+        public string GetDefault() => _currentDescriptionsSet.GetDefault();
 
         public void AskForTextAbout(EntityType entityType) => 
             WriteText.Invoke(_currentDescriptionsSet.GetDescription(entityType));

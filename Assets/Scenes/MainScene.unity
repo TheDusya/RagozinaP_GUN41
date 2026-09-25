@@ -2096,7 +2096,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &645401747
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3059,6 +3059,7 @@ GameObject:
   - component: {fileID: 935232028}
   - component: {fileID: 935232030}
   - component: {fileID: 935232029}
+  - component: {fileID: 935232031}
   m_Layer: 0
   m_Name: GameManagers
   m_TagString: Untagged
@@ -3124,6 +3125,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bad67da40a29bae40b7433329fe2f5c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &935232031
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 935232025}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29bc02a1f9b335f42be8b3220c979617, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  DescriptionsOnLanguages:
+  - Language: 0
+    DescriptionsSet: {fileID: 11400000, guid: aba29e4cbfdd09a46a82070d1ab84aa2, type: 2}
 --- !u!1 &942634662
 GameObject:
   m_ObjectHideFlags: 0
@@ -5046,10 +5062,10 @@ RectTransform:
   - {fileID: 942634663}
   m_Father: {fileID: 177817226}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 115, y: 0}
+  m_SizeDelta: {x: 115, y: 115}
   m_Pivot: {x: 1, y: 1}
 --- !u!114 &1319014194
 MonoBehaviour:
@@ -5278,6 +5294,7 @@ MonoBehaviour:
   _slotPrefab: {fileID: 6714058737734365849, guid: a077b79a78c6c7b4cab38d07dd76223a, type: 3}
   _gridLayout: {fileID: 1238846898}
   _UISignalBus: {fileID: 935232030}
+  _textManager: {fileID: 935232031}
 --- !u!114 &1361493110
 MonoBehaviour:
   m_ObjectHideFlags: 0

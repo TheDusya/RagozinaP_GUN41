@@ -7,8 +7,8 @@ namespace Assets.Scripts.Items.Utilities
     public class Item : ScriptableObject
     {
         [SerializeField] 
-        private ItemType _itemType;
-        public ItemType ItemType => _itemType;
+        private EntityType _itemType;
+        public EntityType ItemType => _itemType;
         [SerializeField] 
         private string _name;
         public string Name => _name;

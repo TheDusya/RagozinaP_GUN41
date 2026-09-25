@@ -1,6 +1,7 @@
 using Assets.Scripts;
 using Assets.Scripts.Parameters;
 using Assets.Scripts.Player;
+using Assets.Scripts.Text;
 using Assets.Scripts.UI;
 using Assets.Scripts.Utilities;
 using UnityEngine;
@@ -25,6 +26,8 @@ public class MainInstaller : MonoInstaller
     GridLayoutGroup _gridLayout;
     [SerializeField]
     UISignalBus _UISignalBus;
+    [SerializeField]
+    TextManager _textManager;
     public override void InstallBindings()
     {
         if (_player != null)
@@ -55,6 +58,13 @@ public class MainInstaller : MonoInstaller
             Container.Bind<UISignalBus>().FromInstance(_UISignalBus).AsSingle();
         else
             Debug.LogError("UISignalBus not found!");
+
+        if (_textManager != null)
+            Container.Bind<TextManager>().FromInstance(_textManager).AsSingle();
+        else
+            Debug.LogError("Text Manager not found!");
+
+
 
         Container.BindFactory<InventorySlot, InventorySlotFactory>().FromComponentInNewPrefab(_slotPrefab).UnderTransform(_gridLayout.transform);
     }
