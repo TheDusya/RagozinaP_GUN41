@@ -1,9 +1,11 @@
-﻿using UnityEngine;
+﻿using Assets.Scripts.Inventory;
+using UnityEngine;
 using Zenject;
 
 namespace Assets.Scripts.Player
 {
     [RequireComponent(typeof(Animator))]
+    [RequireComponent(typeof(InventoryBase))]
     [RequireComponent(typeof(PlayerOilController))]
     [RequireComponent(typeof(PlayerBaseController))]
     [RequireComponent(typeof(PlayerMovementController))]

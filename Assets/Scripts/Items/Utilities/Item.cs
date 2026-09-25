@@ -7,8 +7,8 @@ namespace Assets.Scripts.Items.Utilities
     public class Item : ScriptableObject
     {
         [SerializeField] 
-        private ItemType _itemType;
-        public ItemType ItemType => _itemType;
+        private EntityType _itemType;
+        public EntityType ItemType => _itemType;
         [SerializeField] 
         private string _name;
         public string Name => _name;
@@ -28,6 +28,7 @@ namespace Assets.Scripts.Items.Utilities
         private bool _isUsableInCraft;
         public bool IsUsableInCraft => _isUsableInCraft;
 
-        public bool IsEqual(Item other) => other.ItemType == ItemType;
+        public override bool Equals(object other) => other is Item otherItem && otherItem.ItemType == ItemType;
+        public override int GetHashCode() => ItemType.GetHashCode();
     }
 }

@@ -2,27 +2,28 @@
 using Assets.Scripts.Player;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using Assets.Scripts.Inventory;
 using Zenject;
 
 namespace Assets.Scripts.Items.Pickups
 {
     public class InventoryPickup : MonoBehaviour, IPickable
     {
-        PlayerBaseController _player;
+        InventoryBase _playerInventory;
         public bool IsReachable { get; set; }
         [SerializeField]
         protected Item _item;
         public Item Item { get => _item; }
 
         [Inject]
-        private void OnInject(PlayerBaseController player)
+        private void OnInject(InventoryBase playerInventory)
         {
-            _player = player;
+            _playerInventory = playerInventory;
             IsReachable = false;
         }
         public void Pick()
         {
-            _player.Obtain(Item);
+            _playerInventory.AddItem(Item);
             BackToPool();
         }
         public string GetDescription() => Item.Description;
