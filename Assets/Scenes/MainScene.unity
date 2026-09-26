@@ -3060,6 +3060,7 @@ GameObject:
   - component: {fileID: 935232030}
   - component: {fileID: 935232029}
   - component: {fileID: 935232031}
+  - component: {fileID: 935232032}
   m_Layer: 0
   m_Name: GameManagers
   m_TagString: Untagged
@@ -3110,9 +3111,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: beeb782d9846d574596b06c9a8b5249f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _inventorySize: 28
-  _slotPrefab: {fileID: 6008101812446705483, guid: a077b79a78c6c7b4cab38d07dd76223a, type: 3}
-  _slotGrid: {fileID: 1238846898}
 --- !u!114 &935232030
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3141,6 +3139,25 @@ MonoBehaviour:
   - Language: 0
     DescriptionsSet: {fileID: 11400000, guid: aba29e4cbfdd09a46a82070d1ab84aa2, type: 2}
   _defaultLanguage: 0
+--- !u!114 &935232032
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 935232025}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f01e91b5b0cd0949ac494564c78bc03, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _goodSprite: {fileID: 21300000, guid: 5c1bf432bef54a241b5488f42ce41caa, type: 3}
+  _badSprite: {fileID: 21300000, guid: db57b95f8218e224db26178a13bde3aa, type: 3}
+  _confirmButton: {fileID: 345750312}
+  _currentItem: {fileID: 1395818692}
+  _currentItemText: {fileID: 310577960}
+  _slotPrefab: {fileID: 6008101812446705483, guid: a077b79a78c6c7b4cab38d07dd76223a, type: 3}
+  _slotGrid: {fileID: 1238846898}
 --- !u!1 &942634662
 GameObject:
   m_ObjectHideFlags: 0
@@ -4799,7 +4816,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1310435164
 RectTransform:
   m_ObjectHideFlags: 0
@@ -6063,6 +6080,8 @@ MonoBehaviour:
   _confirmButton: {fileID: 345750312}
   _currentItem: {fileID: 1395818692}
   _currentItemText: {fileID: 310577960}
+  _slotPrefab: {fileID: 0}
+  _slotGrid: {fileID: 0}
 --- !u!1 &1550075176
 GameObject:
   m_ObjectHideFlags: 0

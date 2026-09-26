@@ -6,8 +6,11 @@ namespace Assets.Scripts.Parameters
     public class GameParameters : ScriptableObject
     {
         [SerializeField]
-        private int _inventorySize;
-        public int InventoryCapacity { get => _inventorySize; }
+        private int _inventoryCapacity;
+        public int InventoryCapacity { get => _inventoryCapacity; }
+        [SerializeField]
+        private int _slotCapacity;
+        public int SlotCapacity { get => _slotCapacity; }
         [SerializeField]
         private float _dropletOilHeal;
         public float DropletOilHeal { get => _dropletOilHeal; }
@@ -22,14 +25,17 @@ namespace Assets.Scripts.Parameters
         [SerializeField]
         private float _itemLightUpRadius;
         public float ItemLightUpRadius { get => _itemLightUpRadius; }
-        [SerializeField]
+        [SerializeField, Header("UI")]
         private Color _notOkToPickColor;
         public Color NotOkToPickColor { get => _notOkToPickColor; }
         [SerializeField]
         private Color _okToPickColor;
         public Color OkToPickColor { get => _okToPickColor; }
         [SerializeField]
-        private int _maxItemAmount;
-        public int SlotCapacity { get => _maxItemAmount; }
+        private Color _researchColor;
+        public Color ResearchColor { get => _researchColor; }
+        [SerializeField]
+        private float _snapDistance;
+        public float SnapDistance { get => _snapDistance; }
     }
 }

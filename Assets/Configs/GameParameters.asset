@@ -12,10 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 153bc70140d96fd499a54c92779ff05b, type: 3}
   m_Name: GameParameters
   m_EditorClassIdentifier: 
-  _inventorySize: 16
+  _inventoryCapacity: 28
+  _slotCapacity: 99
   _dropletOilHeal: 50
   _inventoryPickUpRadius: 5
   _itemLightUpRadius: 20
   _notOkToPickColor: {r: 1, g: 0.5372549, b: 0, a: 1}
   _okToPickColor: {r: 0, g: 1, b: 0.41960785, a: 1}
-  _maxItemAmount: 99
+  _researchColor: {r: 0, g: 0, b: 0, a: 0}
+  _snapDistance: 50

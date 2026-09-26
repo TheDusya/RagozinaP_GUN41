@@ -11,7 +11,7 @@ using Zenject;
 
 namespace Assets.Scripts.UI
 {
-    internal class CraftWindow : MonoBehaviour
+    internal class CraftWindowManager : MonoBehaviour
     {
         [Inject]
         UISignalBus _signalBus;

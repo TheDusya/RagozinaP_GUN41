@@ -16,19 +16,15 @@ using Zenject;
 
 namespace Assets.Scripts.UI
 {
-    internal class InventorySlot : MonoBehaviour, IPointerClickHandler
+    public class InventorySlot : Slot, IPointerClickHandler
     {
         UISignalBus _signalBus;
         Image _border;
-        Image _sprite;
         TextMeshProUGUI _text;
-        Item _item;
         int _number;
         int _maxNumber;
         public bool IsPicked { get; private set; }
         public bool IsEquippable => _item != null && _item.IsEquippable;
-        [DisallowNull]
-        public Item Item { get => _item; }
 
         [Inject]
         private void OnInject(UISignalBus signalBus, GameParameters gameParameters)
@@ -40,9 +36,6 @@ namespace Assets.Scripts.UI
             _border = gameObject.GetComponentsInChildren<Image>().Where(el => el.gameObject.CompareTag(Constants.TagNames.BorderTag)).FirstOrDefault();
             if (_border == null)
                 Debug.LogError("Border not found!");
-            _sprite = gameObject.GetComponentsInChildren<Image>().Where(el => el.gameObject.CompareTag(Constants.TagNames.SpriteTag)).FirstOrDefault();
-            if (_sprite == null)
-                Debug.LogError("Sprite not found!");
             _text = gameObject.GetComponentInChildren<TextMeshProUGUI>();
             if (_text == null)
                 Debug.LogError("Number text not found!");
@@ -63,8 +56,7 @@ namespace Assets.Scripts.UI
 
         public void SetItem(Item item, int number = 1)
         {
-            _item = item;
-            _sprite.sprite = item.Sprite;
+            base.SetItem(item);
             SetNumber(number);
         }
 
