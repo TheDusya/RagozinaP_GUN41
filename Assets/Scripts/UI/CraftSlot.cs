@@ -1,13 +1,22 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using UnityEngine;
+﻿using Assets.Scripts.Items.Utilities;
+using System;
+using Zenject;
 
 namespace Assets.Scripts.UI
 {
-    internal class CraftSlot : MonoBehaviour
+    public class CraftSlot : DragNDropSlot
     {
+        [Inject]
+        UISignalBus _UISignalBus;
+        public void SetItem(Item item)
+        {
+            base.SetItem(item);
+            _UISignalBus.OnAddItemToCraft(item);
+        }
+        public new void ExtractItem(Item item)
+        {
+            base.ExtractItem(item);
+            _UISignalBus.OnRemoveItemFromCraft(item);
+        }
     }
 }

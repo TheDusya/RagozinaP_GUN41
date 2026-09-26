@@ -7,6 +7,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using UnityEngine;
+using UnityEngine.UI;
+using Zenject;
 
 namespace Assets.Scripts.Utilities
 {
@@ -14,33 +16,56 @@ namespace Assets.Scripts.Utilities
     {
         [SerializeField]
         List<Recipe> _recipes;
-        [SerializeField]
-        List<CraftSlot> _craftSlots;
+        [Inject]
+        UISignalBus _uISignalBus;
         readonly System.Random _random = new();
+        List<Item> _itemsInCraft;
 
-        public List<(Recipe, List<Item>)> GetPossibleVariations(List<Item> items)
+        public void OnEnable()
         {
-            if (items.Count > Constants.Numbers.MaxRecipeLength) 
+            _itemsInCraft = new();
+            _uISignalBus.AddItemToCraft += AddItem;
+            _uISignalBus.RemoveItemFromCraft += RemoveItem;
+        }
+
+        public void AddItem(Item item)
+        {
+            if(_itemsInCraft.Count >= Constants.Numbers.MaxRecipeLength)
+                Debug.LogError("Somehow, the max ingredient amount was exceeded.");
+            _itemsInCraft.Add(item);
+        }
+
+        public void RemoveItem(Item item)
+        {
+            if (!_itemsInCraft.Remove(item))
+                Debug.LogError($"Item {item} not found among the ingredients.");
+        }
+
+        public List<(Recipe, List<Item>)> GetPossibleVariations()
+        {
+            if (_itemsInCraft.Count > Constants.Numbers.MaxRecipeLength) 
                 return new();
             var result = new List<(Recipe, List<Item>)>();
             foreach (var recipe in _recipes)
-                if (recipe.IsCraftableFrom(items, out var itemsLeftToAdd))
+                if (recipe.IsCraftableFrom(_itemsInCraft, out var itemsLeftToAdd))
                     result.Add((recipe, itemsLeftToAdd));
             return result;
         }
 
-        public Recipe GetRandomRecipe(List<Item> items, out List<Item> itemsLeftToAdd)
+        public void OnHint() => throw new NotImplementedException();
+        public void OnCraft() => throw new NotImplementedException();
+
+        public Recipe GetRandomRecipe(out List<Item> itemsLeftToAdd)
         {
-            var allPossible = GetPossibleVariations(items);
+            var allPossible = GetPossibleVariations();
             var chosen = allPossible[_random.Next(allPossible.Count)];
             itemsLeftToAdd = chosen.Item2;
             return chosen.Item1;
         }
-
-        private void OnValidate()
+        public void OnDisable()
         {
-            if (_craftSlots.Count > Constants.Numbers.MaxRecipeLength)
-                _craftSlots.RemoveRange(Constants.Numbers.MaxRecipeLength, _craftSlots.Count - Constants.Numbers.MaxRecipeLength);
+            _uISignalBus.AddItemToCraft -= AddItem;
+            _uISignalBus.RemoveItemFromCraft -= RemoveItem;
         }
     }
 }

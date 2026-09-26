@@ -12,7 +12,7 @@ namespace Assets.Scripts.UI
     internal class InventoryWindowManager : MonoBehaviour
     {
         [Inject]
-        UISignalBus _signalBus;
+        UISignalBus _UIsignalBus;
         [Inject]
         TextManager _textManager;
         [SerializeField]
@@ -59,11 +59,11 @@ namespace Assets.Scripts.UI
 
         private void OnEnable()
         {
-            _signalBus.PickSlot += PickSlot;
-            _signalBus.JustUnpickSlot += JustUnpickSlot;
-            _signalBus.AddItem += AddSlot;
-            _signalBus.RemoveItem += RemoveSlot;
-            _signalBus.UpdateItem += UpdateSlot;
+            _UIsignalBus.PickSlot += PickSlot;
+            _UIsignalBus.JustUnpickSlot += JustUnpickSlot;
+            _UIsignalBus.AddItem += AddSlot;
+            _UIsignalBus.RemoveItem += RemoveSlot;
+            _UIsignalBus.UpdateItem += UpdateSlot;
             SetNulls();
         }
 
@@ -104,11 +104,11 @@ namespace Assets.Scripts.UI
 
         private void OnDisable()
         {
-            _signalBus.PickSlot -= PickSlot;
-            _signalBus.JustUnpickSlot -= JustUnpickSlot;
-            _signalBus.AddItem -= AddSlot;
-            _signalBus.RemoveItem -= RemoveSlot;
-            _signalBus.UpdateItem -= UpdateSlot;
+            _UIsignalBus.PickSlot -= PickSlot;
+            _UIsignalBus.JustUnpickSlot -= JustUnpickSlot;
+            _UIsignalBus.AddItem -= AddSlot;
+            _UIsignalBus.RemoveItem -= RemoveSlot;
+            _UIsignalBus.UpdateItem -= UpdateSlot;
         }
 
         private void OnDestroy()

@@ -7,6 +7,8 @@ using System.Text;
 using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
+using Zenject;
 
 namespace Assets.Scripts.UI
 {
@@ -15,12 +17,15 @@ namespace Assets.Scripts.UI
         float _snapDistance;
 
         RectTransform _rectTransform;
-        CanvasGroup _canvasGroup;
         Canvas _canvas;
-        Transform _originalParent;
         DragNDropSlot _currentSlot;
+        DragNDropSlot _originalSlot;
         Item _item;
+        Image _image;
+        Vector3 _originalScale;
+        SpriteRenderer _renderer;
 
+        [Inject]
         private void Inject(GameParameters gameParameters)
         {
             _snapDistance = gameParameters.SnapDistance;
@@ -28,64 +33,67 @@ namespace Assets.Scripts.UI
 
         private void Awake()
         {
+            _currentSlot = GetComponentInParent<DragNDropSlot>();
+            _originalSlot = _currentSlot;
+            _item = _currentSlot.Item;
+            _image = GetComponent<Image>();
+            _originalScale = _image.rectTransform.localScale;
+            _image.sprite = _item.Sprite;
             _rectTransform = GetComponent<RectTransform>();
-            _canvasGroup = GetComponent<CanvasGroup>();
             _canvas = GetComponentInParent<Canvas>();
         }
 
+
         public void OnBeginDrag(PointerEventData eventData)
         {
-            _originalParent = transform.parent;
-
             if (_currentSlot != null)
-            {
                 _currentSlot.ExtractItem(_item); //TODO: take 1!!!
-                _currentSlot = null;
-            }
             transform.SetParent(_canvas.transform, true);
-            transform.SetAsLastSibling();
-
-            _canvasGroup.blocksRaycasts = false;
         }
 
         public void OnDrag(PointerEventData eventData) => _rectTransform.anchoredPosition += eventData.delta / _canvas.scaleFactor;
 
         public void OnEndDrag(PointerEventData eventData)
         {
-            _canvasGroup.blocksRaycasts = true;
-
-            DragNDropSlot nearest = FindNearestSlot();
-            if (nearest != null && nearest.IsEmpty)
+            DragNDropSlot nearest = FindNearestSlot(eventData.position);
+            if (nearest != null && (nearest.IsEmpty || nearest.Equals(_originalSlot)))
                 PlaceInSlot(nearest);
             else
-                ReturnToParent();
+                PlaceInSlot(_currentSlot);
+
         }
 
         public void PlaceInSlot(DragNDropSlot slot)
         {
             _currentSlot = slot;
-            slot.SetItem(_item);
+            slot.AddItem(_item);
             transform.SetParent(slot.transform, true);
             _rectTransform.anchoredPosition = Vector2.zero;
         }
 
-        private DragNDropSlot FindNearestSlot()
+        private DragNDropSlot FindNearestSlot(Vector2 position)
         {
+            static float CountDist(Vector2 position, Slot slot)
+            {
+                var slotRect = (RectTransform)slot.transform;
+                return Vector2.Distance(position, slotRect.TransformPoint(slotRect.rect.center));
+            }
             DragNDropSlot best = null;
             float bestDist = _snapDistance;
-
-            foreach (var slot in FindObjectsOfType<DragNDropSlot>()) //TODO: keep List
+            var options = FindObjectsOfType<CraftSlot>();
+            foreach (var slot in options) //TODO: keep List
             {
-                float dist = Vector2.Distance(_rectTransform.position, slot.transform.position);
+                var dist = CountDist(position, slot);
                 if (dist < bestDist)
                 {
                     bestDist = dist;
                     best = slot;
                 }
             }
-            return best;
+            if (CountDist(position, _originalSlot) < bestDist)
+                return _originalSlot;
+            else
+                return best;
         }
-
-        private void ReturnToParent() => transform.SetParent(_originalParent, true);
     }
 }

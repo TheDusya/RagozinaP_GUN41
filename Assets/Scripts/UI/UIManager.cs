@@ -29,6 +29,7 @@ namespace Assets.Scripts.UI
             playerSignalBus.TakeDamage += TakeDamage;
             playerSignalBus.FuelTick += UpdateFuel;
             OnCloseInventory();
+            OnCloseCraft();
         }
 
         public void UpdateFuel(float newHealth) => _oilBar.Set(newHealth);
@@ -45,6 +46,9 @@ namespace Assets.Scripts.UI
 
         public void OnOpenInventory() => _inventoryWindow.SetActive(true);
         public void OnCloseInventory() =>_inventoryWindow.SetActive(false);
+
+        public void OnOpenCraft() => _craftWindow.SetActive(true);
+        public void OnCloseCraft() => _craftWindow.SetActive(false);
 
         public void OnDestroy()
         {

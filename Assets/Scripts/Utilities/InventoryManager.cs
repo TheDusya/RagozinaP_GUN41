@@ -17,16 +17,14 @@ namespace Assets.Scripts.Items.Utilities
         private int _inventoryCapacity;
         private int _slotCapacity;
 
-        private InventorySlotFactory _inventorySlotFactory;
         private PlayerSignalBus _signalBus;
         private UISignalBus _UIsignalBus;
         private List<InventoryItem> _itemList;
         private bool IsFull => _itemList.Count >= _inventoryCapacity;
 
         [Inject]
-        private void OnInject(InventorySlotFactory inventorySlotFactory, PlayerSignalBus signalBus, UISignalBus uISignalBus, GameParameters gameParameters)
+        private void OnInject(PlayerSignalBus signalBus, UISignalBus uISignalBus, GameParameters gameParameters)
         {
-            _inventorySlotFactory = inventorySlotFactory;
             _signalBus = signalBus;
             _UIsignalBus = uISignalBus;
             _signalBus.Obtain += AddItem;

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Assets.Scripts.Items.Utilities;
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -13,10 +14,16 @@ namespace Assets.Scripts.UI
         public event Action<InventoryItem> RemoveItem;
         public event Action<InventoryItem, int> UpdateItem;
 
+        public event Action<Item> AddItemToCraft;
+        public event Action<Item> RemoveItemFromCraft;
+
         public void OnPickSlot(InventorySlot slot) => PickSlot?.Invoke(slot);
         public void OnJustUnpickSlot(InventorySlot slot) => JustUnpickSlot?.Invoke(slot);
         public void OnAddItem(InventoryItem item) => AddItem?.Invoke(item);
         public void OnRemoveItem(InventoryItem item) => RemoveItem?.Invoke(item);
         public void OnUpdateItem(InventoryItem item, int number) => UpdateItem?.Invoke(item, number);
+        public void OnAddItemToCraft(Item item) => AddItemToCraft?.Invoke(item);
+        public void OnRemoveItemFromCraft(Item item) => RemoveItemFromCraft?.Invoke(item);
+
     }
 }

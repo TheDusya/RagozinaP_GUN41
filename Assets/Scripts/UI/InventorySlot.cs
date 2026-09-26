@@ -21,8 +21,7 @@ namespace Assets.Scripts.UI
         UISignalBus _signalBus;
         Image _border;
         TextMeshProUGUI _text;
-        int _number;
-        int _maxNumber;
+        //TODO: check maxnumber correctness
         public bool IsPicked { get; private set; }
         public bool IsEquippable => _item != null && _item.IsEquippable;
 
@@ -30,7 +29,6 @@ namespace Assets.Scripts.UI
         private void OnInject(UISignalBus signalBus, GameParameters gameParameters)
         {
             _signalBus = signalBus;
-            _maxNumber = gameParameters.SlotCapacity;
             _signalBus.PickSlot += OnOutsideClick;
 
             _border = gameObject.GetComponentsInChildren<Image>().Where(el => el.gameObject.CompareTag(Constants.TagNames.BorderTag)).FirstOrDefault();
@@ -54,22 +52,10 @@ namespace Assets.Scripts.UI
             _border.enabled = false;
         }
 
-        public void SetItem(Item item, int number = 1)
+        protected override void SetNumber(int number)
         {
-            base.SetItem(item);
-            SetNumber(number);
-        }
-
-        private void SetNumber(int number)
-        {
-            _number = number;
-            _text.text = number.ToString();
-        }
-
-        public void UpdateNumber(int number)
-        {
-            Debug.Assert(_number + number > 0 && _number + number <= _maxNumber, "Wrong number update!");
-            SetNumber(number + _number);
+            base.SetNumber(number);
+            _text.text = number > 0 ? number.ToString() : ""; //TODO: better text management
         }
 
         /*public void AddItem(Item item, int addedNumber = 1)

@@ -21,9 +21,13 @@ public class MainInstaller : MonoInstaller
     [SerializeField]
     PlayerSignalBus _playerSignalBus;
     [SerializeField, Header("UI")]
-    GameObject _slotPrefab;
+    GameObject _inventorySlotPrefab;
     [SerializeField]
-    GridLayoutGroup _gridLayout;
+    GameObject _craftSlotInventorySlotPrefab;
+    [SerializeField]
+    GridLayoutGroup _inventoryGridLayout;
+    [SerializeField]
+    GridLayoutGroup _craftInventoryGridLayout;
     [SerializeField]
     UISignalBus _UISignalBus;
     [SerializeField]
@@ -64,8 +68,7 @@ public class MainInstaller : MonoInstaller
         else
             Debug.LogError("Text Manager not found!");
 
-
-
-        Container.BindFactory<InventorySlot, InventorySlotFactory>().FromComponentInNewPrefab(_slotPrefab).UnderTransform(_gridLayout.transform);
+        Container.BindFactory<InventorySlot, InventorySlotFactory>().FromComponentInNewPrefab(_inventorySlotPrefab).UnderTransform(_inventoryGridLayout.transform);
+        Container.BindFactory<DragNDropSlot, DragNDropSlotFactory>().FromComponentInNewPrefab(_craftSlotInventorySlotPrefab).UnderTransform(_craftInventoryGridLayout.transform);
     }
 }
