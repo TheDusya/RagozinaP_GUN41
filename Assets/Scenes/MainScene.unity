@@ -3140,6 +3140,7 @@ MonoBehaviour:
   DescriptionsOnLanguages:
   - Language: 0
     DescriptionsSet: {fileID: 11400000, guid: aba29e4cbfdd09a46a82070d1ab84aa2, type: 2}
+  _defaultLanguage: 0
 --- !u!1 &942634662
 GameObject:
   m_ObjectHideFlags: 0

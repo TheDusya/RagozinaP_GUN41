@@ -28,7 +28,7 @@ namespace Assets.Scripts.Items.Pickups
         public string GetDescription() => Item.Description;
         public void BackToPool()
         {
-            this.gameObject.SetActive(false); //placeholder
+            this.gameObject.SetActive(false); //placeholder, TODO: real pool
         }
     }
 }

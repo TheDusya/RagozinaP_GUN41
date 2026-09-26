@@ -9,7 +9,14 @@ namespace Assets.Scripts.UI
         public event Action<InventorySlot> PickSlot;
         public event Action<InventorySlot> JustUnpickSlot;
 
+        public event Action<InventoryItem> AddItem;
+        public event Action<InventoryItem> RemoveItem;
+        public event Action<InventoryItem, int> UpdateItem;
+
         public void OnPickSlot(InventorySlot slot) => PickSlot?.Invoke(slot);
         public void OnJustUnpickSlot(InventorySlot slot) => JustUnpickSlot?.Invoke(slot);
+        public void OnAddItem(InventoryItem item) => AddItem?.Invoke(item);
+        public void OnRemoveItem(InventoryItem item) => RemoveItem?.Invoke(item);
+        public void OnUpdateItem(InventoryItem item, int number) => UpdateItem?.Invoke(item, number);
     }
 }

@@ -24,7 +24,7 @@ namespace Assets.Scripts.Text
 
         public event Action<string> WriteText;
 
-        public void Start() => SetDescription(_defaultLanguage);
+        public void Awake() => SetDescription(_defaultLanguage);
 
         public void SetDescription(Language language)
         {
@@ -33,9 +33,11 @@ namespace Assets.Scripts.Text
                 Debug.LogError($"{descriptions.Count()} sets of descriptions for language {language}, should be 1");
             else
                 _currentDescriptionsSet = descriptions.First().DescriptionsSet;
+            if (_currentDescriptionsSet == null)
+                Debug.LogError("Description set was null");
         }
 
-        public string GetDefault() => _currentDescriptionsSet.GetDefault();
+        public string GetDefault() =>  _currentDescriptionsSet == null ? null : _currentDescriptionsSet.GetDefault(); //TODO:Fix
 
         public void AskForTextAbout(EntityType entityType) => 
             WriteText.Invoke(_currentDescriptionsSet.GetDescription(entityType));

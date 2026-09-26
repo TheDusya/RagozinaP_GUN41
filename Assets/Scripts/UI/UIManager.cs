@@ -28,6 +28,7 @@ namespace Assets.Scripts.UI
             playerSignalBus.AddFuel += AddFuel;
             playerSignalBus.TakeDamage += TakeDamage;
             playerSignalBus.FuelTick += UpdateFuel;
+            OnCloseInventory();
         }
 
         public void UpdateFuel(float newHealth) => _oilBar.Set(newHealth);

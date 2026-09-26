@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Unity.VisualScripting;
 using Unity.VisualScripting.Dependencies.Sqlite;
 using UnityEngine;
 
@@ -20,8 +21,25 @@ namespace Assets.Scripts.Items.Utilities
         }
         [SerializeField]
         List<CraftingItem> _ingredients;
+        List<Item> _ingrediensList;
         [SerializeField]
-        Item Result;
+        Item _result;
+        public Item _Result { get => _result; }
+
+        private void Awake()
+        {
+            _ingrediensList = _ingredients.Select(i => i.Item).ToList();
+        }
+        public bool IsCraftableFrom(List<Item> items, out List<Item> itemsLeftToAdd)
+        {
+            itemsLeftToAdd = new(_ingrediensList);
+            if (items.Count > _ingredients.Count) 
+                return false;
+            foreach (var item in items)
+                if (!itemsLeftToAdd.Remove(item))
+                    return false;
+            return true;
+        }
         private void OnValidate()
         {
             int max = Constants.Numbers.MaxRecipeLength;

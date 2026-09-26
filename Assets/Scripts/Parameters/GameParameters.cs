@@ -7,7 +7,7 @@ namespace Assets.Scripts.Parameters
     {
         [SerializeField]
         private int _inventorySize;
-        public float InventorySize { get => _inventorySize; }
+        public int InventoryCapacity { get => _inventorySize; }
         [SerializeField]
         private float _dropletOilHeal;
         public float DropletOilHeal { get => _dropletOilHeal; }
@@ -30,6 +30,6 @@ namespace Assets.Scripts.Parameters
         public Color OkToPickColor { get => _okToPickColor; }
         [SerializeField]
         private int _maxItemAmount;
-        public int MaxItemAmount { get => _maxItemAmount; }
+        public int SlotCapacity { get => _maxItemAmount; }
     }
 }

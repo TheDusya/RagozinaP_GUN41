@@ -34,7 +34,7 @@ namespace Assets.Scripts.UI
         private void OnInject(UISignalBus signalBus, GameParameters gameParameters)
         {
             _signalBus = signalBus;
-            _maxNumber = gameParameters.MaxItemAmount;
+            _maxNumber = gameParameters.SlotCapacity;
             _signalBus.PickSlot += OnOutsideClick;
 
             _border = gameObject.GetComponentsInChildren<Image>().Where(el => el.gameObject.CompareTag(Constants.TagNames.BorderTag)).FirstOrDefault();
@@ -74,7 +74,13 @@ namespace Assets.Scripts.UI
             _text.text = number.ToString();
         }
 
-        public void AddItem(Item item, int addedNumber = 1)
+        public void UpdateNumber(int number)
+        {
+            Debug.Assert(_number + number > 0 && _number + number <= _maxNumber, "Wrong number update!");
+            SetNumber(number + _number);
+        }
+
+        /*public void AddItem(Item item, int addedNumber = 1)
         {
             if (item != _item)
                 Debug.LogError("Wrong item added!");
@@ -91,7 +97,7 @@ namespace Assets.Scripts.UI
                 return false;
             _number--;
             return _number > 0;
-        }
+        }*/
 
         public void OnPointerClick(PointerEventData eventData)
         {

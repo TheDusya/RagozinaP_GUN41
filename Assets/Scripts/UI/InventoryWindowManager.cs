@@ -1,4 +1,7 @@
-﻿using Assets.Scripts.Text;
+﻿using Assets.Scripts.Parameters;
+using Assets.Scripts.Text;
+using Assets.Scripts.Utilities;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -6,7 +9,7 @@ using Zenject;
 
 namespace Assets.Scripts.UI
 {
-    internal class InventoryWindow : MonoBehaviour
+    internal class InventoryWindowManager : MonoBehaviour
     {
         [Inject]
         UISignalBus _signalBus;
@@ -22,14 +25,22 @@ namespace Assets.Scripts.UI
         GameObject _currentItem;
         [SerializeField]
         TextMeshProUGUI _currentItemText;
+        [SerializeField]
+        InventorySlot _slotPrefab;
+        [SerializeField]
+        GridLayoutGroup _slotGrid;
 
         Image _confirmButtonImage;
         Image _currentItemImage;
         InventorySlot _currentSlot;
+        ObjectPool<InventorySlot> _slotPool;
+        Dictionary<InventoryItem, InventorySlot> _inventorySlots;
+        int _inventorySize;
 
         [Inject]
-        private void OnInject()
+        private void OnInject(InventorySlotFactory inventorySlotFactory, GameParameters gameParameters)
         {
+            _inventorySize = gameParameters.InventoryCapacity;
             if (_confirmButton == null)
                 Debug.LogError("No confirm button!");
             _confirmButtonImage = _confirmButton.GetComponent<Image>();
@@ -41,15 +52,37 @@ namespace Assets.Scripts.UI
             _currentItemImage = _currentItem.GetComponent<Image>();
             if (_currentItemImage == null)
                 Debug.LogError("No current item image!");
+
+            _slotPool = new ObjectPool<InventorySlot>(inventorySlotFactory, _slotPrefab, _inventorySize);
+            _inventorySlots = new();
         }
 
         private void OnEnable()
         {
             _signalBus.PickSlot += PickSlot;
             _signalBus.JustUnpickSlot += JustUnpickSlot;
-
+            _signalBus.AddItem += AddSlot;
+            _signalBus.RemoveItem += RemoveSlot;
+            _signalBus.UpdateItem += UpdateSlot;
             SetNulls();
         }
+
+        private void AddSlot(InventoryItem item)
+        {
+            var newSlot = _slotPool.Take();
+            newSlot.SetItem(item.Item, item.Num);
+            _inventorySlots[item] = newSlot;
+        }
+
+        private void RemoveSlot(InventoryItem item)
+        {
+            Debug.Assert(_inventorySlots.ContainsKey(item), $"Slot for {item} not found.");
+            var slot = _inventorySlots[item];
+            _inventorySlots.Remove(item);
+            _slotPool.PutBack(slot);
+        }
+
+        private void UpdateSlot(InventoryItem item, int number) => _inventorySlots[item].UpdateNumber(number);
 
         private void SetNulls()
         {
@@ -73,7 +106,14 @@ namespace Assets.Scripts.UI
         {
             _signalBus.PickSlot -= PickSlot;
             _signalBus.JustUnpickSlot -= JustUnpickSlot;
+            _signalBus.AddItem -= AddSlot;
+            _signalBus.RemoveItem -= RemoveSlot;
+            _signalBus.UpdateItem -= UpdateSlot;
         }
 
+        private void OnDestroy()
+        {
+            _slotPool?.Destroy(); //TODO
+        }
     }
 }
