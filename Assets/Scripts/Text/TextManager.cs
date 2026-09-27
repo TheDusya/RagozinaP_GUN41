@@ -28,6 +28,7 @@ namespace Assets.Scripts.Text
 
         public void SetDescription(Language language)
         {
+            _currentLanguage = language;
             var descriptions = DescriptionsOnLanguages.Where(el => el.Language == language);
             if (descriptions.Count() != 1)
                 Debug.LogError($"{descriptions.Count()} sets of descriptions for language {language}, should be 1");

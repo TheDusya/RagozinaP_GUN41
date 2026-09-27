@@ -9,14 +9,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 876c4cb1adfaa7946a79c340be64e68a, type: 3}
+  m_Script: {fileID: 11500000, guid: 3705851bf86503044b18b37b8e4ba0f6, type: 3}
   m_Name: DescriptionsEng
   m_EditorClassIdentifier: 
-  _templateText: It's a template!
+  _templateText: It's a template!!!!!!
   _descriptionsList:
-  - Entity: 7
-    Description: It's a flower
   - Entity: 1
-    Description: It's a stone
-  - Entity: 4
-    Description: Reinforcements, reinforcements, la la la
+    Description: stone!!!!!!!
+  - Entity: 7
+    Description: Flower, it's a flower!!!

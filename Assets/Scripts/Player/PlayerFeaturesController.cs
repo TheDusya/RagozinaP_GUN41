@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using Assets.Scripts.Items.Utilities;
+using UnityEngine;
 using Zenject;
 
 namespace Assets.Scripts.Player
@@ -8,7 +9,7 @@ namespace Assets.Scripts.Player
     [RequireComponent(typeof(PlayerBaseController))]
     [RequireComponent(typeof(PlayerMovementController))]
     [RequireComponent(typeof(PlayerSignalBus))]
-    [RequireComponent(typeof(ViewController))]
+    [RequireComponent(typeof(EquipmentController))]
     internal class PlayerFeaturesController : MonoBehaviour
     {
         private void OnEnable()

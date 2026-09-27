@@ -20,11 +20,12 @@ namespace Assets.Scripts.Text
         private string _templateText;
 
         [SerializeField]
-        private List<DescriptionItem> _descriptionsList = new();
+        private List<DescriptionItem> _descriptionsList;
 
-        private Dictionary<EntityType, string> _descriptionsDictionary = new();
+        private Dictionary<EntityType, string> _descriptionsDictionary;
         public string GetDescription(EntityType type)
         {
+            _descriptionsDictionary ??= new();
             if (_descriptionsDictionary.TryGetValue(type, out var description))
                 return description;
             var found = _descriptionsList.Where(el => el.Entity == type);

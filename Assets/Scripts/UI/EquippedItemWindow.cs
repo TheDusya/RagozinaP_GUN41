@@ -14,7 +14,8 @@ namespace Assets.Scripts.UI
         UISignalBus _UISignalBus;
         Image _spriteImage;
 
-        private void Start()
+        [Inject]
+        private void OnInject()
         {
             _spriteImage = gameObject.GetComponentsInChildren<Image>().Where(el => el.gameObject.CompareTag(Constants.TagNames.SpriteTag)).FirstOrDefault();
             if (_spriteImage == null)

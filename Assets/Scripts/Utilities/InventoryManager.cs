@@ -1,14 +1,10 @@
 ﻿using Assets.Scripts.Parameters;
 using Assets.Scripts.Player;
 using Assets.Scripts.UI;
-using Assets.Scripts.Utilities;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using UnityEngine.UI;
 using Zenject;
-using static Assets.Scripts.Parameters.Constants;
-using static UnityEditor.Progress;
 
 namespace Assets.Scripts.Items.Utilities
 {
