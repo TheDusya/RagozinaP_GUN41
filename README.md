@@ -10,3 +10,7 @@ https://fonts-online.ru/fonts/cornerita
 
 https://sketchfab.com/3d-models/droplet-96e5e3f7c8e24e71b046478906507486
 
+https://thytardigrade.itch.io/low-poly-sci-fi-melee-asset-pack
+
+https://simplepolygon.itch.io/volcanic-rocks
+

@@ -1,4 +1,4 @@
-﻿using Assets.Scripts.Player;
+﻿using Assets.Scripts.Utilities.Buses;
 using UnityEngine;
 using Zenject;
 

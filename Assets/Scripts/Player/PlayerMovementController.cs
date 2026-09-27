@@ -1,5 +1,5 @@
 ﻿using Assets.Scripts.Parameters;
-using Assets.Scripts.Player;
+using Assets.Scripts.Utilities.Buses;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Zenject;

@@ -5,6 +5,7 @@ using Assets.Scripts.Player;
 using Assets.Scripts.Text;
 using Assets.Scripts.UI;
 using Assets.Scripts.Utilities;
+using Assets.Scripts.Utilities.Buses;
 using UnityEngine;
 using UnityEngine.UI;
 using Zenject;
@@ -35,6 +36,8 @@ public class MainInstaller : MonoInstaller
     TextManager _textManager;
     [SerializeField]
     EquippableStorage _equippableStorage;
+    [SerializeField]
+    EnvironmentSignalBus _environmentSignalBus;
     public override void InstallBindings()
     {
         if (_player != null)
@@ -65,6 +68,11 @@ public class MainInstaller : MonoInstaller
             Container.Bind<UISignalBus>().FromInstance(_UISignalBus).AsSingle();
         else
             Debug.LogError("UISignalBus not found!");
+
+        if (_environmentSignalBus != null)
+            Container.Bind<EnvironmentSignalBus>().FromInstance(_environmentSignalBus).AsSingle();
+        else
+            Debug.LogError("EnvironmentSignalBus not found!");
 
         if (_textManager != null)
             Container.Bind<TextManager>().FromInstance(_textManager).AsSingle();

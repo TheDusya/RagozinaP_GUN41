@@ -8,5 +8,5 @@ public enum EntityType
     //others
     Beginning, Death, Day, Night, Tree, Alien, VolcanoAtDay, VolcanoAtNight,
 }
-
 public enum Language { English }
+public enum TimeOfTheDay { Day, Night }

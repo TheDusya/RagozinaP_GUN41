@@ -1,9 +1,9 @@
 ﻿using Assets.Scripts.Items.Utilities;
+using Assets.Scripts.UI;
 using System;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
-namespace Assets.Scripts.UI
+namespace Assets.Scripts.Utilities.Buses
 {
     internal class UISignalBus : MonoBehaviour
     {

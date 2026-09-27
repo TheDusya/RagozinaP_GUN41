@@ -3,7 +3,7 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace Assets.Scripts.Player
+namespace Assets.Scripts.Utilities.Buses
 {
     public class PlayerSignalBus : MonoBehaviour
     {
