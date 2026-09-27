@@ -16,11 +16,7 @@ namespace Assets.Scripts.UI
         [Inject]
         TextManager _textManager;
         [SerializeField]
-        Sprite _goodSprite;
-        [SerializeField]
-        Sprite _badSprite;
-        [SerializeField]
-        GameObject _confirmButton;
+        Button _confirmButton;
         [SerializeField]
         GameObject _currentItem;
         [SerializeField]
@@ -30,9 +26,7 @@ namespace Assets.Scripts.UI
         [SerializeField]
         GridLayoutGroup _slotGrid;
 
-        Image _confirmButtonImage;
         Image _currentItemImage;
-        InventorySlot _currentSlot;
         ObjectPool<InventorySlot> _slotPool;
         Dictionary<InventoryItem, InventorySlot> _inventorySlots;
         int _inventorySize;
@@ -43,9 +37,6 @@ namespace Assets.Scripts.UI
             _inventorySize = gameParameters.InventoryCapacity;
             if (_confirmButton == null)
                 Debug.LogError("No confirm button!");
-            _confirmButtonImage = _confirmButton.GetComponent<Image>();
-            if (_confirmButtonImage == null)
-                Debug.LogError("No confirm button image!");
 
             if (_currentItem == null)
                 Debug.LogError("No current item object");
@@ -86,7 +77,7 @@ namespace Assets.Scripts.UI
 
         private void SetNulls()
         {
-            _confirmButtonImage.sprite = _badSprite;
+            _confirmButton.interactable = false;
             _currentItemImage.enabled = false;
             _currentItemText.text = _textManager.GetDefault(); //TODO: better text management
             _currentItemImage.sprite = null;
@@ -94,10 +85,9 @@ namespace Assets.Scripts.UI
 
         private void PickSlot(InventorySlot slot)
         {
-            _currentSlot = slot;
             _currentItemImage.enabled = true;
             _currentItemImage.sprite = slot.Item.Sprite;
-            _confirmButtonImage.sprite = slot.IsEquippable ? _goodSprite : _badSprite;
+            _confirmButton.interactable = slot.IsEquippable;
             _currentItemText.text = slot.Item.Description ;
         }
         private void JustUnpickSlot(InventorySlot slot) => SetNulls();

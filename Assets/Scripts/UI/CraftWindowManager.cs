@@ -21,11 +21,9 @@ namespace Assets.Scripts.UI
         [Inject]
         TextManager _textManager;
         [SerializeField]
-        Sprite _goodSprite;
-        [SerializeField]
-        Sprite _badSprite;
-        [SerializeField]
         GameObject _confirmButton;
+        [SerializeField]
+        GameObject _hintButton;
         [SerializeField]
         DragNDropSlot _slotPrefab;
         [SerializeField]
@@ -34,10 +32,6 @@ namespace Assets.Scripts.UI
         List<CraftSlot> _craftSlots;
         ObjectPool<DragNDropSlot> _inventorySlotPool;
         Dictionary<InventoryItem, DragNDropSlot> _inventorySlots;
-
-        Image _confirmButtonImage;
-        Image _currentItemImage;
-        InventorySlot _currentSlot;
 
 
         [Inject]
