@@ -44,7 +44,7 @@ namespace Assets.Scripts.UI
         }
 
 
-        public void OnBeginDrag(PointerEventData eventData)
+        public void OnBeginDrag(PointerEventData eventData) //TODO: сорздавать dragItem здесь
         {
             if (_currentSlot != null)
                 _currentSlot.ExtractItem(_item); //TODO: take 1!!!
