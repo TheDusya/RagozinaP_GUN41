@@ -13,6 +13,8 @@ namespace Assets.Scripts.UI
         public event Action<InventoryItem> AddItem;
         public event Action<InventoryItem> RemoveItem;
         public event Action<InventoryItem, int> UpdateItem;
+        public event Action<Item> EquipItem;
+        public event Action UnequipItem; //TODO
 
         public event Action<Item> AddItemToCraft;
         public event Action<Item> RemoveItemFromCraft;
@@ -22,6 +24,8 @@ namespace Assets.Scripts.UI
         public void OnAddItem(InventoryItem item) => AddItem?.Invoke(item);
         public void OnRemoveItem(InventoryItem item) => RemoveItem?.Invoke(item);
         public void OnUpdateItem(InventoryItem item, int number) => UpdateItem?.Invoke(item, number);
+        public void OnEquipItem(Item item) => EquipItem?.Invoke(item);
+        public void OnUnequipItem() => UnequipItem?.Invoke();
         public void OnAddItemToCraft(Item item) => AddItemToCraft?.Invoke(item);
         public void OnRemoveItemFromCraft(Item item) => RemoveItemFromCraft?.Invoke(item);
 

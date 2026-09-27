@@ -1,4 +1,5 @@
-﻿using Assets.Scripts.Parameters;
+﻿using Assets.Scripts.Items.Utilities;
+using Assets.Scripts.Parameters;
 using Assets.Scripts.Text;
 using Assets.Scripts.Utilities;
 using System.Collections.Generic;
@@ -18,7 +19,7 @@ namespace Assets.Scripts.UI
         [SerializeField]
         Button _confirmButton;
         [SerializeField]
-        GameObject _currentItem;
+        Image _currentItemImage;
         [SerializeField]
         TextMeshProUGUI _currentItemText;
         [SerializeField]
@@ -26,7 +27,7 @@ namespace Assets.Scripts.UI
         [SerializeField]
         GridLayoutGroup _slotGrid;
 
-        Image _currentItemImage;
+        Item _currentItem;
         ObjectPool<InventorySlot> _slotPool;
         Dictionary<InventoryItem, InventorySlot> _inventorySlots;
         int _inventorySize;
@@ -38,11 +39,11 @@ namespace Assets.Scripts.UI
             if (_confirmButton == null)
                 Debug.LogError("No confirm button!");
 
-            if (_currentItem == null)
+            /*if (_currentItemWindow == null)
                 Debug.LogError("No current item object");
-            _currentItemImage = _currentItem.GetComponent<Image>();
+            _currentItemImage = _currentItemWindow.GetComponent<Image>();
             if (_currentItemImage == null)
-                Debug.LogError("No current item image!");
+                Debug.LogError("No current item image!");*/
 
             _slotPool = new ObjectPool<InventorySlot>(inventorySlotFactory, _slotPrefab, _inventorySize);
             _inventorySlots = new();
@@ -77,6 +78,7 @@ namespace Assets.Scripts.UI
 
         private void SetNulls()
         {
+            _currentItem = null;
             _confirmButton.interactable = false;
             _currentItemImage.enabled = false;
             _currentItemText.text = _textManager.GetDefault(); //TODO: better text management
@@ -85,13 +87,23 @@ namespace Assets.Scripts.UI
 
         private void PickSlot(InventorySlot slot)
         {
+            _currentItem = slot.Item;
             _currentItemImage.enabled = true;
-            _currentItemImage.sprite = slot.Item.Sprite;
-            _confirmButton.interactable = slot.IsEquippable;
-            _currentItemText.text = slot.Item.Description ;
+            _currentItemImage.sprite = _currentItem.Sprite;
+            _confirmButton.interactable = _currentItem.IsEquippable;
+            _currentItemText.text = _currentItem.Description ;
         }
         private void JustUnpickSlot(InventorySlot slot) => SetNulls();
-
+        public void Equip()
+        {
+            if (!_currentItem.IsEquippable)
+                Debug.LogError($"Trying to equip unequippable item {_currentItem}");
+            else if (_currentItem == null)
+                Debug.LogError($"Trying to equip null");
+            else 
+                _UIsignalBus.OnEquipItem(_currentItem);
+        }
+        
         private void OnDisable()
         {
             _UIsignalBus.PickSlot -= PickSlot;

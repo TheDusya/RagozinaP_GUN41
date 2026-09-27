@@ -2,7 +2,7 @@
 
 namespace Assets.Scripts.Items.Instruments
 {
-    internal class Speaker : Instrument
+    internal class Speaker : Equippable
     {
     }
 }

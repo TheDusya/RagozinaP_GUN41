@@ -5,20 +5,21 @@ using Zenject;
 
 namespace Assets.Scripts.Items.Utilities
 {
-    public abstract class Instrument : MonoBehaviour
+    public abstract class Equippable : MonoBehaviour
     {
         [SerializeField]
         protected Transform _handle;
-        //[Inject]
-        //protected AudioManager _audioManager;
+        [SerializeField]
+        protected Item _item;
         public Transform Handle { get => _handle; }
         public void Equip(Character wielder)
         {
             throw new NotImplementedException();
         }
-        public void MakeSound(AudioClip clip)
+        public void MakeSound()
         {
             throw new NotImplementedException();
         }
+        public bool IsThisIt(Item item) => _item == item;
     }
 }

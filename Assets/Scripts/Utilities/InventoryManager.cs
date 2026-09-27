@@ -27,6 +27,7 @@ namespace Assets.Scripts.Items.Utilities
         {
             _signalBus = signalBus;
             _UIsignalBus = uISignalBus;
+            _UIsignalBus.EquipItem += Equip;
             _signalBus.Obtain += AddItem;
             _itemList = new List<InventoryItem>();
             _inventoryCapacity = gameParameters.InventoryCapacity;
@@ -77,8 +78,11 @@ namespace Assets.Scripts.Items.Utilities
             return res;
         }
 
+        public void Equip(Item item) => _signalBus.OnEquip(item); 
+
         public void OnDisable()
         {
+            _UIsignalBus.EquipItem -= Equip;
             _signalBus.Obtain -= AddItem;
         }
     }

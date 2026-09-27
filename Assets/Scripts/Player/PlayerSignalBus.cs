@@ -15,6 +15,7 @@ namespace Assets.Scripts.Player
         public event Action Click;
 
         public event Action<Item, int> Obtain;
+        public event Action<Item> Equip;
         public event Action InventoryFull;
 
         public event Action<float> AddFuel;
@@ -34,6 +35,7 @@ namespace Assets.Scripts.Player
         public void OnLand() => Jump?.Invoke(false);
 
         public void OnObtain(Item item, int number = 1) => Obtain?.Invoke(item, number);
+        public void OnEquip(Item item) => Equip.Invoke(item);
         public void OnInventaryFull() => InventoryFull.Invoke();
 
         public void OnAddFuel(float amount) => AddFuel?.Invoke(amount);

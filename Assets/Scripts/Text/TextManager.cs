@@ -11,7 +11,7 @@ namespace Assets.Scripts.Text
         private struct LanguageDescriptionSetPair
         {
             public Language Language;
-            public DescriptionsSet DescriptionsSet;
+            public DescriptionsStorage DescriptionsSet;
         }
 
         [SerializeField]
@@ -20,7 +20,7 @@ namespace Assets.Scripts.Text
         Language _defaultLanguage;
 
         private Language _currentLanguage = Language.English;
-        private DescriptionsSet _currentDescriptionsSet;
+        private DescriptionsStorage _currentDescriptionsSet;
 
         public event Action<string> WriteText;
 

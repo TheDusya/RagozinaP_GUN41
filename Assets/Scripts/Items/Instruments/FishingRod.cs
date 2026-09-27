@@ -2,7 +2,7 @@
 
 namespace Assets.Scripts.Items.Instruments
 {
-    internal class FishingRod : Instrument
+    internal class FishingRod : Equippable
     {
     }
 }

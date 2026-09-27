@@ -7,7 +7,7 @@ namespace Assets.Scripts.Player
 {
     public class PlayerBaseController : Character
     {
-        private Instrument _currentItem;
+        private Equippable _currentItem;
         private PlayerSignalBus _signalBus;
 
         [Inject]
@@ -25,7 +25,7 @@ namespace Assets.Scripts.Player
 
         private void EquipInstrument(GameObject instrumentPrefab)
         {
-            _currentItem = Instantiate(instrumentPrefab).GetComponent<Instrument>();
+            _currentItem = Instantiate(instrumentPrefab).GetComponent<Equippable>();
             if (_currentItem == null)
             {
                 Debug.LogError("Instrument Not Found!");

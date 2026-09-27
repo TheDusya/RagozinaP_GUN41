@@ -2,7 +2,7 @@
 
 namespace Assets.Scripts.Items.Instruments
 {
-    internal class Scissors : Instrument
+    internal class Scissors : Equippable
     {
     }
 }

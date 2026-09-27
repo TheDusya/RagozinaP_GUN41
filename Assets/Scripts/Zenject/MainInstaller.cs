@@ -1,4 +1,5 @@
 using Assets.Scripts;
+using Assets.Scripts.Items.Utilities;
 using Assets.Scripts.Parameters;
 using Assets.Scripts.Player;
 using Assets.Scripts.Text;
@@ -32,6 +33,8 @@ public class MainInstaller : MonoInstaller
     UISignalBus _UISignalBus;
     [SerializeField]
     TextManager _textManager;
+    [SerializeField]
+    EquippableStorage _equippableStorage;
     public override void InstallBindings()
     {
         if (_player != null)
@@ -67,6 +70,11 @@ public class MainInstaller : MonoInstaller
             Container.Bind<TextManager>().FromInstance(_textManager).AsSingle();
         else
             Debug.LogError("Text Manager not found!");
+
+        if (_equippableStorage != null)
+            Container.Bind<EquippableStorage>().FromInstance(_equippableStorage).AsSingle();
+        else
+            Debug.LogError("Equippable storage not found!");
 
         Container.BindFactory<InventorySlot, InventorySlotFactory>().FromComponentInNewPrefab(_inventorySlotPrefab).UnderTransform(_inventoryGridLayout.transform);
         Container.BindFactory<DragNDropSlot, DragNDropSlotFactory>().FromComponentInNewPrefab(_craftSlotInventorySlotPrefab).UnderTransform(_craftInventoryGridLayout.transform);
