@@ -14,7 +14,7 @@ namespace Assets.Scripts.Player
         float _maxLightUpDistance;
         float _maxPickUpDistance;
         float _currentDistance = float.MaxValue;
-        ViewItemController _current;
+        PickableController _current;
         bool _isCurrentReachable; 
         PlayerSignalBus _signalBus;
         Color _okToPickColor;
@@ -38,12 +38,12 @@ namespace Assets.Scripts.Player
         {
             Ray ray = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
             RaycastHit hit;
-            ViewItemController outline = null;
+            PickableController outline = null;
             var isHit = Physics.Raycast(ray, out hit, Mathf.Infinity, _layerMask);
             _currentDistance = isHit ? Vector3.Distance(transform.position, hit.point) : float.MaxValue;
             _isCurrentReachable = _currentDistance <= _maxPickUpDistance;
             if (isHit && _currentDistance <= _maxLightUpDistance &&
-                hit.collider.gameObject.TryGetComponent<ViewItemController>(out outline) &&
+                hit.collider.gameObject.TryGetComponent<PickableController>(out outline) &&
                 outline != _current)
             {
                 if (_current != null)

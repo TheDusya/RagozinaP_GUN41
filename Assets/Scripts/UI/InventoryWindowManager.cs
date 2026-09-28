@@ -40,12 +40,6 @@ namespace Assets.Scripts.UI
             if (_confirmButton == null)
                 Debug.LogError("No confirm button!");
 
-            /*if (_currentItemWindow == null)
-                Debug.LogError("No current item object");
-            _currentItemImage = _currentItemWindow.GetComponent<Image>();
-            if (_currentItemImage == null)
-                Debug.LogError("No current item image!");*/
-
             _slotPool = new ObjectPool<InventorySlot>(inventorySlotFactory, _slotPrefab, _inventorySize);
             _inventorySlots = new();
         }
@@ -103,6 +97,7 @@ namespace Assets.Scripts.UI
                 Debug.LogError($"Trying to equip null");
             else 
                 _UIsignalBus.OnEquipItem(_currentItem);
+            _UIsignalBus.OnInventoryWindowSetActivityState(false);
         }
         
         private void OnDisable()

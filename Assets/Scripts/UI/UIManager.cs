@@ -6,6 +6,10 @@ namespace Assets.Scripts.UI
 {
     internal class UIManager : MonoBehaviour
     {
+        [Inject]
+        PlayerSignalBus _playerSignalBus;
+        [Inject]
+        UISignalBus _UISignalBus;
         [SerializeField]
         private OilBar _oilBar;
         [SerializeField]
@@ -14,22 +18,21 @@ namespace Assets.Scripts.UI
         private GameObject _craftWindow;
         [SerializeField]
         private GameObject _pauseWindow;
-
-        PlayerSignalBus _playerSignalBus;
         float _curHealth;
         float _maxHealth;
 
         [Inject]
-        private void Inject(PlayerParameters playerParameters, PlayerSignalBus playerSignalBus)
+        private void Inject(PlayerParameters playerParameters)
         {
-            _playerSignalBus = playerSignalBus;
             _maxHealth = playerParameters.MaxHealth;
             _curHealth = playerParameters.MaxHealth;
-            playerSignalBus.AddFuel += AddFuel;
-            playerSignalBus.TakeDamage += TakeDamage;
-            playerSignalBus.FuelTick += UpdateFuel;
-            OnCloseInventory();
-            OnCloseCraft();
+            _playerSignalBus.AddFuel += AddFuel;
+            _playerSignalBus.TakeDamage += TakeDamage;
+            _playerSignalBus.FuelTick += UpdateFuel;
+            _UISignalBus.InventoryWindowSetActivityState += SetInventoryActivityState;
+            _UISignalBus.CraftWindowSetActivityState += SetCraftActivityState;
+            SetInventoryActivityState(false);
+            SetCraftActivityState(false);
         }
 
         public void UpdateFuel(float newHealth) => _oilBar.Set(newHealth);
@@ -44,11 +47,8 @@ namespace Assets.Scripts.UI
             UpdateFuel(_curHealth);
         }
 
-        public void OnOpenInventory() => _inventoryWindow.SetActive(true);
-        public void OnCloseInventory() =>_inventoryWindow.SetActive(false);
-
-        public void OnOpenCraft() => _craftWindow.SetActive(true);
-        public void OnCloseCraft() => _craftWindow.SetActive(false);
+        public void SetInventoryActivityState(bool value) => _inventoryWindow.SetActive(value);
+        public void SetCraftActivityState(bool value) => _craftWindow.SetActive(value);
 
         public void OnDestroy()
         {

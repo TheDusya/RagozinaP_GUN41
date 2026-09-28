@@ -1358,14 +1358,13 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 935232025}
-        m_TargetAssemblyTypeName: Assets.Scripts.Player.PlayerSignalBus, Assembly-CSharp
-        m_MethodName: 
-        m_Mode: 2
+      - m_Target: {fileID: 935232032}
+        m_TargetAssemblyTypeName: Assets.Scripts.UI.InventoryWindowManager, Assembly-CSharp
+        m_MethodName: Equip
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: Assets.Scripts.Items.Utilities.Item,
-            Assembly-CSharp
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -1530,17 +1529,17 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 935232028}
-        m_TargetAssemblyTypeName: Assets.Scripts.UI.UIManager, Assembly-CSharp
-        m_MethodName: OnOpenCraft
-        m_Mode: 1
+      - m_Target: {fileID: 935232030}
+        m_TargetAssemblyTypeName: Assets.Scripts.Utilities.Buses.UISignalBus, Assembly-CSharp
+        m_MethodName: OnCraftWindowSetActivityState
+        m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
-          m_BoolArgument: 0
+          m_BoolArgument: 1
         m_CallState: 2
 --- !u!1 &380303838
 GameObject:
@@ -2266,17 +2265,17 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 935232028}
-        m_TargetAssemblyTypeName: Assets.Scripts.UI.UIManager, Assembly-CSharp
-        m_MethodName: OnOpenInventory
-        m_Mode: 1
+      - m_Target: {fileID: 935232030}
+        m_TargetAssemblyTypeName: Assets.Scripts.Utilities.Buses.UISignalBus, Assembly-CSharp
+        m_MethodName: OnInventoryWindowSetActivityState
+        m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
-          m_BoolArgument: 0
+          m_BoolArgument: 1
         m_CallState: 1
 --- !u!1 &645401746
 GameObject:
@@ -2805,11 +2804,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1fff8b97bcfc5c241bdc2d6b571a73dc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!1 &858148291 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5664171981521902458, guid: 2077800d34346e54ab5faea91b7362d0, type: 3}
-  m_PrefabInstance: {fileID: 3866080904897425293}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &874895273
 GameObject:
   m_ObjectHideFlags: 0
@@ -3433,6 +3427,8 @@ MonoBehaviour:
   _listElems:
   - Type: 18
     EquippablePrefab: {fileID: 0}
+  - Type: 1
+    EquippablePrefab: {fileID: 5389664461079257077}
 --- !u!114 &935232036
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4218,9 +4214,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -20, y: -55}
-  m_SizeDelta: {x: 50, y: 50}
-  m_Pivot: {x: 1, y: 0}
+  m_AnchoredPosition: {x: -15, y: -5}
+  m_SizeDelta: {x: 80, y: 80}
+  m_Pivot: {x: 1, y: 1}
 --- !u!114 &1214995174
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4265,10 +4261,10 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 935232028}
-        m_TargetAssemblyTypeName: Assets.Scripts.UI.UIManager, Assembly-CSharp
-        m_MethodName: OnCloseCraft
-        m_Mode: 1
+      - m_Target: {fileID: 935232030}
+        m_TargetAssemblyTypeName: Assets.Scripts.Utilities.Buses.UISignalBus, Assembly-CSharp
+        m_MethodName: OnCraftWindowSetActivityState
+        m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -4331,7 +4327,7 @@ MonoBehaviour:
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 1
+  m_HorizontalAlignment: 4
   m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0
@@ -4542,9 +4538,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -20, y: -55}
-  m_SizeDelta: {x: 50, y: 50}
-  m_Pivot: {x: 1, y: 0}
+  m_AnchoredPosition: {x: -15, y: -5}
+  m_SizeDelta: {x: 80, y: 80}
+  m_Pivot: {x: 1, y: 1}
 --- !u!114 &1229208534
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4599,7 +4595,7 @@ MonoBehaviour:
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 1
+  m_HorizontalAlignment: 4
   m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0
@@ -4686,10 +4682,10 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 935232028}
-        m_TargetAssemblyTypeName: Assets.Scripts.UI.UIManager, Assembly-CSharp
-        m_MethodName: OnCloseInventory
-        m_Mode: 1
+      - m_Target: {fileID: 935232030}
+        m_TargetAssemblyTypeName: Assets.Scripts.Utilities.Buses.UISignalBus, Assembly-CSharp
+        m_MethodName: OnInventoryWindowSetActivityState
+        m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -6052,8 +6048,8 @@ RectTransform:
   m_Children:
   - {fileID: 1802205826}
   - {fileID: 396750614}
-  - {fileID: 358783676}
   - {fileID: 622205451}
+  - {fileID: 358783676}
   - {fileID: 1696114430}
   - {fileID: 48811603}
   - {fileID: 1310435164}
@@ -6354,27 +6350,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1550175098}
   m_CullTransparentMesh: 1
---- !u!65 &1573636213
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 858148291}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.0292803, y: 0.015083232, z: 0.023963029}
-  m_Center: {x: -0.0005738884, y: 0, z: -0.00025411128}
 --- !u!1 &1585301157
 GameObject:
   m_ObjectHideFlags: 0
@@ -7074,32 +7049,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1854162585}
   m_CullTransparentMesh: 1
---- !u!1 &1899400184 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 4036168211433094403, guid: 2077800d34346e54ab5faea91b7362d0, type: 3}
-  m_PrefabInstance: {fileID: 3866080904897425293}
-  m_PrefabAsset: {fileID: 0}
---- !u!65 &1899400187
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1899400184}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.0292803, y: 0.015083232, z: 0.023963029}
-  m_Center: {x: -0.0005738884, y: 0, z: -0.00025411128}
 --- !u!1 &1909919031
 GameObject:
   m_ObjectHideFlags: 0
@@ -8112,18 +8061,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 6367116473518417202, guid: 2077800d34346e54ab5faea91b7362d0, type: 3}
-    - {fileID: 4840453032610757115, guid: 2077800d34346e54ab5faea91b7362d0, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 5664171981521902458, guid: 2077800d34346e54ab5faea91b7362d0, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1573636213}
-    - targetCorrespondingSourceObject: {fileID: 4036168211433094403, guid: 2077800d34346e54ab5faea91b7362d0, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1899400187}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 2077800d34346e54ab5faea91b7362d0, type: 3}
 --- !u!1001 &4674441128742946635
 PrefabInstance:
@@ -8239,6 +8180,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 62013b7b8a8fb6e4d9b7e4c0db36d2da, type: 3}
+--- !u!114 &5389664461079257077 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: -4653490270649214761, guid: 62013b7b8a8fb6e4d9b7e4c0db36d2da, type: 3}
+  m_PrefabInstance: {fileID: 5389664461079257076}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27fc1802666788a45ad97ad640062aa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &5464687441922070965
 PrefabInstance:
   m_ObjectHideFlags: 0

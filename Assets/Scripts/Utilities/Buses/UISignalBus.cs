@@ -7,6 +7,9 @@ namespace Assets.Scripts.Utilities.Buses
 {
     internal class UISignalBus : MonoBehaviour
     {
+        public event Action<bool> InventoryWindowSetActivityState;
+        public event Action<bool> CraftWindowSetActivityState;
+
         public event Action<InventorySlot> PickSlot;
         public event Action<InventorySlot> JustUnpickSlot;
 
@@ -18,6 +21,9 @@ namespace Assets.Scripts.Utilities.Buses
 
         public event Action<Item> AddItemToCraft;
         public event Action<Item> RemoveItemFromCraft;
+
+        public void OnInventoryWindowSetActivityState(bool value) => InventoryWindowSetActivityState?.Invoke(value);
+        public void OnCraftWindowSetActivityState(bool value) => CraftWindowSetActivityState?.Invoke(value);
 
         public void OnPickSlot(InventorySlot slot) => PickSlot?.Invoke(slot);
         public void OnJustUnpickSlot(InventorySlot slot) => JustUnpickSlot?.Invoke(slot);

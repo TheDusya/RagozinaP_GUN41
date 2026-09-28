@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Assets.Scripts.Items.Utilities
 {
-    public class ViewItemController : MonoBehaviour
+    public class PickableController : MonoBehaviour
     {
         private Outline _outline;
         private InventoryPickup _inventoryPickup;

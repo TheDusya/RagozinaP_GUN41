@@ -23,6 +23,8 @@ namespace Assets.Scripts.Utilities.Buses
         public event Action<float> FuelTick;
         public event Action Die;
 
+        public event Action<PlayerMode> SetMode;
+
         public void OnForward(InputValue value) => Move?.Invoke(MovementDirection.Forward, value.isPressed);
         public void OnBack(InputValue value) => Move?.Invoke(MovementDirection.Backward, value.isPressed);
         public void OnRight(InputValue value) => Move?.Invoke(MovementDirection.Right, value.isPressed);
@@ -35,13 +37,15 @@ namespace Assets.Scripts.Utilities.Buses
         public void OnLand() => Jump?.Invoke(false);
 
         public void OnObtain(Item item, int number = 1) => Obtain?.Invoke(item, number);
-        public void OnEquip(Item item) => Equip.Invoke(item);
-        public void OnInventaryFull() => InventoryFull.Invoke();
+        public void OnEquip(Item item) => Equip?.Invoke(item);
+        public void OnInventaryFull() => InventoryFull?.Invoke();
 
         public void OnAddFuel(float amount) => AddFuel?.Invoke(amount);
         public void OnTakeDamage(float amount) => TakeDamage?.Invoke(amount);
         public void OnFuelTick(float current) => FuelTick?.Invoke(current);
         public void OnDie() => Die?.Invoke();
+
+        public void OnSetMode(PlayerMode mode) => SetMode?.Invoke(mode);
 
     }
 }

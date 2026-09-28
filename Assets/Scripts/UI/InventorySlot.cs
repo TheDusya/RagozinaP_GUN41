@@ -50,26 +50,6 @@ namespace Assets.Scripts.UI
             base.SetNumber(number);
             _text.text = number > 0 ? number.ToString() : ""; //TODO: better text management
         }
-
-        /*public void AddItem(Item item, int addedNumber = 1)
-        {
-            if (item != _item)
-                Debug.LogError("Wrong item added!");
-            else if (_number + addedNumber > _maxNumber)
-                Debug.LogError("Max item number exceeded!");
-            else
-                SetNumber(_number + addedNumber);
-        }
-
-        public bool TryTakeAndCheckIfLeft()
-        {
-            Debug.Assert(_number > 0, "InventoryItem empty");
-            if (!Item.IsStackable)
-                return false;
-            _number--;
-            return _number > 0;
-        }*/
-
         public void OnPointerClick(PointerEventData eventData)
         {
             if (!IsPicked)
@@ -80,7 +60,6 @@ namespace Assets.Scripts.UI
                 _signalBus.OnJustUnpickSlot(this);
             }
         }
-
         public void OnOutsideClick(InventorySlot slot)
         {
             if (slot != this)

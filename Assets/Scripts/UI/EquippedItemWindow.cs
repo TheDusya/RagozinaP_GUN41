@@ -22,6 +22,7 @@ namespace Assets.Scripts.UI
             if (_spriteImage == null)
                 Debug.LogError("Sprite not found!");
             _spriteImage.sprite = null;
+            _spriteImage.enabled = false;
         }
 
         private void OnEnable()
@@ -30,11 +31,18 @@ namespace Assets.Scripts.UI
             _UISignalBus.EquipItem += Equip;
             _UISignalBus.UnequipItem += Unequip;
             _UISignalBus.RemoveItem += Remove;
-
         }
 
-        private void Equip(Item item) => _spriteImage.sprite = item.Sprite;
-        private void Unequip() => _spriteImage.sprite = null;
+        private void Equip(Item item)
+        {
+            _spriteImage.enabled = true;
+            _spriteImage.sprite = item.Sprite;
+        }
+        private void Unequip()
+        {
+            _spriteImage.enabled = false;
+            _spriteImage.sprite = null;
+        }
         private void Remove(InventoryItem item)
         {
             throw new NotImplementedException();
