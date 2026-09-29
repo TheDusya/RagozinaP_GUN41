@@ -20,7 +20,7 @@ namespace Assets.Scripts.Utilities.Dictionaries
         [SerializeField]
         private List<ListItem> _list;
 
-        private Dictionary<Tkey, TValue> _dictionary;
+        private Dictionary<Tkey, TValue> _dictionary = new();
         public bool TryGetValue(Tkey key, out TValue value)
         {
             value = _placeholder;
@@ -44,7 +44,7 @@ namespace Assets.Scripts.Utilities.Dictionaries
 
         public virtual TValue GetValue(Tkey key)
         {
-            if (_dictionary.TryGetValue(key, out var value))
+            if (TryGetValue(key, out var value))
                 return value;
             else
                 return GetDefault();

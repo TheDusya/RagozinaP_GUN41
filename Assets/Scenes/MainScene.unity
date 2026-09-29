@@ -7910,6 +7910,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5380233219289253589, guid: 9a24b0e769e0ace4cb42daafedfb4dd5, type: 3}
+      propertyPath: _item
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7029057651954049313, guid: 9a24b0e769e0ace4cb42daafedfb4dd5, type: 3}
       propertyPath: m_Name
       value: FlowerPrefab

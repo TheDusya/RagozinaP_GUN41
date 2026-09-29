@@ -15,8 +15,6 @@ namespace Assets.Scripts.UI
     {
         [Inject]
         UISignalBus _UIsignalBus;
-        [Inject]
-        TextManager _textManager;
         [SerializeField]
         Button _confirmButton;
         [SerializeField]
@@ -76,7 +74,7 @@ namespace Assets.Scripts.UI
             _currentItem = null;
             _confirmButton.interactable = false;
             _currentItemImage.enabled = false;
-            _currentItemText.text = _textManager.GetDefaultText(); //TODO: better text management
+            //_currentItemText.text = _textManager.GetDefaultText(); //TODO: better text management
             _currentItemImage.sprite = null;
         }
 

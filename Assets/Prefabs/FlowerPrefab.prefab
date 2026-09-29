@@ -13,8 +13,7 @@ GameObject:
   - component: {fileID: 9091997248551772822}
   - component: {fileID: 3572480970735736972}
   - component: {fileID: 4025605940098188650}
-  - component: {fileID: 5380233219289253589}
-  - component: {fileID: -4896506443666858807}
+  - component: {fileID: 3358368577646242347}
   m_Layer: 9
   m_Name: FlowerPrefab
   m_TagString: Untagged
@@ -128,7 +127,7 @@ MonoBehaviour:
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
---- !u!114 &5380233219289253589
+--- !u!114 &3358368577646242347
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -137,19 +136,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 7029057651954049313}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 002e826e9f6591640a7db2dd3636e29a, type: 3}
+  m_Script: {fileID: 11500000, guid: 5f60821b2dc6ee64a8fe1378b960126d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _item: {fileID: 11400000, guid: 9d77e9e7a140f6e4cb4d4ca6790fddae, type: 2}
---- !u!114 &-4896506443666858807
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7029057651954049313}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 033ad5d72e55b3543a6ca39829aa0f54, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  _entity: 7

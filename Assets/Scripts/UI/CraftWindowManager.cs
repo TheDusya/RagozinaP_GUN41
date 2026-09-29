@@ -16,8 +16,6 @@ namespace Assets.Scripts.UI
     {
         [Inject]
         UISignalBus _UIsignalBus;
-        [Inject]
-        TextManager _textManager;
         [SerializeField]
         GameObject _confirmButton;
         [SerializeField]

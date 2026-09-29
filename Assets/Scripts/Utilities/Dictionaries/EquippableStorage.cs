@@ -19,7 +19,7 @@ namespace Assets.Scripts.Items.Utilities
         [SerializeField]
         private List<ListItem> _list;
 
-        private Dictionary<EntityType, Equippable> _realDictionary;
+        private Dictionary<EntityType, Equippable> _realDictionary = new();
         public Equippable GetEquippable(EntityType key)
         {
             if (_realDictionary.TryGetValue(key, out var equippable))
