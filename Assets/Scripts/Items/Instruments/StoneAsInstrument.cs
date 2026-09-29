@@ -2,7 +2,7 @@
 
 namespace Assets.Scripts.Items.Instruments
 {
-    internal class StoneAsInstrument : Equippable
+    public class StoneAsInstrument : Equippable
     {
     }
 }

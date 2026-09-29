@@ -2,7 +2,7 @@
 {
     public interface IPickable
     {
-        public Item Item { get; }
+        public EntityType Item { get; }
         public void Pick();
         public void BackToPool();
     }

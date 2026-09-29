@@ -10,4 +10,4 @@ public enum EntityType
 }
 public enum Language { English }
 public enum TimeOfTheDay { Day, Night }
-public enum PlayerMode { Interact, Research }
+public enum PlayerMode { PickUp, Research, WithInstrument }

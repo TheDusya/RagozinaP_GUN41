@@ -21,8 +21,10 @@ namespace Assets.Scripts.Player
         {
             _signalBus.Die += Die;
         }
+        public void Obtain(EntityType item, int number = 1) => _signalBus.OnObtain(item, number);
+        public void Lose(EntityType item) => _signalBus.OnLose(item);
+        public void Unequip() => _signalBus.OnUnequip();
 
-        public void Obtain(Item item) => _signalBus.OnObtain(item);
 
         private void EquipInstrument(GameObject instrumentPrefab)
         {

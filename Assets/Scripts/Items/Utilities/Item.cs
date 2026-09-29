@@ -8,7 +8,7 @@ namespace Assets.Scripts.Items.Utilities
     {
         [SerializeField] 
         private EntityType _itemType;
-        public EntityType ItemType => _itemType;
+        public EntityType EntityType => _itemType;
         [SerializeField] 
         private string _name;
         public string Name => _name;
@@ -28,6 +28,6 @@ namespace Assets.Scripts.Items.Utilities
         private bool _isUsableInCraft;
         public bool IsUsableInCraft => _isUsableInCraft;
 
-        public bool IsEqual(Item other) => other.ItemType == ItemType;
+        public bool IsEqual(Item other) => other.EntityType == EntityType;
     }
 }

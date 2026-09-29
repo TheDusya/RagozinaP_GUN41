@@ -8,7 +8,7 @@ namespace Assets.Scripts.Items.Pickups
 {
     public class Droplet : AreaPickup
     {
-        public override Item Item => null; //we don't need it for now
+        public override EntityType Item => EntityType.Droplet; //we don't need it for now
         private float _healingPower;
 
         [Inject]

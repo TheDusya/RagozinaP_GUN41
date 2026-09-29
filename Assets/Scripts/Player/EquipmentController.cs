@@ -17,26 +17,25 @@ namespace Assets.Scripts.Player
         public void OnEnable()
         {
             _signalBus.Equip += Equip;
+            _signalBus.Unequip += Unequip;
         }
 
         private void Equip(Item item)
         {
-            var equippable = _storage.GetEquippable(item.ItemType);
+            var equippable = _storage.GetEquippable(item.EntityType);
             _currentEquippable = equippable;
             _currentEquippable.gameObject.SetActive(true);
         }
 
-        private void Unequip(Item item)
+        private void Unequip()
         {
-            var equippable = _storage.GetEquippable(item.ItemType);
-            if (_currentEquippable != equippable)
-                Debug.LogError("Wrong equippable");
-            _currentEquippable.gameObject.SetActive(false);
+            _currentEquippable.gameObject.SetActive(false); //TODO: pool?
             _currentEquippable = null;
         }
         public void OnDisable()
         {
             _signalBus.Equip -= Equip;
+            _signalBus.Unequip -= Unequip;
         }
     }
 }

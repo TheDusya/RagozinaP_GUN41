@@ -12,6 +12,7 @@ namespace Assets.Scripts.Items.Utilities
         [SerializeField]
         protected Item _item;
         public Transform Handle { get => _handle; }
+        public EntityType EntityType => _item.EntityType;
         public void Equip(Character wielder)
         {
             throw new NotImplementedException();

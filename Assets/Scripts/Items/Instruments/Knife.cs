@@ -2,7 +2,7 @@
 
 namespace Assets.Scripts.Items.Instruments
 {
-    internal class Knife : Equippable
+    public class Knife : Equippable
     {
     }
 }

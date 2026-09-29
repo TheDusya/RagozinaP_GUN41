@@ -21,10 +21,13 @@ namespace Assets.Scripts.Parameters
         */
         [SerializeField]
         private float _inventoryPickUpRadius;
-        public float InventoryPickUoRadius { get => _inventoryPickUpRadius; }
+        public float ItemInteractionRadius { get => _inventoryPickUpRadius; }
         [SerializeField]
         private float _itemLightUpRadius;
-        public float ItemLightUpRadius { get => _itemLightUpRadius; }
+        public float ItemSeenRadius { get => _itemLightUpRadius; }
+        [SerializeField]
+        private float _itemResearchedRadius;
+        public float ItemResearchedRadius { get => _itemResearchedRadius; }
         [SerializeField, Header("UI")]
         private Color _notOkToPickColor;
         public Color NotOkToPickColor { get => _notOkToPickColor; }

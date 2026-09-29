@@ -13,7 +13,7 @@ namespace Assets.Scripts.Items.Pickups
     public abstract class AreaPickup : MonoBehaviour, IPickable
     {
         protected PlayerBaseController _player;
-        public abstract Item Item { get; }
+        public abstract EntityType Item { get; }
 
         [Inject]
         private void OnInject(PlayerBaseController player)

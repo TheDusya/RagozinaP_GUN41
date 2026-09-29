@@ -45,7 +45,6 @@ GameObject:
   - component: {fileID: 3853212222617405087}
   - component: {fileID: 3434564409994084781}
   - component: {fileID: 4610753884476944728}
-  - component: {fileID: -5366734533644472991}
   - component: {fileID: -4653490270649214761}
   m_Layer: 9
   m_Name: StonePrefab
@@ -171,19 +170,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 002e826e9f6591640a7db2dd3636e29a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _item: {fileID: 11400000, guid: c61d8a2625f436246b1114561a99808c, type: 2}
---- !u!114 &-5366734533644472991
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7212285359469633292}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 033ad5d72e55b3543a6ca39829aa0f54, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  _item: 0
 --- !u!114 &-4653490270649214761
 MonoBehaviour:
   m_ObjectHideFlags: 0

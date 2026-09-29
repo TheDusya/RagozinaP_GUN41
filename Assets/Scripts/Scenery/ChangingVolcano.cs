@@ -5,14 +5,14 @@ using Zenject;
 
 namespace Assets.Scripts.Scenery
 {
-    public class VolcanoMain : MonoBehaviour
+    public class ChangingVolcano : MonoBehaviour
     {
         [Inject]
         EnvironmentSignalBus _environmentSignalBus;
         [SerializeField]
-        Volcano _activeVolcano;
+        SleepingVolcano _activeVolcano;
         [SerializeField]
-        Volcano _sleepingVolcano;
+        SleepingVolcano _sleepingVolcano;
         bool _isActive;
 
         public void OnEnable()
@@ -35,19 +35,18 @@ namespace Assets.Scripts.Scenery
             }
         }
 
-
         private void VolcanoOn()
         {
             _isActive = true;
-            _activeVolcano.On();
-            _sleepingVolcano.Off();
+            _activeVolcano.gameObject.SetActive(true);
+            _sleepingVolcano.gameObject.SetActive(false);
         }
 
         private void VolcanoOff()
         {
             _isActive = false;
-            _activeVolcano.Off();
-            _sleepingVolcano.On();
+            _activeVolcano.gameObject.SetActive(false);
+            _sleepingVolcano.gameObject.SetActive(true);
         }
         public void OnDisable()
         {

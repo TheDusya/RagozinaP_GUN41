@@ -6,6 +6,7 @@ using Assets.Scripts.Text;
 using Assets.Scripts.UI;
 using Assets.Scripts.Utilities;
 using Assets.Scripts.Utilities.Buses;
+using Assets.Scripts.Utilities.Dictionaries;
 using UnityEngine;
 using UnityEngine.UI;
 using Zenject;
@@ -14,14 +15,14 @@ public class MainInstaller : MonoInstaller
 {
     [SerializeField]
     PlayerBaseController _player; //no multiplayer
-    [SerializeField]
+    [SerializeField, Header("Parameters")]
     AimingParameters _aimingParameters;
     [SerializeField]
     GameParameters _gameParameters;
     [SerializeField]
     PlayerParameters _playerParameters;
     [SerializeField]
-    PlayerSignalBus _playerSignalBus;
+    SurroundingsParameters _surroundingsParameters;
     [SerializeField, Header("UI")]
     GameObject _inventorySlotPrefab;
     [SerializeField]
@@ -30,14 +31,18 @@ public class MainInstaller : MonoInstaller
     GridLayoutGroup _inventoryGridLayout;
     [SerializeField]
     GridLayoutGroup _craftInventoryGridLayout;
+    [SerializeField, Header("Buses")]
+    PlayerSignalBus _playerSignalBus;
     [SerializeField]
     UISignalBus _UISignalBus;
     [SerializeField]
-    TextManager _textManager;
-    [SerializeField]
+    EnvironmentSignalBus _environmentSignalBus; //TODO: maybe get rid of it
+    [SerializeField, Header("Dictionaries")]
     EquippableStorage _equippableStorage;
     [SerializeField]
-    EnvironmentSignalBus _environmentSignalBus;
+    TextManager _textManager;
+    [SerializeField]
+    ItemDictionary _itemDictionary;
     public override void InstallBindings()
     {
         if (_player != null)
@@ -45,6 +50,7 @@ public class MainInstaller : MonoInstaller
         else
             Debug.LogError("Player not found!");
         if (_aimingParameters != null)
+        //Parameters
             Container.Bind<AimingParameters>().FromInstance(_aimingParameters).AsSingle();
         else
             Debug.LogError("AimingParameters not found!");
@@ -59,6 +65,11 @@ public class MainInstaller : MonoInstaller
         else
             Debug.LogError("PlayerParameters not found!");
 
+        if (_surroundingsParameters != null)
+            Container.Bind<SurroundingsParameters>().FromInstance(_surroundingsParameters).AsSingle();
+        else
+            Debug.LogError("SurroundingsParameters not found!");
+        //Buses
         if (_playerSignalBus != null)
             Container.Bind<PlayerSignalBus>().FromInstance(_playerSignalBus).AsSingle();
         else
@@ -73,7 +84,7 @@ public class MainInstaller : MonoInstaller
             Container.Bind<EnvironmentSignalBus>().FromInstance(_environmentSignalBus).AsSingle();
         else
             Debug.LogError("EnvironmentSignalBus not found!");
-
+        //Dictionaries
         if (_textManager != null)
             Container.Bind<TextManager>().FromInstance(_textManager).AsSingle();
         else
@@ -83,6 +94,11 @@ public class MainInstaller : MonoInstaller
             Container.Bind<EquippableStorage>().FromInstance(_equippableStorage).AsSingle();
         else
             Debug.LogError("Equippable storage not found!");
+
+        if (_itemDictionary != null)
+            Container.Bind<ItemDictionary>().FromInstance(_itemDictionary).AsSingle();
+        else
+            Debug.LogError("Item dictionary not found!");
 
         Container.BindFactory<InventorySlot, InventorySlotFactory>().FromComponentInNewPrefab(_inventorySlotPrefab).UnderTransform(_inventoryGridLayout.transform);
         Container.BindFactory<DragNDropSlot, DragNDropSlotFactory>().FromComponentInNewPrefab(_craftSlotInventorySlotPrefab).UnderTransform(_craftInventoryGridLayout.transform);

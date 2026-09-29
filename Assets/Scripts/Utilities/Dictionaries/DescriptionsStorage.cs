@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-namespace Assets.Scripts.Text
+namespace Assets.Scripts.Utilities.Dictionaries
 {
-    [CreateAssetMenu(fileName = "Descriptions")]
+    [CreateAssetMenu(fileName = "DescriptionsStorage")]
     public class DescriptionsStorage : ScriptableObject
     {
         [Serializable]

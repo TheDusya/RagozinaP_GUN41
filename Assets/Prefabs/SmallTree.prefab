@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8872442329450571322}
   - component: {fileID: 2983842459863868446}
+  - component: {fileID: 7948615952985281166}
   m_Layer: 0
   m_Name: SmallTree
   m_TagString: Untagged
@@ -51,6 +52,19 @@ MonoBehaviour:
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
+--- !u!114 &7948615952985281166
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1049272400162783427}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c0212a79f14c49b4ab03cda215ed5260, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _entityType: 24
 --- !u!1001 &1243263210519835953
 PrefabInstance:
   m_ObjectHideFlags: 0

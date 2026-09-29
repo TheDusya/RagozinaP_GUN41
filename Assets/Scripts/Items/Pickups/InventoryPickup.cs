@@ -11,8 +11,8 @@ namespace Assets.Scripts.Items.Pickups
         PlayerBaseController _player;
         public bool IsReachable { get; set; }
         [SerializeField]
-        protected Item _item;
-        public Item Item { get => _item; }
+        protected EntityType _item; //TODO: Entity : Dictionary
+        public EntityType Item { get => _item; }
 
         [Inject]
         private void OnInject(PlayerBaseController player)
@@ -25,7 +25,7 @@ namespace Assets.Scripts.Items.Pickups
             _player.Obtain(Item);
             BackToPool();
         }
-        public string GetDescription() => Item.Description;
+        //public string GetDescription() => Item.Description;
         public void BackToPool()
         {
             this.gameObject.SetActive(false); //placeholder, TODO: real pool

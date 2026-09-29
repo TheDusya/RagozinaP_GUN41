@@ -2,7 +2,7 @@
 
 namespace Assets.Scripts.Items.Instruments
 {
-    internal class OilExtractor : Equippable
+    public class OilExtractor : Equippable
     {
     }
 }

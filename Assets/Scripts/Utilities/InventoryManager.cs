@@ -1,6 +1,7 @@
 ﻿using Assets.Scripts.Parameters;
 using Assets.Scripts.UI;
 using Assets.Scripts.Utilities.Buses;
+using Assets.Scripts.Utilities.Dictionaries;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -13,22 +14,26 @@ namespace Assets.Scripts.Items.Utilities
         private int _inventoryCapacity;
         private int _slotCapacity;
 
+        [Inject]
         private PlayerSignalBus _signalBus;
+        [Inject]
         private UISignalBus _UIsignalBus;
+        [Inject]
+        private ItemDictionary _itemDictionary;
         private List<InventoryItem> _itemList;
         private bool IsFull => _itemList.Count >= _inventoryCapacity;
 
         [Inject]
-        private void OnInject(PlayerSignalBus signalBus, UISignalBus uISignalBus, GameParameters gameParameters)
+        private void OnInject(GameParameters gameParameters)
         {
-            _signalBus = signalBus;
-            _UIsignalBus = uISignalBus;
             _UIsignalBus.EquipItem += Equip;
-            _signalBus.Obtain += AddItem;
+            _signalBus.Obtain += ObtainEntity;
             _itemList = new List<InventoryItem>();
             _inventoryCapacity = gameParameters.InventoryCapacity;
             _slotCapacity = gameParameters.SlotCapacity;
         }
+
+        private void ObtainEntity(EntityType entityType, int number) => AddItem(_itemDictionary.GetValue(entityType), number);
 
         public void AddItem(Item newItem, int number = 1) 
         {
@@ -79,7 +84,7 @@ namespace Assets.Scripts.Items.Utilities
         public void OnDisable()
         {
             _UIsignalBus.EquipItem -= Equip;
-            _signalBus.Obtain -= AddItem;
+            _signalBus.Obtain -= ObtainEntity;
         }
     }
 }

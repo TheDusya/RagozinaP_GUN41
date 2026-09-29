@@ -9,7 +9,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f89102a3d038404389089623b686c07, type: 3}
-  m_Name: UIBinding
+  m_Script: {fileID: 11500000, guid: b75ce3b6fe6165343aacf1e058b48865, type: 3}
+  m_Name: SurroundingsParameters
   m_EditorClassIdentifier: 
-  _oilBbar: {fileID: 0}
+  _dropFromTree: 08000000090000000a000000
+  _dropFromTreeMin: 1
+  _dropFromTreeMax: 3
+  _oilExtractedFromTree: 20
+  _instrumentForTreeCutting: 16
+  _instrumentForOilExtraction: 18

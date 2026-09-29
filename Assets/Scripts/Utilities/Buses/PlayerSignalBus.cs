@@ -14,8 +14,10 @@ namespace Assets.Scripts.Utilities.Buses
         public event Action<Vector2> MoveCamera;
         public event Action Click;
 
-        public event Action<Item, int> Obtain;
+        public event Action<EntityType, int> Obtain; //TODO: It's an ugly template, to be fixed
+        public event Action<EntityType, int> Lose; //TODO: It's an ugly template, to be fixed
         public event Action<Item> Equip;
+        public event Action Unequip;
         public event Action InventoryFull;
 
         public event Action<float> AddFuel;
@@ -36,8 +38,10 @@ namespace Assets.Scripts.Utilities.Buses
         public void OnJump() => Jump?.Invoke(true);
         public void OnLand() => Jump?.Invoke(false);
 
-        public void OnObtain(Item item, int number = 1) => Obtain?.Invoke(item, number);
+        public void OnObtain(EntityType item, int number = 1) => Obtain?.Invoke(item, number);
+        public void OnLose(EntityType item, int number = 1) => Lose?.Invoke(item, number);
         public void OnEquip(Item item) => Equip?.Invoke(item);
+        public void OnUnequip() => Unequip?.Invoke();
         public void OnInventaryFull() => InventoryFull?.Invoke();
 
         public void OnAddFuel(float amount) => AddFuel?.Invoke(amount);

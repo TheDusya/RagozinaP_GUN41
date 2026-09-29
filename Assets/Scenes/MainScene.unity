@@ -3268,12 +3268,10 @@ GameObject:
   - component: {fileID: 935232028}
   - component: {fileID: 935232030}
   - component: {fileID: 935232029}
-  - component: {fileID: 935232031}
   - component: {fileID: 935232032}
   - component: {fileID: 935232034}
   - component: {fileID: 935232033}
   - component: {fileID: 935232036}
-  - component: {fileID: 935232035}
   m_Layer: 0
   m_Name: GameManagers
   m_TagString: Untagged
@@ -3336,22 +3334,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bad67da40a29bae40b7433329fe2f5c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &935232031
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 935232025}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 29bc02a1f9b335f42be8b3220c979617, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  DescriptionsOnLanguages:
-  - Language: 0
-    DescriptionsSet: {fileID: 11400000, guid: aba29e4cbfdd09a46a82070d1ab84aa2, type: 2}
-  _defaultLanguage: 0
 --- !u!114 &935232032
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3412,23 +3394,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 3a5f16888b6e5a04585c7b3f6bebf2b4, type: 2}
   - {fileID: 11400000, guid: 0657035a2427b184bb6ee4b8c41094f2, type: 2}
   - {fileID: 11400000, guid: 3616e20d9ea681547b82c57b2562c515, type: 2}
---- !u!114 &935232035
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 935232025}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3d244c4c6a38c5744b4962bc3db6232b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _listElems:
-  - Type: 18
-    EquippablePrefab: {fileID: 0}
-  - Type: 1
-    EquippablePrefab: {fileID: 5389664461079257077}
 --- !u!114 &935232036
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5482,15 +5447,17 @@ MonoBehaviour:
   _aimingParameters: {fileID: 11400000, guid: e6750f97438979b45b5a6146fee19e5e, type: 2}
   _gameParameters: {fileID: 11400000, guid: 8972c57295b61124b9351714a2c26514, type: 2}
   _playerParameters: {fileID: 11400000, guid: 1bfb68892c236e0498548943360308fb, type: 2}
-  _playerSignalBus: {fileID: 1610125356}
+  _surroundingsParameters: {fileID: 11400000, guid: 4a0f73438ec554a43acce0b26eb4dd44, type: 2}
   _inventorySlotPrefab: {fileID: 6714058737734365849, guid: a077b79a78c6c7b4cab38d07dd76223a, type: 3}
   _craftSlotInventorySlotPrefab: {fileID: 8682283249147789093, guid: 2fa444f886f5e1d4e92eeb8518a69316, type: 3}
   _inventoryGridLayout: {fileID: 1238846898}
   _craftInventoryGridLayout: {fileID: 177817229}
+  _playerSignalBus: {fileID: 1610125356}
   _UISignalBus: {fileID: 935232030}
-  _textManager: {fileID: 935232031}
-  _equippableStorage: {fileID: 935232035}
   _environmentSignalBus: {fileID: 935232036}
+  _equippableStorage: {fileID: 11400000, guid: 3371cc2feb83a294a9fb8a57b72fedfc, type: 2}
+  _textManager: {fileID: 11400000, guid: a6b4bd5809450ab4cb07e34164727b9c, type: 2}
+  _itemDictionary: {fileID: 11400000, guid: 3340d64bbe1863c4887ce16873101891, type: 2}
 --- !u!114 &1361493110
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8180,17 +8147,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 62013b7b8a8fb6e4d9b7e4c0db36d2da, type: 3}
---- !u!114 &5389664461079257077 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: -4653490270649214761, guid: 62013b7b8a8fb6e4d9b7e4c0db36d2da, type: 3}
-  m_PrefabInstance: {fileID: 5389664461079257076}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 27fc1802666788a45ad97ad640062aa9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1001 &5464687441922070965
 PrefabInstance:
   m_ObjectHideFlags: 0
