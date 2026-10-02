@@ -26,6 +26,7 @@ namespace Assets.Scripts.Utilities.Buses
         public event Action Die;
 
         public event Action<PlayerMode> SetMode;
+        public event Action ResearchClick;
 
         public void OnForward(InputValue value) => Move?.Invoke(MovementDirection.Forward, value.isPressed);
         public void OnBack(InputValue value) => Move?.Invoke(MovementDirection.Backward, value.isPressed);
@@ -41,7 +42,7 @@ namespace Assets.Scripts.Utilities.Buses
         public void OnObtain(EntityType item, int number = 1) => Obtain?.Invoke(item, number);
         public void OnLose(EntityType item, int number = 1) => Lose?.Invoke(item, number);
         public void OnEquip(Item item) => Equip?.Invoke(item);
-        public void OnUnequip() => Unequip?.Invoke();
+        public void OnUnequip() =>  Unequip?.Invoke(); //TODO
         public void OnInventaryFull() => InventoryFull?.Invoke();
 
         public void OnAddFuel(float amount) => AddFuel?.Invoke(amount);
@@ -50,6 +51,6 @@ namespace Assets.Scripts.Utilities.Buses
         public void OnDie() => Die?.Invoke();
 
         public void OnSetMode(PlayerMode mode) => SetMode?.Invoke(mode);
-
+        public void OnResearch() => ResearchClick.Invoke();
     }
 }

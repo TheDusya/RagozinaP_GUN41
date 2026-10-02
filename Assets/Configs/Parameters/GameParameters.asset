@@ -17,7 +17,8 @@ MonoBehaviour:
   _dropletOilHeal: 50
   _inventoryPickUpRadius: 5
   _itemLightUpRadius: 20
+  _itemResearchedRadius: 30
   _notOkToPickColor: {r: 1, g: 0.5372549, b: 0, a: 1}
   _okToPickColor: {r: 0, g: 1, b: 0.41960785, a: 1}
-  _researchColor: {r: 0, g: 0, b: 0, a: 0}
+  _researchColor: {r: 0, g: 1, b: 1, a: 0}
   _snapDistance: 50

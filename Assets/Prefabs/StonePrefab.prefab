@@ -44,8 +44,8 @@ GameObject:
   - component: {fileID: 7962407210910086148}
   - component: {fileID: 3853212222617405087}
   - component: {fileID: 3434564409994084781}
-  - component: {fileID: -4653490270649214761}
   - component: {fileID: 427344907086832994}
+  - component: {fileID: -1734734879249815657}
   m_Layer: 9
   m_Name: StonePrefab
   m_TagString: Untagged
@@ -158,20 +158,6 @@ MonoBehaviour:
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
---- !u!114 &-4653490270649214761
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7212285359469633292}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 27fc1802666788a45ad97ad640062aa9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _handle: {fileID: 8724236561234259817}
-  _item: {fileID: 11400000, guid: c61d8a2625f436246b1114561a99808c, type: 2}
 --- !u!114 &427344907086832994
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -185,3 +171,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _entity: 1
+--- !u!114 &-1734734879249815657
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7212285359469633292}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c0212a79f14c49b4ab03cda215ed5260, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _entityType: 1

@@ -29,8 +29,8 @@ namespace Assets.Scripts.UI
             _playerSignalBus.AddFuel += AddFuel;
             _playerSignalBus.TakeDamage += TakeDamage;
             _playerSignalBus.FuelTick += UpdateFuel;
-            _UISignalBus.InventoryWindowSetActivityState += SetInventoryActivityState;
-            _UISignalBus.CraftWindowSetActivityState += SetCraftActivityState;
+            _UISignalBus.Inventory += SetInventoryActivityState;
+            _UISignalBus.Craft += SetCraftActivityState;
             SetInventoryActivityState(false);
             SetCraftActivityState(false);
         }

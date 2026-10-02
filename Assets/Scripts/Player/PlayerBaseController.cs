@@ -9,6 +9,7 @@ namespace Assets.Scripts.Player
     public class PlayerBaseController : Character
     {
         private Equippable _currentItem;
+        public Equippable CurrentItem { get => _currentItem; }
         private PlayerSignalBus _signalBus;
 
         [Inject]

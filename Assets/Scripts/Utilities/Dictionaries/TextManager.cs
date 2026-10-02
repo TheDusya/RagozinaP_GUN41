@@ -13,6 +13,6 @@ namespace Assets.Scripts.Utilities.Dictionaries
         public string GetDefaultText() =>  _currentDescriptionsSet == null ? null : _currentDescriptionsSet.GetDefault(); //TODO:Fix
 
         public void AskForTextAbout(EntityType entityType) => 
-            WriteText.Invoke(_currentDescriptionsSet.GetDescription(entityType));
+            WriteText?.Invoke(_currentDescriptionsSet.GetDescription(entityType));
     }
 }

@@ -14,27 +14,27 @@ namespace Assets.Scripts.Utilities.Interaction.Interactables
         private void OnEnable()
         {
             _outline = GetComponent<Outline>();
-            SetOutline(false);
+            OutlineOff();
         }
-        public void SetOutline(bool value)
+        public void OutlineOff()
         {
             if (_outline != null)
-                _outline.enabled = value;
+                _outline.enabled = false;
         }
-        public void SetOutlineSeen(bool value)
+        public void OutlineSeenOn()
         {
             if (_outline != null)
             {
                 _outline.OutlineColor = _seenColor;
-                _outline.enabled = value;
+                _outline.enabled = true;
             }
         }
-        public void SetOutlineInteractable(bool value)
+        public void OutlineInteractableOn()
         {
             if (_outline != null)
             {
                 _outline.OutlineColor = _interactableColor;
-                _outline.enabled = value;
+                _outline.enabled = true;
             }
         }
         public abstract void Interact(PlayerBaseController player);

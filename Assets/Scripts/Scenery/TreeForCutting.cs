@@ -21,7 +21,7 @@ namespace Assets.Scripts.Scenery
         private void OnInject(SurroundingsParameters surroundingsParameters)
         {
             _random = new();
-            _requiredInstrument = surroundingsParameters.InstrumentForTreeCutting;
+            _requiredInstrumentType = surroundingsParameters.InstrumentForTreeCutting;
             _possibleDrops = surroundingsParameters.DropFromTree;
             _dropAmountRange = (surroundingsParameters.DropFromTreeMin, surroundingsParameters.DropFromTreeMax);
         }

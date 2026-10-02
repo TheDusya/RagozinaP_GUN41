@@ -8,14 +8,16 @@ namespace Assets.Scripts.Utilities.Interaction.Interactables
 {
     public abstract class InteractableWithInstrument : Interactable
     {
-        protected EntityType _requiredInstrument;
-        public bool IsRequiredInstrument(Equippable instrument) => instrument.EntityType == _requiredInstrument;
+        protected EntityType _requiredInstrumentType;
+        protected Equippable _requiredInstrument;
+        public Equippable RequiredInstrument { get => _requiredInstrument; }
 
         [Inject]
-        private void OnInject(GameParameters gameParameters)
+        private void OnInject(GameParameters gameParameters, EquippableStorage equippableStorage)
         {
             _interactableColor = gameParameters.OkToPickColor;
             _seenColor = gameParameters.NotOkToPickColor;
+            _requiredInstrument = equippableStorage.GetEquippable(_requiredInstrumentType);
         }
     }
 }

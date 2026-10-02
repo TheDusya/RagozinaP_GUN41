@@ -17,66 +17,49 @@ namespace Assets.Scripts.Player
         PlayerSignalBus _signalBus;
         [Inject]
         PlayerBaseController _player;
-        Dictionary<PlayerMode, InteractMode> _modes;
-        float _currentDistance = float.MaxValue;
-        Interactable _currentObservedObject;
-        InteractMode _currentMode;
-        bool _isCurrentReachable;
+        Dictionary<PlayerMode, InteractState> _modesToStates;
+        PlayerMode _currentMode;
+        PlayerMode _previousMode;
+        InteractState _currentState;
 
         [Inject]
         private void OnInject(GameParameters gameParameters, PlayerSignalBus signalBus)
         {
-            _currentObservedObject = null;
-            _modes = new();
+            _modesToStates = new();
             var generalMask = LayerMask.GetMask(Constants.LayerNames.PickupLayer, Constants.LayerNames.SceneryLayer); //maybe I will need another later
-            _modes[PlayerMode.PickUp] = new InteractMode(typeof(Pickable), generalMask, gameParameters.ItemSeenRadius, gameParameters.ItemInteractionRadius);
-            _modes[PlayerMode.Research] = new InteractMode(typeof(Describable), generalMask, gameParameters.ItemResearchedRadius, gameParameters.ItemResearchedRadius);
-            _modes[PlayerMode.WithInstrument] = new InteractMode(typeof(InteractableWithInstrument), generalMask, gameParameters.ItemSeenRadius, gameParameters.ItemInteractionRadius);
+            _modesToStates[PlayerMode.PickUp] = new PickUpState(_player, generalMask, gameParameters.ItemSeenRadius, gameParameters.ItemInteractionRadius);
+            _modesToStates[PlayerMode.Research] = new ResearchState(_player, generalMask, gameParameters.ItemResearchedRadius, gameParameters.ItemResearchedRadius);
+            _modesToStates[PlayerMode.WithInstrument] = new WithInstrumentState(_player, generalMask, gameParameters.ItemSeenRadius, gameParameters.ItemInteractionRadius);
             _signalBus = signalBus;
-            _currentMode = _modes[PlayerMode.PickUp];
+            SetMode(PlayerMode.PickUp);
             _signalBus.Click += OnPointerClick;
-            _signalBus.SetMode += SetMode;
-            _isCurrentReachable = false;
+            _signalBus.Equip += OnEquip;
+            _signalBus.Unequip += OnUnequip;
+            _signalBus.ResearchClick += OnResearchClick;
         }
 
-        public void SetMode(PlayerMode mode) => _currentMode = _modes[mode];
-
-        void Update() //TODO: fix the monstrousity function
+        public void SetMode(PlayerMode mode)
         {
-            Ray ray = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
-            RaycastHit hit;
-            Interactable newObservednObject = null;
-            var isHit = Physics.Raycast(ray, out hit, Mathf.Infinity, _currentMode.LayerMask);
-            _currentDistance = isHit ? Vector3.Distance(transform.position, hit.point) : float.MaxValue;
-            var isCurrentSeen = _currentDistance <= _currentMode.MaxSeenDistance;
-            _isCurrentReachable = _currentDistance <= _currentMode.MaxReachableDistance;
-            if (isHit && isCurrentSeen &&
-                hit.collider.gameObject.TryGetComponent<Interactable>(out newObservednObject) &&
-                _currentMode.IsRequiredType(newObservednObject) &&
-                newObservednObject != _currentObservedObject)
-            {
-                if (_currentObservedObject != null)
-                    _currentObservedObject.SetOutline(false);
-                _currentObservedObject = newObservednObject;
+            if (_currentState != null && _currentMode == mode)
+                return;
+            _previousMode = _currentMode;
+            _currentMode = mode;
+            _currentState = _modesToStates[mode];
+            _signalBus.OnSetMode(mode);
+        }
 
-                if (_isCurrentReachable)
-                    _currentObservedObject.SetOutlineInteractable(true);
-                else
-                    _currentObservedObject.SetOutlineSeen(true);
-            }
-            else if (newObservednObject != _currentObservedObject && _currentObservedObject != null)
-            {
-                _currentObservedObject.SetOutline(false);
-                _currentObservedObject = null;
-                _currentDistance = float.MaxValue;
-            }
+        private void OnEquip(Item item) => SetMode(PlayerMode.WithInstrument);
+        private void OnUnequip() => SetMode(_previousMode);
+        private void OnResearchClick()
+        {
+            if (_currentMode == PlayerMode.Research)
+                SetMode(_previousMode);
+            else
+                SetMode(PlayerMode.Research);
         }
-        public void OnPointerClick()
-        { 
-            if (_currentObservedObject != null && _isCurrentReachable)
-                _currentObservedObject.Interact(_player);
-            _currentObservedObject = null;
-        }
+
+        void Update() =>  _currentState.Update();
+        public void OnPointerClick() => _currentState.OnPointerClick();
 
         public void OnDestroy()
         {

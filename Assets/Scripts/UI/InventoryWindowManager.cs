@@ -94,8 +94,8 @@ namespace Assets.Scripts.UI
             else if (_currentItem == null)
                 Debug.LogError($"Trying to equip null");
             else 
-                _UIsignalBus.OnEquipItem(_currentItem);
-            _UIsignalBus.OnInventoryWindowSetActivityState(false);
+                _UIsignalBus.OnEquip(_currentItem);
+            _UIsignalBus.OnInventoryOnOff(false);
         }
         
         private void OnDisable()
