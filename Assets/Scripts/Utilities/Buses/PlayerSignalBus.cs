@@ -51,6 +51,6 @@ namespace Assets.Scripts.Utilities.Buses
         public void OnDie() => Die?.Invoke();
 
         public void OnSetMode(PlayerMode mode) => SetMode?.Invoke(mode);
-        public void OnResearch() => ResearchClick.Invoke();
+        public void OnResearch() => ResearchClick?.Invoke();
     }
 }

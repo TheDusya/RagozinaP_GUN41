@@ -31,8 +31,10 @@ namespace Assets.Scripts.UI
             _playerSignalBus.FuelTick += UpdateFuel;
             _UISignalBus.Inventory += SetInventoryActivityState;
             _UISignalBus.Craft += SetCraftActivityState;
+            _UISignalBus.Pause += SetPauseActivityState;
             SetInventoryActivityState(false);
             SetCraftActivityState(false);
+            SetPauseActivityState(false);
         }
 
         public void UpdateFuel(float newHealth) => _oilBar.Set(newHealth);
@@ -49,6 +51,7 @@ namespace Assets.Scripts.UI
 
         public void SetInventoryActivityState(bool value) => _inventoryWindow.SetActive(value);
         public void SetCraftActivityState(bool value) => _craftWindow.SetActive(value);
+        public void SetPauseActivityState(bool value) => _pauseWindow.SetActive(value);
 
         public void OnDestroy()
         {

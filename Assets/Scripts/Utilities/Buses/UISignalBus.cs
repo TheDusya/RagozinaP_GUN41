@@ -9,6 +9,7 @@ namespace Assets.Scripts.Utilities.Buses
     {
         public event Action<bool> Inventory;
         public event Action<bool> Craft;
+        public event Action<bool> Pause;
 
         public event Action<InventorySlot> PickSlot;
         public event Action<InventorySlot> JustUnpickSlot;
@@ -22,10 +23,14 @@ namespace Assets.Scripts.Utilities.Buses
         public event Action<Item> AddItemToCraft;
         public event Action<Item> RemoveItemFromCraft;
 
+        public event Action Quit;
+
         public void OnInventoryOnOff(bool value) => Inventory?.Invoke(value);
         public void OnCraftOnOff(bool value) => Craft?.Invoke(value);
-        public void OnCraft() => Craft?.Invoke(true);
+        public void OnPauseOnOff(bool value) => Pause?.Invoke(value);
         public void OnInventory() => Inventory?.Invoke(true);
+        public void OnCraft() => Craft?.Invoke(true);
+        public void OnPause() => Pause?.Invoke(true);
 
         public void OnPickSlot(InventorySlot slot) => PickSlot?.Invoke(slot);
         public void OnJustUnpickSlot(InventorySlot slot) => JustUnpickSlot?.Invoke(slot);
@@ -36,6 +41,8 @@ namespace Assets.Scripts.Utilities.Buses
         public void OnUnequip() => UnequipItem?.Invoke();
         public void OnAddItemToCraft(Item item) => AddItemToCraft?.Invoke(item);
         public void OnRemoveItemFromCraft(Item item) => RemoveItemFromCraft?.Invoke(item);
+
+        public void OnQuit() => throw new NotImplementedException();
 
     }
 }

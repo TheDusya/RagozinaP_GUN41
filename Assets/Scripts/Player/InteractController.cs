@@ -40,9 +40,8 @@ namespace Assets.Scripts.Player
 
         public void SetMode(PlayerMode mode)
         {
-            if (_currentState != null && _currentMode == mode)
-                return;
-            _previousMode = _currentMode;
+            if (_currentMode != mode)
+                _previousMode = _currentMode;
             _currentMode = mode;
             _currentState = _modesToStates[mode];
             _signalBus.OnSetMode(mode);
@@ -64,7 +63,9 @@ namespace Assets.Scripts.Player
         public void OnDestroy()
         {
             _signalBus.Click -= OnPointerClick;
-            _signalBus.SetMode -= SetMode;
+            _signalBus.Equip -= OnEquip;
+            _signalBus.Unequip -= OnUnequip;
+            _signalBus.ResearchClick -= OnResearchClick;
         }
     }
 }
