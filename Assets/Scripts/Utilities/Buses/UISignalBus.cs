@@ -10,6 +10,7 @@ namespace Assets.Scripts.Utilities.Buses
         public event Action<bool> Inventory;
         public event Action<bool> Craft;
         public event Action<bool> Pause;
+        public event Action Escape;
 
         public event Action<InventorySlot> PickSlot;
         public event Action<InventorySlot> JustUnpickSlot;
@@ -30,7 +31,7 @@ namespace Assets.Scripts.Utilities.Buses
         public void OnPauseOnOff(bool value) => Pause?.Invoke(value);
         public void OnInventory() => Inventory?.Invoke(true);
         public void OnCraft() => Craft?.Invoke(true);
-        public void OnPause() => Pause?.Invoke(true);
+        public void OnEscape() => Escape?.Invoke();
 
         public void OnPickSlot(InventorySlot slot) => PickSlot?.Invoke(slot);
         public void OnJustUnpickSlot(InventorySlot slot) => JustUnpickSlot?.Invoke(slot);

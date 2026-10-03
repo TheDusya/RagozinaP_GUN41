@@ -2742,6 +2742,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 645401747}
+  - component: {fileID: 645401748}
   m_Layer: 5
   m_Name: Craft
   m_TagString: Untagged
@@ -2770,6 +2771,18 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &645401748
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 645401746}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb73a4f8bb63d2c4a99054c0f392d748, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &664577411
 GameObject:
   m_ObjectHideFlags: 0
@@ -4059,9 +4072,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _oilBar: {fileID: 1952505033}
-  _inventoryWindow: {fileID: 1310435163}
-  _craftWindow: {fileID: 645401746}
-  _pauseWindow: {fileID: 1521454370}
+  _inventoryWindow: {fileID: 1310435165}
+  _craftWindow: {fileID: 645401748}
+  _pauseWindow: {fileID: 1521454372}
 --- !u!114 &935232029
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6101,6 +6114,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1310435164}
+  - component: {fileID: 1310435165}
   m_Layer: 5
   m_Name: Inventory
   m_TagString: Untagged
@@ -6129,6 +6143,18 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1310435165
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1310435163}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb73a4f8bb63d2c4a99054c0f392d748, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1313367789
 GameObject:
   m_ObjectHideFlags: 0
@@ -7241,6 +7267,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1521454371}
+  - component: {fileID: 1521454372}
   m_Layer: 5
   m_Name: Pause
   m_TagString: Untagged
@@ -7269,6 +7296,18 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1521454372
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1521454370}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb73a4f8bb63d2c4a99054c0f392d748, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1538276009
 GameObject:
   m_ObjectHideFlags: 0
