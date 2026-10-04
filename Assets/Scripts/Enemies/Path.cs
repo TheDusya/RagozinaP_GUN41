@@ -2,7 +2,7 @@
 using UnityEditor;
 using UnityEngine;
 
-namespace Assets.Scripts.Utilities
+namespace Assets.Scripts.Enemies
 {
     [RequireComponent(typeof(LineRenderer))]
     public class Path : MonoBehaviour
