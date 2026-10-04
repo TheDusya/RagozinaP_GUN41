@@ -49,6 +49,10 @@ namespace Assets.Scripts
         public float MouseDeadZone { get => _mouseUsualDeadZone; }
 
         [SerializeField]
+        private float _maxAimDistance = 20f;
+        public float MaxAimDistance { get => _maxAimDistance; }
+
+        [SerializeField]
         private float _raycastGroundDetectionDist = 0.05f;
         public float RaycastGroundDetectionDist { get => _raycastGroundDetectionDist; }
 

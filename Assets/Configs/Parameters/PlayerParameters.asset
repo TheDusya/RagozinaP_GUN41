@@ -20,10 +20,11 @@ MonoBehaviour:
   _runningSpeed: 10
   _strikePower: 10
   _jumpForce: 70
-  _turningSpeed: 5
+  _turningSpeed: 1
   _turningThreshold: 0.001
-  _mouseUsualDeadZone: 5
+  _mouseUsualDeadZone: 1
+  _maxAimDistance: 20
   _raycastGroundDetectionDist: 0.05
   _feetOffset: 0.01
   _crouchColliderShrinkCoeff: 0.5
-  _inventorySize: 16
+  _inventorySize: 28

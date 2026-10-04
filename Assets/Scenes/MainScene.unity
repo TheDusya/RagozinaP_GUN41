@@ -1575,8 +1575,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 329044847}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.06372768, y: 0, z: 0, w: 0.99796736}
-  m_LocalPosition: {x: 0, y: 2.500001, z: -19.89901}
+  m_LocalRotation: {x: 0.18259785, y: 0, z: 0, w: 0.98318774}
+  m_LocalPosition: {x: 0, y: 3.5000079, z: -19.899063}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3307,8 +3307,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 874895273}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.06372768, y: 0, z: 0, w: 0.99796736}
-  m_LocalPosition: {x: 0, y: 2.5, z: -21}
+  m_LocalRotation: {x: 0.18259785, y: 0, z: 0, w: 0.98318774}
+  m_LocalPosition: {x: 0, y: 3.5, z: -21}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -3838,7 +3838,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Damping: {x: 1, y: 1, z: 1}
-  ShoulderOffset: {x: 0, y: 2, z: -3}
+  ShoulderOffset: {x: 0, y: 3, z: -3}
   VerticalArmLength: 0.5
   CameraSide: 0.5
   CameraDistance: 2
@@ -5598,7 +5598,7 @@ GameObject:
   - component: {fileID: 1244604812}
   - component: {fileID: 1244604811}
   m_Layer: 10
-  m_Name: Path
+  m_Name: Path1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -9585,10 +9585,18 @@ PrefabInstance:
       propertyPath: _rightSocket
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 2090955652157200032, guid: 287b59a5d6c5ea94a9a3a52735908945, type: 3}
+      propertyPath: m_Interpolate
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2434952655634505032, guid: 287b59a5d6c5ea94a9a3a52735908945, type: 3}
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 3507676708830381294, guid: 287b59a5d6c5ea94a9a3a52735908945, type: 3}
+      propertyPath: m_Avatar
+      value: 
+      objectReference: {fileID: 9000000, guid: 5923fa70f27b6774c91c0706da14fac2, type: 3}
     - target: {fileID: 3789264175069189433, guid: 287b59a5d6c5ea94a9a3a52735908945, type: 3}
       propertyPath: m_Name
       value: robot
