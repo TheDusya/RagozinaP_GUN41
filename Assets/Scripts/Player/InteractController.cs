@@ -26,7 +26,7 @@ namespace Assets.Scripts.Player
         private void OnInject(GameParameters gameParameters, PlayerSignalBus signalBus)
         {
             _modesToStates = new();
-            var generalMask = LayerMask.GetMask(Constants.LayerNames.PickupLayer, Constants.LayerNames.SceneryLayer); //maybe I will need another later
+            var generalMask = LayerMask.GetMask(Constants.LayerNames.PickupLayer, Constants.LayerNames.SceneryLayer, Constants.LayerNames.EnemyLayer); //maybe I will need another later
             _modesToStates[PlayerMode.PickUp] = new PickUpState(_player, generalMask, gameParameters.ItemSeenRadius, gameParameters.ItemInteractionRadius);
             _modesToStates[PlayerMode.Research] = new ResearchState(_player, generalMask, gameParameters.ItemResearchedRadius, gameParameters.ItemResearchedRadius);
             _modesToStates[PlayerMode.WithInstrument] = new WithInstrumentState(_player, generalMask, gameParameters.ItemSeenRadius, gameParameters.ItemInteractionRadius);
