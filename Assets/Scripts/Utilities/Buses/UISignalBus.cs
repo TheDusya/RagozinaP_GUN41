@@ -7,9 +7,9 @@ namespace Assets.Scripts.Utilities.Buses
 {
     internal class UISignalBus : MonoBehaviour
     {
-        public event Action<bool> Inventory;
-        public event Action<bool> Craft;
-        public event Action<bool> Pause;
+        public event Action<bool> InventoryMenu;
+        public event Action<bool> CraftMenu;
+        public event Action<bool> PauseMenu;
         public event Action Escape;
 
         public event Action<InventorySlot> PickSlot;
@@ -26,11 +26,12 @@ namespace Assets.Scripts.Utilities.Buses
 
         public event Action Quit;
 
-        public void OnInventoryOnOff(bool value) => Inventory?.Invoke(value);
-        public void OnCraftOnOff(bool value) => Craft?.Invoke(value);
-        public void OnPauseOnOff(bool value) => Pause?.Invoke(value);
-        public void OnInventory() => Inventory?.Invoke(true);
-        public void OnCraft() => Craft?.Invoke(true);
+        public void OnInventoryOnOff(bool value) => InventoryMenu?.Invoke(value);
+        public void OnCraftOnOff(bool value) => CraftMenu?.Invoke(value);
+        public void OnPauseOnOff(bool value) => PauseMenu?.Invoke(value);
+        public void OnInventoryMenu() => InventoryMenu?.Invoke(true);
+        public void OnCraftMenu() => CraftMenu?.Invoke(true);
+        public void OnPauseMenu() => PauseMenu?.Invoke(true);
         public void OnEscape() => Escape?.Invoke();
 
         public void OnPickSlot(InventorySlot slot) => PickSlot?.Invoke(slot);

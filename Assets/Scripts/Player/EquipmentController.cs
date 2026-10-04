@@ -29,6 +29,8 @@ namespace Assets.Scripts.Player
 
         private void Unequip()
         {
+            if (_currentEquippable == null)
+                return;
             _currentEquippable.gameObject.SetActive(false); //TODO: pool?
             _currentEquippable = null;
         }

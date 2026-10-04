@@ -1,5 +1,6 @@
 ﻿using Assets.Scripts.Utilities.Buses;
 using System.Linq;
+using UnityEditor.PackageManager.UI;
 using UnityEngine;
 using Zenject;
 
@@ -31,9 +32,9 @@ namespace Assets.Scripts.UI
             _playerSignalBus.AddFuel += AddFuel;
             _playerSignalBus.TakeDamage += TakeDamage;
             _playerSignalBus.FuelTick += UpdateFuel;
-            _UISignalBus.Inventory += SetInventoryActivityState;
-            _UISignalBus.Craft += SetCraftActivityState;
-            _UISignalBus.Pause += SetPauseActivityState;
+            _UISignalBus.InventoryMenu += SetInventoryActivityState;
+            _UISignalBus.CraftMenu += SetCraftActivityState;
+            _UISignalBus.PauseMenu += SetPauseActivityState;
             _UISignalBus.Escape += OnEscape;
             SetInventoryActivityState(false);
             SetCraftActivityState(false);
@@ -53,18 +54,27 @@ namespace Assets.Scripts.UI
             UpdateFuel(_curHealth);
         }
 
-        public void SetInventoryActivityState(bool value) => _inventoryWindow.SetActive(value);
+        public void SetInventoryActivityState(bool value) => _inventoryWindow.SetActive(value); //TODO: Вынести в разные типы окон
         public void SetCraftActivityState(bool value) => _craftWindow.SetActive(value);
         public void SetPauseActivityState(bool value) => _pauseWindow.SetActive(value);
         public void OnEscape()
         {
             bool wasSomethingClosed= false;
-            foreach (var window in _allWindows)
-                if (window.IsActive())
-                {
-                    window.SetActive(false);
-                    wasSomethingClosed = true;
-                }
+            if (_inventoryWindow.IsActive())
+            {
+                _UISignalBus.OnInventoryOnOff(false);
+                wasSomethingClosed = true;
+            }
+            if (_craftWindow.IsActive())
+            {
+                _UISignalBus.OnCraftOnOff(false);
+                wasSomethingClosed = true;
+            }
+            if (_pauseWindow.IsActive())
+            {
+                _UISignalBus.OnPauseOnOff(false);
+                wasSomethingClosed = true;
+            }
             if (!wasSomethingClosed)
                 _UISignalBus.OnPauseOnOff(true);
         }
@@ -74,9 +84,9 @@ namespace Assets.Scripts.UI
             _playerSignalBus.AddFuel -= AddFuel;
             _playerSignalBus.TakeDamage -= TakeDamage;
             _playerSignalBus.FuelTick -= UpdateFuel;
-            _UISignalBus.Inventory -= SetInventoryActivityState;
-            _UISignalBus.Craft -= SetCraftActivityState;
-            _UISignalBus.Pause -= SetPauseActivityState;
+            _UISignalBus.InventoryMenu -= SetInventoryActivityState;
+            _UISignalBus.CraftMenu -= SetCraftActivityState;
+            _UISignalBus.PauseMenu -= SetPauseActivityState;
             _UISignalBus.Escape -= OnEscape;
         }
     }

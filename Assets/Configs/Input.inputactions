@@ -97,7 +97,7 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "Craft",
+                    "name": "CraftMenu",
                     "type": "Button",
                     "id": "837ba19d-d1c9-4ab7-8c7e-5cdb136f49ad",
                     "expectedControlType": "",
@@ -106,7 +106,7 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "Inventory",
+                    "name": "InventoryMenu",
                     "type": "Button",
                     "id": "bbf63aab-3dda-4801-b977-ed7961ec5b62",
                     "expectedControlType": "",
@@ -284,7 +284,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Craft",
+                    "action": "CraftMenu",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -295,7 +295,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Inventory",
+                    "action": "InventoryMenu",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
