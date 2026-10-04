@@ -24,7 +24,10 @@ namespace Assets.Scripts.Player
             _signalBus = GetComponent<PlayerSignalBus>();
             _rigidbody = GetComponent<Rigidbody>();
             _prevMousePos = Vector2.positiveInfinity;
-            _layerMask = ~LayerMask.GetMask(Constants.LayerNames.PlayerLayer, Constants.LayerNames.PickupLayer, Constants.LayerNames.UILayer);
+            _layerMask = ~LayerMask.GetMask(Constants.LayerNames.PlayerLayer, 
+                                            Constants.LayerNames.PickupLayer, 
+                                            Constants.LayerNames.UILayer, 
+                                            Constants.LayerNames.SceneryLayer);
             _deadMouseZone = _playerParameters.MouseDeadZone;
             _turningSpeed = _playerParameters.TurningSpeed;
             _signalBus.Aim += ChangeState;

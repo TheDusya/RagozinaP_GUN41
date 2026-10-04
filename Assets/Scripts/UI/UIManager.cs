@@ -78,7 +78,6 @@ namespace Assets.Scripts.UI
             _UISignalBus.Craft -= SetCraftActivityState;
             _UISignalBus.Pause -= SetPauseActivityState;
             _UISignalBus.Escape -= OnEscape;
-
         }
     }
 }

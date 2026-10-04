@@ -14,13 +14,60 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _templateText: It's a template!!!!!!
   _descriptionsList:
+  - Entity: 0
+    Description: Fuels you
   - Entity: 1
-    Description: stone!!!!!!!
+    Description: stone, contains metal, find a way to smelt it
+  - Entity: 2
+    Description: Iron!!!!
+  - Entity: 3
+    Description: Nail!
+  - Entity: 4
+    Description: Reinforcements, reinforcements, la la la....... (for ship)
+  - Entity: 5
+    Description: To cut stuff
+  - Entity: 6
+    Description: To cover stuff
   - Entity: 7
-    Description: Flower, it's a flower!!!
+    Description: Flower with strong stem
+  - Entity: 8
+    Description: Tree fibers!
+  - Entity: 9
+    Description: Membrane!
+  - Entity: 10
+    Description: Woodchip!
+  - Entity: 11
+    Description: Cool fish, contains electricity
+  - Entity: 12
+    Description: Stil cool fish, put her back
+  - Entity: 13
+    Description: Harvested from alien
+  - Entity: 14
+    Description: From flower
+  - Entity: 15
+    Description: Very useful stick
+  - Entity: 16
+    Description: You can cut now!
+  - Entity: 17
+    Description: To scare off aliens
+  - Entity: 18
+    Description: To extract oil from trees
+  - Entity: 19
+    Description: Now you can catch fish
+  - Entity: 20
+    Description: Oh no, you crashed! Let's fix your ship. And don't forget you need
+      oil to move!
+  - Entity: 21
+    Description: You died:(
+  - Entity: 22
+    Description: It's day again!
+  - Entity: 23
+    Description: It's night!
   - Entity: 24
-    Description: Tre!!!!!!
+    Description: It's tree! It contains oil.
+  - Entity: 25
+    Description: Alien
   - Entity: 26
-    Description: Come back at night
+    Description: Volcano is sleeping, maybe come back different time?
   - Entity: 27
-    Description: Volcano!
+    Description: Volcano woke up!

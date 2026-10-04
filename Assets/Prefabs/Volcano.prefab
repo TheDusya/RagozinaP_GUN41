@@ -41,7 +41,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6234344690029322924}
-  - component: {fileID: 4472704519154380467}
   m_Layer: 10
   m_Name: Volcano
   m_TagString: Untagged
@@ -66,27 +65,6 @@ Transform:
   - {fileID: 1273141462898369858}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &4472704519154380467
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5774247711801739218}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.0292803, y: 0.015083232, z: 0.023963029}
-  m_Center: {x: -0.0005738884, y: 0, z: -0.00025411128}
 --- !u!1 &5929745535793942860
 GameObject:
   m_ObjectHideFlags: 0
@@ -193,6 +171,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8575c5d22bd887f47a8324bf8215ad25, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7267482231295087987}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8575c5d22bd887f47a8324bf8215ad25, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1969205096761726849}
   m_SourcePrefab: {fileID: 100100000, guid: 8575c5d22bd887f47a8324bf8215ad25, type: 3}
 --- !u!4 &3695354359454967737 stripped
 Transform:
@@ -231,10 +212,31 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   outlineMode: 0
   outlineColor: {r: 1, g: 1, b: 1, a: 1}
-  outlineWidth: 2
+  outlineWidth: 5
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
+--- !u!65 &1969205096761726849
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4036168211433094403}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.0292803, y: 0.015083232, z: 0.023963029}
+  m_Center: {x: -0.0005738884, y: 0, z: -0.00025411128}
 --- !u!1001 &4781212818015282731
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -313,6 +315,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7aeadec5f0267d1419349e2cf5bc789e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1632038259692046411}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7aeadec5f0267d1419349e2cf5bc789e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4399492878778651145}
   m_SourcePrefab: {fileID: 100100000, guid: 7aeadec5f0267d1419349e2cf5bc789e, type: 3}
 --- !u!4 &5030800904289583552 stripped
 Transform:
@@ -351,7 +356,28 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   outlineMode: 0
   outlineColor: {r: 1, g: 1, b: 1, a: 1}
-  outlineWidth: 2
+  outlineWidth: 5
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
+--- !u!65 &4399492878778651145
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5664171981521902458}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.0292803, y: 0.015083232, z: 0.023963029}
+  m_Center: {x: -0.0005738884, y: 0, z: -0.00025411128}

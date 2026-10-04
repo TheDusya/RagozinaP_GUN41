@@ -10,7 +10,7 @@ namespace Assets.Scripts.Utilities.Interaction.Interactables
     public class Describable : Interactable
     {
         [Inject]
-        TextManager _textManager;
+        LanguageSetsDictionary _textManager;
         [SerializeField]
         EntityType _entityType;
 

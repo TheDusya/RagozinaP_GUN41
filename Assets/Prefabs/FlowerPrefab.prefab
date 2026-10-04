@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 3572480970735736972}
   - component: {fileID: 4025605940098188650}
   - component: {fileID: 3358368577646242347}
+  - component: {fileID: 6955654907767664613}
   m_Layer: 9
   m_Name: FlowerPrefab
   m_TagString: Untagged
@@ -140,3 +141,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _entity: 7
+--- !u!114 &6955654907767664613
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7029057651954049313}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c0212a79f14c49b4ab03cda215ed5260, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _entityType: 7
