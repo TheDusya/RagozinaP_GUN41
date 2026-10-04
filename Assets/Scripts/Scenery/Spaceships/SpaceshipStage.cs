@@ -1,5 +1,6 @@
 ﻿using Assets.Scripts.Player;
 using Assets.Scripts.Utilities.Interaction.Interactables;
+using System;
 using UnityEngine;
 
 namespace Assets.Scripts.Scenery.Spaceships
@@ -22,6 +23,7 @@ namespace Assets.Scripts.Scenery.Spaceships
         public EntityType Entity => _spaceshipEntity;
         public void Activate() => gameObject.SetActive(true);
         public void Deactivate() => gameObject.SetActive(false);
+        public void SendMessage(string message) => throw new NotImplementedException();
         private void PlayEffect() { } //TODO
         public override void Interact(PlayerBaseController player)
         {
@@ -36,9 +38,11 @@ namespace Assets.Scripts.Scenery.Spaceships
                 _currentAmount++; //TODO: messaging
                 if (_currentAmount == _requiredAmount)
                 {
+                    SendMessage("Hurray!");
                     PlayEffect();
                     _parentShip.NextStageFrom(this);
                 }
+                SendMessage($"{_requiredAmount - _currentAmount} left!");
             }
         }
     }

@@ -71,3 +71,15 @@ MonoBehaviour:
     Description: Volcano is sleeping, maybe come back different time?
   - Entity: 27
     Description: Volcano woke up!
+  - Entity: 28
+    Description: A stream with bright fish.
+  - Entity: 29
+    Description: Total debris. Bring 5 nails to fix it a little.
+  - Entity: 30
+    Description: Alittle better. Now bring 3 iron reinforcements.
+  - Entity: 31
+    Description: It needs some more coating sheets - bring 4.
+  - Entity: 32
+    Description: Finished! Now it needs energy to fly. 3 electric charges required.
+  - Entity: 33
+    Description: "Ready to fly, hurray!!!\r"
