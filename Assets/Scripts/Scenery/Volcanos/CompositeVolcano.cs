@@ -2,19 +2,14 @@
 using UnityEngine;
 using Unity.VisualScripting;
 using Zenject;
+using Assets.Scripts.Utilities;
 
 namespace Assets.Scripts.Scenery
 {
-    public class ChangingVolcano : MonoBehaviour
+    public class CompositeVolcano : CompositeScenery
     {
         [Inject]
         EnvironmentSignalBus _environmentSignalBus;
-        [SerializeField]
-        SleepingVolcano _activeVolcano;
-        [SerializeField]
-        SleepingVolcano _sleepingVolcano;
-        bool _isActive;
-
         public void OnEnable()
         {
             _environmentSignalBus.TimeChanged += TimeChanged;
@@ -25,28 +20,14 @@ namespace Assets.Scripts.Scenery
             switch (newTimeOfTheDay)
             {
                 case TimeOfTheDay.Day:
-                    VolcanoOff();
+                    SetState(EntityType.VolcanoAtDay);
                     break;
                 case TimeOfTheDay.Night:
-                    VolcanoOn();
+                    SetState(EntityType.VolcanoAtNight);
                     break;
                 default:
                     throw new UnexpectedEnumValueException<TimeOfTheDay>(newTimeOfTheDay);
             }
-        }
-
-        private void VolcanoOn()
-        {
-            _isActive = true;
-            _activeVolcano.gameObject.SetActive(true);
-            _sleepingVolcano.gameObject.SetActive(false);
-        }
-
-        private void VolcanoOff()
-        {
-            _isActive = false;
-            _activeVolcano.gameObject.SetActive(false);
-            _sleepingVolcano.gameObject.SetActive(true);
         }
         public void OnDisable()
         {

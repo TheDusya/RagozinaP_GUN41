@@ -1,6 +1,8 @@
 ﻿using Assets.Scripts.Items.Utilities;
 using Assets.Scripts.Parameters;
+using Assets.Scripts.Player;
 using System.Diagnostics.CodeAnalysis;
+using System.Runtime.InteropServices;
 using UnityEngine;
 using Zenject;
 
@@ -8,6 +10,7 @@ namespace Assets.Scripts.Utilities.Interaction.Interactables
 {
     public abstract class InteractableWithInstrument : Interactable
     {
+        [SerializeField]
         protected EntityType _requiredInstrumentType;
         protected Equippable _requiredInstrument;
         public Equippable RequiredInstrument { get => _requiredInstrument; }
@@ -19,5 +22,6 @@ namespace Assets.Scripts.Utilities.Interaction.Interactables
             _seenColor = gameParameters.NotOkToPickColor;
             _requiredInstrument = equippableStorage.GetEquippable(_requiredInstrumentType);
         }
+        protected bool IsRightInstrument(PlayerBaseController player) => player.CurrentItem.IsRightEntity(_requiredInstrumentType);
     }
 }

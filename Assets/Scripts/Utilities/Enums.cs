@@ -7,6 +7,7 @@ public enum EntityType
     AlienScale, Stem, Stick, Knife, Speaker, OilExtractor, FishingRod,
     //others
     Beginning, Death, Day, Night, Tree, Alien, VolcanoAtDay, VolcanoAtNight,
+    River, Ship1, Ship2, Ship3, Ship4, Ship5
 }
 public enum Language { English }
 public enum TimeOfTheDay { Day, Night }

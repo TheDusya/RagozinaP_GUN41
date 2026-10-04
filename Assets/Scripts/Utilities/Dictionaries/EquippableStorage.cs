@@ -28,13 +28,23 @@ namespace Assets.Scripts.Items.Utilities
             var count = found.Count();
             if (count == 1)
             {
-                if (Instantiate(found.First().Value).TryGetComponent<Equippable>(out var res))
+                var foundElem = found.First();
+                if (foundElem.Value == null)
+                {
+                    Debug.LogWarning("Null equippable value");
+                    return null;
+                }
+                var instantinated = Instantiate(foundElem.Value.gameObject);
+                if (instantinated != null && instantinated.TryGetComponent<Equippable>(out var res) == true)
                 {
                     _realDictionary[key] = res;
+                    instantinated.SetActive(false);
                     return _realDictionary[key];
                 }
                 else
                 {
+                    if (instantinated != null)
+                        Destroy(instantinated);
                     Debug.LogError($"Item for {key} is not an equippable!");
                     return null;
                 }

@@ -21,6 +21,6 @@ namespace Assets.Scripts.Items.Utilities
         {
             throw new NotImplementedException();
         }
-        public bool IsThisIt(Item item) => _item == item;
+        public bool IsRightEntity(EntityType entity) => EntityType == entity;
     }
 }

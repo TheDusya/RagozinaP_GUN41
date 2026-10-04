@@ -4,8 +4,11 @@ using Assets.Scripts.Utilities.Interaction.Interactables;
 
 namespace Assets.Scripts.Scenery
 {
-    public class ActiveVolcano : InteractableWithInstrument
+    public class ActiveVolcano : InteractableWithInstrument, ISceneryState
     {
+        public EntityType Entity => EntityType.VolcanoAtNight;
+        public void Activate() => gameObject.SetActive(true);
+        public void Deactivate() => gameObject.SetActive(false);
         public override void Interact(PlayerBaseController player)
         {
             player.Unequip();
