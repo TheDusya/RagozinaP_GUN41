@@ -38,7 +38,8 @@ namespace Assets.Scripts.Scenery.Spaceships
             }
             else
             {
-                player.Lose(_spaceshipEntity);
+                player.Unequip();
+                player.Lose(_requiredInstrumentType);
                 _currentAmount++; //TODO: messaging
                 if (_currentAmount == _requiredAmount)
                 {
