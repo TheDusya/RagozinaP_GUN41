@@ -24,6 +24,6 @@ namespace Assets.Scripts.Items.Utilities
         private bool _isUsableInCraft;
         public bool IsUsableInCraft => _isUsableInCraft;
 
-        public bool IsEqual(Item other) => other.EntityType == EntityType;
+        public bool IsEqual(Item other) => other != null && other.EntityType == EntityType;
     }
 }

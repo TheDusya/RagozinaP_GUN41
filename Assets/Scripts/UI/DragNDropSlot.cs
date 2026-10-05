@@ -6,9 +6,7 @@ namespace Assets.Scripts.UI
 {
     public class DragNDropSlot : Slot //TODO: healthy slot class family
     {
-        [SerializeField]
-        private bool _isCraftSlot;
-        public bool IsCraftSlot { get => _isCraftSlot; }
+        public bool IsCraftSlot { get => this is CraftSlot; }
         TextMeshProUGUI _text;
         DragItem _dragItem;
         private bool HasText => _text != null;

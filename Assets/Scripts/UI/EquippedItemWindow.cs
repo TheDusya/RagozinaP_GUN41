@@ -32,8 +32,8 @@ namespace Assets.Scripts.UI
         private void OnEnable()
         {
             _spriteImage.sprite = null;
-            _UISignalBus.EquipItem += Equip;
-            _UISignalBus.UnequipItem += Unequip;
+            _UISignalBus.UIEquipItem += Equip;
+            _UISignalBus.UIUnequipItem += Unequip;
             _UISignalBus.RemoveItem += Remove;
         }
 
@@ -50,15 +50,15 @@ namespace Assets.Scripts.UI
             _spriteImage.sprite = null;
             _isEquipped = false;
         }
-        private void Remove(InventoryItem item)
+        private void Remove(Item item)
         {
-            if (_isEquipped && _equippedEntity == item.Item.EntityType)
+            if (_isEquipped && _equippedEntity == item.EntityType)
                 Unequip();
         }
         private void OnDisable()
         {
-            _UISignalBus.EquipItem -= Equip;
-            _UISignalBus.UnequipItem -= Unequip;
+            _UISignalBus.UIEquipItem -= Equip;
+            _UISignalBus.UIUnequipItem -= Unequip;
             _UISignalBus.RemoveItem -= Remove;
         }
     }

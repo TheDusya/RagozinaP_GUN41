@@ -4,6 +4,8 @@ using Assets.Scripts.Player;
 using Assets.Scripts.Utilities.Buses;
 using Assets.Scripts.Utilities.Dictionaries;
 using System.Collections.Generic;
+using System.Linq;
+using UnityEditor;
 using UnityEngine;
 using Zenject;
 
@@ -27,6 +29,7 @@ namespace Assets.Scripts.Utilities
             _itemsInCraft = new();
             _UISignalBus.AddItemToCraft += AddItem;
             _UISignalBus.RemoveItemFromCraft += RemoveItem;
+            _UISignalBus.RemoveItem += RemoveItem;
         }
 
         public void AddItem(Item item)
@@ -38,11 +41,11 @@ namespace Assets.Scripts.Utilities
 
         public void RemoveItem(Item item)
         {
-            if (!_itemsInCraft.Remove(item))
-                Debug.LogError($"Item {item} not found among the ingredients.");
+            _itemsInCraft.Remove(item);
+                //Debug.LogError($"Item {item} not found among the ingredients.");
         }
 
-        public List<(Recipe, List<Item>)> GetPossibleVariations()
+        public List<(Recipe recipe, List<Item> leftovers)> GetPossibleVariations()
         {
             if (_itemsInCraft.Count > Constants.Numbers.MaxRecipeLength) 
                 return new();
@@ -63,7 +66,7 @@ namespace Assets.Scripts.Utilities
         }
         public void OnCraft()
         {
-            var recipe = GetRandomRecipe(out _); //FIXXXXXXXXX
+            var recipe = GetFinalRecipe();
             if (recipe == null)
                 _textManager.PrintMessage("No recipes with these elements");
             else
@@ -77,9 +80,18 @@ namespace Assets.Scripts.Utilities
             if (allPossible.Count == 0)
                 return null;
             var chosen = allPossible[_random.Next(allPossible.Count)];
-            itemsLeftToAdd = chosen.Item2;
-            return chosen.Item1;
+            itemsLeftToAdd = chosen.leftovers;
+            return chosen.recipe;
         }
+
+        private Recipe GetFinalRecipe()
+        {
+            var allPossible = GetPossibleVariations();
+            if (allPossible.Count != 1 || allPossible.First().leftovers.Any())
+                return null;
+            return allPossible.First().recipe;
+        }
+
         public void OnDisable()
         {
             _UISignalBus.AddItemToCraft -= AddItem;

@@ -134,9 +134,9 @@ namespace Assets.Scripts.UI
                 return best;
         }
 
-        private void OnRemoveItem(InventoryItem item)
+        private void OnRemoveItem(Item item)
         {
-            if (item.Item.EntityType == _item.EntityType)
+            if (item.EntityType == _item.EntityType)
             {
                 _currentSlot.SetEmpty();
                 JustPlaceInSlot(_originalSlot);

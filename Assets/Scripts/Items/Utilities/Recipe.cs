@@ -42,6 +42,7 @@ namespace Assets.Scripts.Items.Utilities
             int max = Constants.Numbers.MaxRecipeLength;
             if (_ingredients.Count > max)
                 _ingredients.RemoveRange(max, _ingredients.Count - max);
+            _ingrediensList = _ingredients.Select(i => i.Item).ToList();
         }
 
         public string ToString()

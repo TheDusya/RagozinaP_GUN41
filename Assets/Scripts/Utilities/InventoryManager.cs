@@ -17,7 +17,7 @@ namespace Assets.Scripts.Items.Utilities
         [Inject]
         private PlayerSignalBus _signalBus;
         [Inject]
-        private UISignalBus _UIsignalBus;
+        private UISignalBus _UISignalBus;
         [Inject]
         private ItemDictionary _itemDictionary;
         private List<InventoryItem> _itemList;
@@ -26,8 +26,8 @@ namespace Assets.Scripts.Items.Utilities
         [Inject]
         private void OnInject(GameParameters gameParameters)
         {
-            _UIsignalBus.EquipItem += Equip;
-            _UIsignalBus.CraftFinished += CraftFinished;
+            _UISignalBus.UIEquipItem += Equip;
+            _UISignalBus.CraftFinished += CraftFinished;
             _signalBus.Obtain += ObtainEntity;
             _signalBus.Lose += LoseEntity;
             _itemList = new List<InventoryItem>();
@@ -42,11 +42,11 @@ namespace Assets.Scripts.Items.Utilities
         {
             if (newItem.IsStackable)
             {
-                foreach (var oldItem in _itemList.ToList())
-                    if (oldItem.Item.IsEqual(newItem))
+                for (int i = 0; i< _itemList.Count; i++)
+                    if (_itemList[i].Item.IsEqual(newItem))
                     {
-                        oldItem.Add(number);
-                        _UIsignalBus.OnUpdateItem(oldItem, number);
+                        _itemList[i].Add(number);
+                        _UISignalBus.OnUpdateItem(_itemList[i].Item, number);
                         return;
                     }
             }
@@ -54,18 +54,17 @@ namespace Assets.Scripts.Items.Utilities
                 _signalBus.OnInventaryFull(); //TODO: to ui
             var newInvItem = new InventoryItem(newItem, number, _slotCapacity);
             _itemList.Add(newInvItem);
-            _UIsignalBus.OnAddItem(newInvItem);
+            _UISignalBus.OnAddItem(newItem, number);
         }
 
         public bool TakeItem(Item item) //just 1 for now, TODO: more clear logic
         {
             int itemToDelete = -1;
-            InventoryItem takenItem = new();
             bool res = false;
             for (int i = 0; i < _itemList.Count; i++)
                 if (_itemList[i].Item.IsEqual(item))
                 {
-                    takenItem = _itemList[i];
+                    var takenItem = _itemList[i];
                     if (!takenItem.TryTakeAndCheckIfLeft())
                         itemToDelete = i;
                     res = true;
@@ -75,10 +74,10 @@ namespace Assets.Scripts.Items.Utilities
             {
                 var deletedItem = _itemList[itemToDelete];
                 _itemList.Remove(deletedItem);
-                _UIsignalBus.OnRemoveItem(deletedItem);
+                _UISignalBus.OnRemoveItem(item);
             }
             else if (res)
-                _UIsignalBus.OnUpdateItem(takenItem, -1);
+                _UISignalBus.OnUpdateItem(item, -1);
             return res;
         }
 
@@ -96,10 +95,10 @@ namespace Assets.Scripts.Items.Utilities
 
         public void OnDisable()
         {
-            _UIsignalBus.EquipItem -= Equip;
+            _UISignalBus.UIEquipItem -= Equip;
             _signalBus.Obtain -= ObtainEntity;
             _signalBus.Lose -= LoseEntity;
-            _UIsignalBus.CraftFinished -= CraftFinished;
+            _UISignalBus.CraftFinished -= CraftFinished;
         }
     }
 }

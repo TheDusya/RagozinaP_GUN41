@@ -15,11 +15,11 @@ namespace Assets.Scripts.Utilities.Buses
         public event Action<InventorySlot> PickSlot;
         public event Action<InventorySlot> JustUnpickSlot;
 
-        public event Action<InventoryItem> AddItem;
-        public event Action<InventoryItem> RemoveItem;
-        public event Action<InventoryItem, int> UpdateItem;
-        public event Action<Item> EquipItem;
-        public event Action UnequipItem; //TODO
+        public event Action<Item, int> AddItem;
+        public event Action<Item> RemoveItem;
+        public event Action<Item, int> UpdateItem;
+        public event Action<Item> UIEquipItem;
+        public event Action UIUnequipItem; //TODO
 
         public event Action<Item> AddItemToCraft;
         public event Action<Item> RemoveItemFromCraft;
@@ -37,11 +37,11 @@ namespace Assets.Scripts.Utilities.Buses
 
         public void OnPickSlot(InventorySlot slot) => PickSlot?.Invoke(slot);
         public void OnJustUnpickSlot(InventorySlot slot) => JustUnpickSlot?.Invoke(slot);
-        public void OnAddItem(InventoryItem item) => AddItem?.Invoke(item);
-        public void OnRemoveItem(InventoryItem item) => RemoveItem?.Invoke(item);
-        public void OnUpdateItem(InventoryItem item, int number) => UpdateItem?.Invoke(item, number);
-        public void OnEquip(Item item) => EquipItem?.Invoke(item);
-        public void OnUnequip() => UnequipItem?.Invoke();
+        public void OnAddItem(Item item, int num = 1) => AddItem?.Invoke(item, num);
+        public void OnRemoveItem(Item item) => RemoveItem?.Invoke(item);
+        public void OnUpdateItem(Item item, int num = 1) => UpdateItem?.Invoke(item, num);
+        public void OnUIEquip(Item item) => UIEquipItem?.Invoke(item);
+        public void OnUIUnequip() => UIUnequipItem?.Invoke();
         public void OnAddItemToCraft(Item item) => AddItemToCraft?.Invoke(item);
         public void OnRemoveItemFromCraft(Item item) => RemoveItemFromCraft?.Invoke(item);
         public void OnCraftFinished(Recipe recipe) => CraftFinished?.Invoke(recipe);

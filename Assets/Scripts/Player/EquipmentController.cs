@@ -10,6 +10,8 @@ namespace Assets.Scripts.Player
         [Inject]
         PlayerSignalBus _signalBus;
         [Inject]
+        UISignalBus _UISignalBus;
+        [Inject]
         EquippableStorage _storage;
         [SerializeField]
         EquipmentSocket _equipmentSocket;
@@ -59,6 +61,7 @@ namespace Assets.Scripts.Player
                 return;
             _currentEquippable.gameObject.SetActive(false); //TODO: pool?
             _currentEquippable = null;
+            _UISignalBus.OnUIUnequip(); //TODO: fix this horror
         }
         public void OnDisable()
         {

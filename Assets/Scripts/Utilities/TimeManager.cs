@@ -1,4 +1,7 @@
 ﻿using Assets.Scripts.Utilities.Buses;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using Zenject;
 
@@ -8,37 +11,36 @@ namespace Assets.Scripts.Utilities
     {
         [Inject]
         UISignalBus _UIsignalBus;
-        int _openWindowsCount;
+        Dictionary<WindowType, bool> _windowsAreOpen;
+        bool _isAnyOpen => _windowsAreOpen.Where(el => el.Value).Any();
 
         private void Start()
         {
-            _openWindowsCount = 0;
-            _UIsignalBus.CraftMenu += WindowEvent; //TODO: повторные вызовы
-            _UIsignalBus.InventoryMenu += WindowEvent;
-            _UIsignalBus.PauseMenu += WindowEvent;
+            _windowsAreOpen = new();
+            foreach (var type in Enum.GetValues(typeof(WindowType)))
+                _windowsAreOpen[(WindowType)type] = false; //TODO: Пока так 
+            _UIsignalBus.CraftMenu += OnCraft;
+            _UIsignalBus.InventoryMenu += OnInventory;
+            _UIsignalBus.PauseMenu += OnPause;
         }
-        public void WindowEvent(bool value)
+        private void SetValue(WindowType type, bool value)
         {
+            _windowsAreOpen[type] = value;
             if (value)
-            {
-                if (_openWindowsCount == 0)
-                    PauseGame();
-                _openWindowsCount++;
-            }
-            else
-            {
-                _openWindowsCount--;
-                if (_openWindowsCount == 0)
-                    ResumeGame();
-            }
+                PauseGame();
+            else if (!_isAnyOpen)
+                ResumeGame();
         }
+        private void OnCraft(bool value) => SetValue(WindowType.Craft, value);
+        private void OnInventory(bool value) => SetValue(WindowType.Inventory, value);
+        private void OnPause(bool value) => SetValue(WindowType.Pause, value);
         public void PauseGame() => Time.timeScale = 0;
         public void ResumeGame() => Time.timeScale = 1;
         private void OnDestroy()
         {
-            _UIsignalBus.CraftMenu -= WindowEvent;
-            _UIsignalBus.InventoryMenu -= WindowEvent;
-            _UIsignalBus.PauseMenu -= WindowEvent;
+            _UIsignalBus.CraftMenu -= OnCraft;
+            _UIsignalBus.InventoryMenu -= OnInventory;
+            _UIsignalBus.PauseMenu -= OnPause;
 
         }
     }

@@ -1,4 +1,5 @@
-﻿using Assets.Scripts.Parameters;
+﻿using Assets.Scripts.Items.Utilities;
+using Assets.Scripts.Parameters;
 using Assets.Scripts.Utilities;
 using Assets.Scripts.Utilities.Buses;
 using System.Collections.Generic;
@@ -23,7 +24,7 @@ namespace Assets.Scripts.UI
         [SerializeField]
         List<CraftSlot> _craftSlots;
         ObjectPool<DragNDropSlot> _inventorySlotPool;
-        Dictionary<InventoryItem, DragNDropSlot> _inventorySlots;
+        Dictionary<Item, DragNDropSlot> _inventorySlots;
 
 
         [Inject]
@@ -40,15 +41,15 @@ namespace Assets.Scripts.UI
             _UIsignalBus.UpdateItem += UpdateSlot;
         }
 
-        private void AddSlot(InventoryItem item)
+        private void AddSlot(Item item, int num)
         {
             var newSlot = _inventorySlotPool.Take();
-            newSlot.SetItem(item.Item, item.Num);
+            newSlot.SetItem(item, num);
             newSlot.SetDragItem();
             _inventorySlots[item] = newSlot;
         }
 
-        private void RemoveSlot(InventoryItem item)
+        private void RemoveSlot(Item item)
         {
             Debug.Assert(_inventorySlots.ContainsKey(item), $"Slot for {item} not found.");
             var slot = _inventorySlots[item];
@@ -56,7 +57,13 @@ namespace Assets.Scripts.UI
             _inventorySlotPool.PutBack(slot);
         }
 
-        private void UpdateSlot(InventoryItem item, int number) => _inventorySlots[item].UpdateNumber(number);
+        private void UpdateSlot(Item item, int number) => _inventorySlots[item].UpdateNumber(number);
+        private void OnDisable()
+        {
+            _UIsignalBus.AddItem += AddSlot;
+            _UIsignalBus.RemoveItem += RemoveSlot;
+            _UIsignalBus.UpdateItem += UpdateSlot;
+        }
 
         private void OnValidate()
         {

@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Assets.Scripts.UI
 {
-    public struct InventoryItem
+    public class InventoryItem
     {
         public Item Item;
         public int Num;

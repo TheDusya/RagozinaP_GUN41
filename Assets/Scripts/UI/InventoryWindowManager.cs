@@ -28,7 +28,7 @@ namespace Assets.Scripts.UI
 
         Item _currentItem;
         ObjectPool<InventorySlot> _slotPool;
-        Dictionary<InventoryItem, InventorySlot> _inventorySlots;
+        Dictionary<Item, InventorySlot> _inventorySlots;
         int _inventorySize;
 
         [Inject]
@@ -52,14 +52,14 @@ namespace Assets.Scripts.UI
             SetNulls();
         }
 
-        private void AddSlot(InventoryItem item)
+        private void AddSlot(Item item, int num)
         {
             var newSlot = _slotPool.Take();
-            newSlot.SetItem(item.Item, item.Num);
+            newSlot.SetItem(item, num);
             _inventorySlots[item] = newSlot;
         }
 
-        private void RemoveSlot(InventoryItem item)
+        private void RemoveSlot(Item item)
         {
             Debug.Assert(_inventorySlots.ContainsKey(item), $"Slot for {item} not found.");
             var slot = _inventorySlots[item];
@@ -67,7 +67,7 @@ namespace Assets.Scripts.UI
             _slotPool.PutBack(slot);
         }
 
-        private void UpdateSlot(InventoryItem item, int number) => _inventorySlots[item].UpdateNumber(number);
+        private void UpdateSlot(Item item, int number) => _inventorySlots[item].UpdateNumber(number);
 
         private void SetNulls()
         {
@@ -94,7 +94,7 @@ namespace Assets.Scripts.UI
             else if (_currentItem == null)
                 Debug.LogError($"Trying to equip null");
             else 
-                _UIsignalBus.OnEquip(_currentItem);
+                _UIsignalBus.OnUIEquip(_currentItem);
             _UIsignalBus.OnInventoryOnOff(false);
         }
         

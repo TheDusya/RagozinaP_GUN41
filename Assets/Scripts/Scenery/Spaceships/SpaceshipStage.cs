@@ -1,12 +1,16 @@
 ﻿using Assets.Scripts.Player;
+using Assets.Scripts.Utilities.Dictionaries;
 using Assets.Scripts.Utilities.Interaction.Interactables;
 using System;
 using UnityEngine;
+using Zenject;
 
 namespace Assets.Scripts.Scenery.Spaceships
 {
     public class SpaceshipStage : InteractableWithInstrument, ISceneryState
     {
+        [Inject]
+        TextManager _textManager;
         [SerializeField]
         protected EntityType _spaceshipEntity;
         [SerializeField]
@@ -23,7 +27,7 @@ namespace Assets.Scripts.Scenery.Spaceships
         public EntityType Entity => _spaceshipEntity;
         public void Activate() => gameObject.SetActive(true);
         public void Deactivate() => gameObject.SetActive(false);
-        public void SendMessage(string message) => throw new NotImplementedException();
+        public void SendMessage(string message) => _textManager.PrintMessage($"{_currentAmount} out of {_requiredAmount}!");
         private void PlayEffect() { } //TODO
         public override void Interact(PlayerBaseController player)
         {
