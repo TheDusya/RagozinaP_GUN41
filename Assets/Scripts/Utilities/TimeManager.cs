@@ -19,7 +19,7 @@ namespace Assets.Scripts.Utilities
         private void Start()
         {
             _openWindowsCount = 0;
-            _UIsignalBus.CraftMenu += WindowEvent;
+            _UIsignalBus.CraftMenu += WindowEvent; //TODO: повторные вызовы
             _UIsignalBus.InventoryMenu += WindowEvent;
             _UIsignalBus.PauseMenu += WindowEvent;
         }

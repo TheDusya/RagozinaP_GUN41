@@ -23,6 +23,7 @@ namespace Assets.Scripts.Utilities.Buses
 
         public event Action<Item> AddItemToCraft;
         public event Action<Item> RemoveItemFromCraft;
+        public event Action<Recipe> CraftFinished;
 
         public event Action Quit;
 
@@ -43,6 +44,7 @@ namespace Assets.Scripts.Utilities.Buses
         public void OnUnequip() => UnequipItem?.Invoke();
         public void OnAddItemToCraft(Item item) => AddItemToCraft?.Invoke(item);
         public void OnRemoveItemFromCraft(Item item) => RemoveItemFromCraft?.Invoke(item);
+        public void OnCraftFinished(Recipe recipe) => CraftFinished?.Invoke(recipe);
 
         public void OnQuit() => throw new NotImplementedException();
 

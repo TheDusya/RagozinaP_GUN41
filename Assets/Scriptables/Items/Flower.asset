@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fb833200987e579429ea752ca4fd7e92, type: 3}
   m_Name: Flower
   m_EditorClassIdentifier: 
-  _itemType: 6
+  _itemType: 7
   _name: Flower
   _description: Quite a pretty sight, isn't it? Also, the dried stem must be extremely
     sturdy. Use this information as you wish.

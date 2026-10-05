@@ -27,6 +27,7 @@ namespace Assets.Scripts.Items.Utilities
         private void OnInject(GameParameters gameParameters)
         {
             _UIsignalBus.EquipItem += Equip;
+            _UIsignalBus.CraftFinished += CraftFinished;
             _signalBus.Obtain += ObtainEntity;
             _itemList = new List<InventoryItem>();
             _inventoryCapacity = gameParameters.InventoryCapacity;
@@ -63,7 +64,7 @@ namespace Assets.Scripts.Items.Utilities
                 if (_itemList[i].Item.IsEqual(item))
                 {
                     takenItem = _itemList[i];
-                    if (takenItem.TryTakeAndCheckIfLeft())
+                    if (!takenItem.TryTakeAndCheckIfLeft())
                         itemToDelete = i;
                     res = true;
                     break;
@@ -79,12 +80,23 @@ namespace Assets.Scripts.Items.Utilities
             return res;
         }
 
+        public void CraftFinished(Recipe recipe)
+        {
+            foreach (var item in recipe.Ingredients)
+            {
+                if (item.IsDestroyed)
+                    TakeItem(item.Item);
+            }
+            AddItem(recipe.Result);
+        }
+
         public void Equip(Item item) => _signalBus.OnEquip(item); 
 
         public void OnDisable()
         {
             _UIsignalBus.EquipItem -= Equip;
             _signalBus.Obtain -= ObtainEntity;
+            _UIsignalBus.CraftFinished -= CraftFinished;
         }
     }
 }

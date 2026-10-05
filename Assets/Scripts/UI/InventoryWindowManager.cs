@@ -3,6 +3,7 @@ using Assets.Scripts.Parameters;
 using Assets.Scripts.Text;
 using Assets.Scripts.Utilities;
 using Assets.Scripts.Utilities.Buses;
+using Assets.Scripts.Utilities.Dictionaries;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -15,12 +16,12 @@ namespace Assets.Scripts.UI
     {
         [Inject]
         UISignalBus _UIsignalBus;
+        [Inject]
+        TextManager _textManager;
         [SerializeField]
         Button _confirmButton;
         [SerializeField]
         Image _currentItemImage;
-        [SerializeField]
-        TextMeshProUGUI _currentItemText;
         [SerializeField]
         InventorySlot _slotPrefab;
         [SerializeField]
@@ -74,7 +75,7 @@ namespace Assets.Scripts.UI
             _currentItem = null;
             _confirmButton.interactable = false;
             _currentItemImage.enabled = false;
-            //_currentItemText.text = _textManager.GetDefaultText(); //TODO: better text management
+            _textManager.Clear();
             _currentItemImage.sprite = null;
         }
 
@@ -84,7 +85,7 @@ namespace Assets.Scripts.UI
             _currentItemImage.enabled = true;
             _currentItemImage.sprite = _currentItem.Sprite;
             _confirmButton.interactable = _currentItem.IsEquippable;
-            _currentItemText.text = _currentItem.Description ;
+            _textManager.AskForTextAbout(_currentItem.EntityType);
         }
         private void JustUnpickSlot(InventorySlot slot) => SetNulls();
         public void Equip()

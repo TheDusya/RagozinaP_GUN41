@@ -30,15 +30,8 @@ namespace Assets.Scripts.UI
             _currentValue = value;
             float wholePercentage = _currentValue / _maxValue;
             float barFilling = wholePercentage * _elemCount;
-            var floor = Mathf.Floor(barFilling);
-            var tail = barFilling - floor;
             for (int i = 0; i < _elemCount; i++)
-                if (i < floor)
-                    _barElements[i].SetFilling(1);
-                else if (i > barFilling)
-                    _barElements[i].SetFilling(0);
-                else
-                    _barElements[i].SetFilling(tail);
+                _barElements[i].SetFilling(Mathf.Clamp01(barFilling - i));
             if (value == 0)
                 BarEnd();
 

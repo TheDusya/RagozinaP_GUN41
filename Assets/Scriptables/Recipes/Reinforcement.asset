@@ -19,4 +19,4 @@ MonoBehaviour:
     IsDestroyed: 1
   - Item: {fileID: 11400000, guid: f1df1da4fc4b76f4b9059964510c4af6, type: 2}
     IsDestroyed: 1
-  Result: {fileID: 11400000, guid: 7fbae0204de6c294aa5bc01f8cc361e2, type: 2}
+  _result: {fileID: 11400000, guid: 7fbae0204de6c294aa5bc01f8cc361e2, type: 2}

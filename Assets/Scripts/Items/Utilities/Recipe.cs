@@ -21,10 +21,11 @@ namespace Assets.Scripts.Items.Utilities
         }
         [SerializeField]
         List<CraftingItem> _ingredients;
+        public List<CraftingItem> Ingredients { get =>  _ingredients; }
         List<Item> _ingrediensList;
         [SerializeField]
         Item _result;
-        public Item _Result { get => _result; }
+        public Item Result { get => _result; }
 
         private void Awake()
         {
@@ -45,6 +46,15 @@ namespace Assets.Scripts.Items.Utilities
             int max = Constants.Numbers.MaxRecipeLength;
             if (_ingredients.Count > max)
                 _ingredients.RemoveRange(max, _ingredients.Count - max);
+        }
+
+        public string ToString()
+        {
+            string res = "";
+            var strings = _ingrediensList.Select(el => el.EntityType.ToString());
+            res = string.Join(" + \n", strings);
+            res = res + " -> \n" + _result.EntityType.ToString();
+            return res;
         }
     }
 }

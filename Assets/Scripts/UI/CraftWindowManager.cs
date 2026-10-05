@@ -48,6 +48,7 @@ namespace Assets.Scripts.UI
         {
             var newSlot = _inventorySlotPool.Take();
             newSlot.SetItem(item.Item, item.Num);
+            newSlot.SetDragItem();
             _inventorySlots[item] = newSlot;
         }
 

@@ -1,7 +1,9 @@
 ﻿using Assets.Scripts.Items.Utilities;
 using Assets.Scripts.Parameters;
+using Assets.Scripts.Player;
 using Assets.Scripts.UI;
 using Assets.Scripts.Utilities.Buses;
+using Assets.Scripts.Utilities.Dictionaries;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -16,15 +18,19 @@ namespace Assets.Scripts.Utilities
         [SerializeField]
         List<Recipe> _recipes;
         [Inject]
-        UISignalBus _uISignalBus;
+        UISignalBus _UISignalBus;
+        [Inject]
+        TextManager _textManager;
+        [Inject]
+        PlayerBaseController _player;
         readonly System.Random _random = new();
         List<Item> _itemsInCraft;
 
         public void OnEnable()
         {
             _itemsInCraft = new();
-            _uISignalBus.AddItemToCraft += AddItem;
-            _uISignalBus.RemoveItemFromCraft += RemoveItem;
+            _UISignalBus.AddItemToCraft += AddItem;
+            _UISignalBus.RemoveItemFromCraft += RemoveItem;
         }
 
         public void AddItem(Item item)
@@ -51,20 +57,37 @@ namespace Assets.Scripts.Utilities
             return result;
         }
 
-        public void OnHint() => throw new NotImplementedException();
-        public void OnCraft() => throw new NotImplementedException();
+        public void OnHint()
+        {
+            var recipe = GetRandomRecipe(out _); //TODO?
+            if (recipe == null)
+                _textManager.PrintMessage("No recipes with these elements");
+            else
+                _textManager.PrintMessage(recipe.ToString());
+        }
+        public void OnCraft()
+        {
+            var recipe = GetRandomRecipe(out _); //FIXXXXXXXXX
+            if (recipe == null)
+                _textManager.PrintMessage("No recipes with these elements");
+            else
+                _UISignalBus.OnCraftFinished(recipe);
+        }
 
         public Recipe GetRandomRecipe(out List<Item> itemsLeftToAdd)
         {
+            itemsLeftToAdd = null;
             var allPossible = GetPossibleVariations();
+            if (allPossible.Count == 0)
+                return null;
             var chosen = allPossible[_random.Next(allPossible.Count)];
             itemsLeftToAdd = chosen.Item2;
             return chosen.Item1;
         }
         public void OnDisable()
         {
-            _uISignalBus.AddItemToCraft -= AddItem;
-            _uISignalBus.RemoveItemFromCraft -= RemoveItem;
+            _UISignalBus.AddItemToCraft -= AddItem;
+            _UISignalBus.RemoveItemFromCraft -= RemoveItem;
         }
     }
 }

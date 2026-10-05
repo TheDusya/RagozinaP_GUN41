@@ -40,7 +40,7 @@ public class MainInstaller : MonoInstaller
     [SerializeField, Header("Dictionaries")]
     EquippableStorage _equippableStorage;
     [SerializeField]
-    LanguageSetsDictionary _languageSetsDictionary;
+    TextManager _languageSetsDictionary;
     [SerializeField]
     ItemDictionary _itemDictionary;
     public override void InstallBindings()
@@ -86,7 +86,7 @@ public class MainInstaller : MonoInstaller
             Debug.LogError("EnvironmentSignalBus not found!");
         //Dictionaries
         if (_languageSetsDictionary != null)
-            Container.Bind<LanguageSetsDictionary>().FromInstance(_languageSetsDictionary).AsSingle();
+            Container.Bind<TextManager>().FromInstance(_languageSetsDictionary).AsSingle();
         else
             Debug.LogError("Text Manager not found!");
 

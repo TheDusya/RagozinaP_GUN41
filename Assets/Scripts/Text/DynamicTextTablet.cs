@@ -8,7 +8,7 @@ namespace Assets.Scripts.Text
     public class DynamicTextTablet : MonoBehaviour
     {
         [Inject]
-        LanguageSetsDictionary _textManager;
+        TextManager _textManager;
         TextMeshProUGUI _text;
 
         private void Start()

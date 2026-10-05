@@ -13,9 +13,6 @@ namespace Assets.Scripts.Items.Utilities
         private string _name;
         public string Name => _name;
         [SerializeField] 
-        private string _description;
-        public string Description => _description;
-        [SerializeField] 
         private Sprite _sprite;
         public Sprite Sprite => _sprite;
         [SerializeField] 

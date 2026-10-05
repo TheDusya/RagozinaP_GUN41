@@ -34,14 +34,16 @@ namespace Assets.Scripts.UI
         public virtual void ExtractItem(Item item)
         {
             Debug.Assert(item == _item, "Trying to extract incorrect item from slot");
-            if (_number > 1) 
+            if (_number > 1)
                 SetNumber(_number - 1);
             else
-            {
-                _item = null;
-                _spriteImage.enabled = false;
-                SetNumber(0);
-            }
+                SetEmpty();
+        }
+        public void SetEmpty()
+        {
+            _item = null;
+            _spriteImage.enabled = false;
+            SetNumber(0);
         }
         public virtual void SetItem(Item item, int number = 1)
         {

@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: Stick
   m_EditorClassIdentifier: 
   _ingredients:
-  - Item: {fileID: 11400000, guid: 05cfd7ceb89dd874b9597715f3232d9e, type: 2}
+  - Item: {fileID: 11400000, guid: a745a2dfd5d54dd44b1f87d438b4d1b2, type: 2}
     IsDestroyed: 1
-  - Item: {fileID: 11400000, guid: 05cfd7ceb89dd874b9597715f3232d9e, type: 2}
+  - Item: {fileID: 11400000, guid: a745a2dfd5d54dd44b1f87d438b4d1b2, type: 2}
     IsDestroyed: 1
-  - Item: {fileID: 11400000, guid: 05cfd7ceb89dd874b9597715f3232d9e, type: 2}
+  - Item: {fileID: 11400000, guid: a745a2dfd5d54dd44b1f87d438b4d1b2, type: 2}
     IsDestroyed: 1
-  Result: {fileID: 11400000, guid: 05cfd7ceb89dd874b9597715f3232d9e, type: 2}
+  _result: {fileID: 11400000, guid: 05cfd7ceb89dd874b9597715f3232d9e, type: 2}

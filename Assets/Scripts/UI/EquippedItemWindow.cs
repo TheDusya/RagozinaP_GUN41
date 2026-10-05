@@ -1,7 +1,6 @@
 ﻿using Assets.Scripts.Items.Utilities;
 using Assets.Scripts.Parameters;
 using Assets.Scripts.Utilities.Buses;
-using System;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
@@ -14,6 +13,8 @@ namespace Assets.Scripts.UI
         [Inject]
         UISignalBus _UISignalBus;
         Image _spriteImage;
+        EntityType _equippedEntity;
+        bool _isEquipped;
 
         [Inject]
         private void OnInject()
@@ -23,6 +24,7 @@ namespace Assets.Scripts.UI
                 Debug.LogError("Sprite not found!");
             _spriteImage.sprite = null;
             _spriteImage.enabled = false;
+            _isEquipped = false;
         }
 
         private void OnEnable()
@@ -37,15 +39,19 @@ namespace Assets.Scripts.UI
         {
             _spriteImage.enabled = true;
             _spriteImage.sprite = item.Sprite;
+            _equippedEntity = item.EntityType;
+            _isEquipped = true;
         }
         private void Unequip()
         {
             _spriteImage.enabled = false;
             _spriteImage.sprite = null;
+            _isEquipped = false;
         }
         private void Remove(InventoryItem item)
         {
-            throw new NotImplementedException();
+            if (_isEquipped && _equippedEntity == item.Item.EntityType)
+                Unequip();
         }
         private void OnDisable()
         {
