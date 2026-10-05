@@ -2,10 +2,8 @@
 using Assets.Scripts.Parameters;
 using Assets.Scripts.Utilities.Buses;
 using Assets.Scripts.Utilities.Interaction;
-using Assets.Scripts.Utilities.Interaction.Interactables;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using Zenject;
 
 namespace Assets.Scripts.Player

@@ -1,5 +1,4 @@
-﻿using Assets.Scripts.Utilities;
-using System;
+﻿using System;
 using UnityEngine;
 
 namespace Assets.Scripts.Items.Utilities
@@ -12,10 +11,6 @@ namespace Assets.Scripts.Items.Utilities
         protected Item _item;
         public Transform Handle { get => _handle; }
         public EntityType EntityType => _item.EntityType;
-        public void Equip(Character wielder)
-        {
-            throw new NotImplementedException();
-        }
         public void MakeSound()
         {
             throw new NotImplementedException();

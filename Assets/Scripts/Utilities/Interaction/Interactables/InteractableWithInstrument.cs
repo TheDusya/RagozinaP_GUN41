@@ -1,8 +1,6 @@
 ﻿using Assets.Scripts.Items.Utilities;
 using Assets.Scripts.Parameters;
 using Assets.Scripts.Player;
-using System.Diagnostics.CodeAnalysis;
-using System.Runtime.InteropServices;
 using UnityEngine;
 using Zenject;
 

@@ -1,6 +1,5 @@
 ﻿using Assets.Scripts.Parameters;
 using Assets.Scripts.Player;
-using Assets.Scripts.Text;
 using Assets.Scripts.Utilities.Dictionaries;
 using UnityEngine;
 using Zenject;

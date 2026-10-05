@@ -1,16 +1,10 @@
 ﻿using Assets.Scripts.Items.Utilities;
 using Assets.Scripts.Parameters;
-using System;
-using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using Zenject;
-using static Assets.Scripts.Parameters.Constants;
 
 namespace Assets.Scripts.UI
 {

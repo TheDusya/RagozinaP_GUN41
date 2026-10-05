@@ -1,12 +1,8 @@
-﻿using Assets.Scripts.Items.Instruments;
-using Assets.Scripts.Parameters;
+﻿using Assets.Scripts.Parameters;
 using Assets.Scripts.Player;
 using Assets.Scripts.Utilities.Interaction.Interactables;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Zenject;
 
 namespace Assets.Scripts.Scenery

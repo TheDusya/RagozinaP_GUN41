@@ -1,5 +1,4 @@
-﻿using Assets.Scripts.Items.Pickups;
-using Assets.Scripts.Player;
+﻿using Assets.Scripts.Player;
 using UnityEngine;
 
 namespace Assets.Scripts.Utilities.Interaction.Interactables

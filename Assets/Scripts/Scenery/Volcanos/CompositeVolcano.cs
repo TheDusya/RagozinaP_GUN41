@@ -1,8 +1,6 @@
 ﻿using Assets.Scripts.Utilities.Buses;
-using UnityEngine;
 using Unity.VisualScripting;
 using Zenject;
-using Assets.Scripts.Utilities;
 
 namespace Assets.Scripts.Scenery
 {

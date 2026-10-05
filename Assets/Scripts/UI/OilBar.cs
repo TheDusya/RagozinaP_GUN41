@@ -1,6 +1,4 @@
-﻿using Assets.Scripts.Player;
-using Zenject;
-using System;
+﻿using Zenject;
 
 namespace Assets.Scripts.UI
 {

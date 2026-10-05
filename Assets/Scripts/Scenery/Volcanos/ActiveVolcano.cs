@@ -1,5 +1,4 @@
-﻿using Assets.Scripts.Items.Instruments;
-using Assets.Scripts.Player;
+﻿using Assets.Scripts.Player;
 using Assets.Scripts.Utilities.Interaction.Interactables;
 
 namespace Assets.Scripts.Scenery

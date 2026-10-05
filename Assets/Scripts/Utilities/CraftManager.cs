@@ -1,13 +1,9 @@
 ﻿using Assets.Scripts.Items.Utilities;
 using Assets.Scripts.Parameters;
 using Assets.Scripts.Player;
-using Assets.Scripts.UI;
 using Assets.Scripts.Utilities.Buses;
 using Assets.Scripts.Utilities.Dictionaries;
-using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using UnityEngine;
 using Zenject;
 

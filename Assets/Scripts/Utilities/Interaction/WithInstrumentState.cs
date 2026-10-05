@@ -1,5 +1,4 @@
 ﻿using Assets.Scripts.Player;
-using Assets.Scripts.Utilities.Buses;
 using Assets.Scripts.Utilities.Interaction.Interactables;
 using System.Linq;
 using UnityEngine;

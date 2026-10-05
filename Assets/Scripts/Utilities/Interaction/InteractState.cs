@@ -1,17 +1,7 @@
-﻿using Assets.Scripts.Parameters;
-using Assets.Scripts.Player;
-using Assets.Scripts.Utilities.Buses;
+﻿using Assets.Scripts.Player;
 using Assets.Scripts.Utilities.Interaction.Interactables;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using Zenject;
-using static UnityEngine.UI.ContentSizeFitter;
 
 namespace Assets.Scripts.Utilities.Interaction
 {

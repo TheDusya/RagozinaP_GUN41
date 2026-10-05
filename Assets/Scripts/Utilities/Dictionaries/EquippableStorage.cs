@@ -1,9 +1,7 @@
-﻿using Assets.Scripts.Utilities;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 namespace Assets.Scripts.Items.Utilities
 {

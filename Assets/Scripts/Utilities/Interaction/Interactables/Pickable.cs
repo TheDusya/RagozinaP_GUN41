@@ -1,5 +1,4 @@
-﻿using Assets.Scripts.Items.Pickups;
-using Assets.Scripts.Parameters;
+﻿using Assets.Scripts.Parameters;
 using Assets.Scripts.Player;
 using UnityEngine;
 using Zenject;
