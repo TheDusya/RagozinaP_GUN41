@@ -8967,7 +8967,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 
+  m_text: "\rOh no! It seems your ship has crashed! But I, your hardworking portable
+    research device, survived. With my hints and your hands, we will fly back home
+    in no time! \r\nLet\u2019s rebuild this ship! "
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: bfa9d531f6f3d8d4bbfcff88ad2aa1a2, type: 2}
   m_sharedMaterial: {fileID: 2586140203587038299, guid: bfa9d531f6f3d8d4bbfcff88ad2aa1a2, type: 2}

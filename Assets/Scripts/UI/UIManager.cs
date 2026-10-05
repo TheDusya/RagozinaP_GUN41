@@ -18,7 +18,6 @@ namespace Assets.Scripts.UI
         private Window _craftWindow;
         [SerializeField]
         private Window _pauseWindow;
-        Window[] _allWindows;
         float _curHealth;
         float _maxHealth;
 
@@ -37,7 +36,6 @@ namespace Assets.Scripts.UI
             SetInventoryActivityState(false);
             SetCraftActivityState(false);
             SetPauseActivityState(false);
-            _allWindows = new Window[3] {_inventoryWindow, _craftWindow, _pauseWindow};
         }
 
         public void UpdateFuel(float newHealth) => _oilBar.Set(newHealth);
