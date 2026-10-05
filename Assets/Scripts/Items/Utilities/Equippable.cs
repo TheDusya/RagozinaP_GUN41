@@ -1,7 +1,6 @@
 ﻿using Assets.Scripts.Utilities;
 using System;
 using UnityEngine;
-using Zenject;
 
 namespace Assets.Scripts.Items.Utilities
 {

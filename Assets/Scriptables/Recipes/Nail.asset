@@ -15,6 +15,6 @@ MonoBehaviour:
   _ingredients:
   - Item: {fileID: 11400000, guid: 29023bb40b4dc8248998c066f915ae8b, type: 2}
     IsDestroyed: 1
-  - Item: {fileID: 11400000, guid: 55d8199fe78fdbc4a91da0dac61e5aa9, type: 2}
-    IsDestroyed: 0
+  - Item: {fileID: 11400000, guid: f1df1da4fc4b76f4b9059964510c4af6, type: 2}
+    IsDestroyed: 1
   _result: {fileID: 11400000, guid: a05efcc0eb8452c4ca3cd3008ef2b132, type: 2}

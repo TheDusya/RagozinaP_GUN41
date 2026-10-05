@@ -1046,12 +1046,12 @@ MonoBehaviour:
 
     [Tab] - research mode
 
-    [E] - inventory
+    [I, E] - inventory
 
-    [Q] - craft
+    [C,
+    Q] - craft
 
-    [Z]
-    - unequip'
+    [Z] - unequip'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: bfa9d531f6f3d8d4bbfcff88ad2aa1a2, type: 2}
   m_sharedMaterial: {fileID: 2586140203587038299, guid: bfa9d531f6f3d8d4bbfcff88ad2aa1a2, type: 2}
@@ -10018,6 +10018,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1275122040828646668, guid: 287b59a5d6c5ea94a9a3a52735908945, type: 3}
+      propertyPath: _equipmentSocket
+      value: 
+      objectReference: {fileID: 5464687441922070967}
     - target: {fileID: 1277483661894186592, guid: 287b59a5d6c5ea94a9a3a52735908945, type: 3}
       propertyPath: _leftSocket
       value: 
@@ -10089,7 +10093,27 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2434952655634505032, guid: 287b59a5d6c5ea94a9a3a52735908945, type: 3}
       insertIndex: 3
       addedObject: {fileID: 5464687441922070985}
+    - targetCorrespondingSourceObject: {fileID: 2829123169578251736, guid: 287b59a5d6c5ea94a9a3a52735908945, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5464687441922070967}
   m_SourcePrefab: {fileID: 100100000, guid: 287b59a5d6c5ea94a9a3a52735908945, type: 3}
+--- !u!1 &5464687441922070966 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2829123169578251736, guid: 287b59a5d6c5ea94a9a3a52735908945, type: 3}
+  m_PrefabInstance: {fileID: 5464687441922070965}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5464687441922070967
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5464687441922070966}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0ade853e2c1ca7489190d6c24dbe71b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &5464687441922070974 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1277483661894186592, guid: 287b59a5d6c5ea94a9a3a52735908945, type: 3}

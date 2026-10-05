@@ -15,10 +15,10 @@ namespace Assets.Scripts.Utilities.Interaction
         protected override Interactable GetObserved(GameObject hitObject)
         {
             var components = hitObject.GetComponents<InteractableWithInstrument>();
-            var correctComponents = components.Where(el => el.RequiredInstrument == _player.CurrentItem);
+            var correctComponents = components.Where(el => el.RequiredInstrument == _player.CurrentEquippable);
             if (correctComponents.Any())
             {
-                Debug.Assert(correctComponents.Count() == 1, $"Too many components for instrument {_player.CurrentItem}");
+                Debug.Assert(correctComponents.Count() == 1, $"Too many components for instrument {_player.CurrentEquippable}");
                 return (correctComponents.First());
             }
             return null;

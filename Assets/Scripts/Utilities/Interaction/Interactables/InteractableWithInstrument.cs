@@ -22,6 +22,6 @@ namespace Assets.Scripts.Utilities.Interaction.Interactables
             _seenColor = gameParameters.NotOkToPickColor;
             _requiredInstrument = equippableStorage.GetEquippable(_requiredInstrumentType);
         }
-        protected bool IsRightInstrument(PlayerBaseController player) => player.CurrentItem.IsRightEntity(_requiredInstrumentType);
+        protected bool IsRightInstrument(PlayerBaseController player) => player.CurrentEquippable.IsRightEntity(_requiredInstrumentType);
     }
 }

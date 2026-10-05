@@ -1,23 +1,21 @@
 ﻿using Assets.Scripts.Items.Utilities;
 using Assets.Scripts.Player;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using Zenject;
 
 namespace Assets.Scripts.Items.Pickups
 {
     public class InventoryPickup : MonoBehaviour, IPickable
     {
+        [Inject]
         PlayerBaseController _player;
         public bool IsReachable { get; set; }
         [SerializeField]
-        protected EntityType _item; //TODO: Entity : Dictionary
+        protected EntityType _item;
         public EntityType Item { get => _item; }
 
-        [Inject]
-        private void OnInject(PlayerBaseController player)
+        private void OnEnable()
         {
-            _player = player;
             IsReachable = false;
         }
         public void Pick()
@@ -25,7 +23,6 @@ namespace Assets.Scripts.Items.Pickups
             _player.Obtain(Item);
             BackToPool();
         }
-        //public string GetDescription() => Item.Description;
         public void BackToPool()
         {
             this.gameObject.SetActive(false); //placeholder, TODO: real pool

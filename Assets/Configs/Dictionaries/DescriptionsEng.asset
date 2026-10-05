@@ -43,7 +43,8 @@ MonoBehaviour:
   - Entity: 13
     Description: Harvested from alien
   - Entity: 14
-    Description: From flower
+    Description: From flower. With a little metal fusion it will be as strong as
+      a nail.
   - Entity: 15
     Description: Very useful stick
   - Entity: 16

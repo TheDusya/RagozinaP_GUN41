@@ -1,6 +1,5 @@
 ﻿using Assets.Scripts.Items.Utilities;
 using Assets.Scripts.Utilities.Buses;
-using Unity.VisualScripting;
 using UnityEngine;
 using Zenject;
 
@@ -12,7 +11,10 @@ namespace Assets.Scripts.Player
         PlayerSignalBus _signalBus;
         [Inject]
         EquippableStorage _storage;
+        [SerializeField]
+        EquipmentSocket _equipmentSocket;
         Equippable _currentEquippable;
+        public Equippable CurrentEquippable { get => _currentEquippable; }
 
         public void OnEnable()
         {
@@ -25,6 +27,30 @@ namespace Assets.Scripts.Player
             var equippable = _storage.GetEquippable(item.EntityType);
             _currentEquippable = equippable;
             _currentEquippable.gameObject.SetActive(true);
+            PhysicallyEquip();
+        }
+
+        private void PhysicallyEquip()
+        {
+            Transform handle = _currentEquippable.Handle;
+            if (handle != null)
+            {
+                Vector3 positionOffset = _equipmentSocket.transform.position - handle.position;
+                Quaternion rotationOffset = _equipmentSocket.transform.rotation * Quaternion.Inverse(handle.rotation);
+                _currentEquippable.transform.SetPositionAndRotation(_currentEquippable.transform.position + positionOffset,
+                                                                rotationOffset * _currentEquippable.transform.rotation);
+            }
+            else
+                Debug.LogError("No handle found!");
+            _currentEquippable.transform.SetParent(_equipmentSocket.transform);
+        }
+
+        private void DisableEquippable()
+        {
+            if (_currentEquippable == null)
+                return;
+            Destroy(_currentEquippable.gameObject);
+            _currentEquippable = null;
         }
 
         private void Unequip()
@@ -38,6 +64,7 @@ namespace Assets.Scripts.Player
         {
             _signalBus.Equip -= Equip;
             _signalBus.Unequip -= Unequip;
+            DisableEquippable();
         }
     }
 }

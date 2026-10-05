@@ -12,6 +12,8 @@ namespace Assets.Scripts.UI
     {
         [Inject]
         UISignalBus _UISignalBus;
+        [Inject]
+        PlayerSignalBus _playerSignalBus;
         Image _spriteImage;
         EntityType _equippedEntity;
         bool _isEquipped;

@@ -14,8 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _itemType: 2
   _name: Iron piece
-  _description: Welcome to the Iron Age, kid!
-  _sprite: {fileID: 0}
+  _sprite: {fileID: 21300000, guid: 04bfce4a8d1814c4a96f9d30edf905d7, type: 3}
   _isStackable: 1
   _isEquippable: 0
   _isUsableInCraft: 1

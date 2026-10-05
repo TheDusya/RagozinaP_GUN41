@@ -29,12 +29,14 @@ namespace Assets.Scripts.Items.Utilities
             _UIsignalBus.EquipItem += Equip;
             _UIsignalBus.CraftFinished += CraftFinished;
             _signalBus.Obtain += ObtainEntity;
+            _signalBus.Lose += LoseEntity;
             _itemList = new List<InventoryItem>();
             _inventoryCapacity = gameParameters.InventoryCapacity;
             _slotCapacity = gameParameters.SlotCapacity;
         }
 
         private void ObtainEntity(EntityType entityType, int number) => AddItem(_itemDictionary.GetValue(entityType), number);
+        private void LoseEntity(EntityType entityType, int number) => TakeItem(_itemDictionary.GetValue(entityType));
 
         public void AddItem(Item newItem, int number = 1) 
         {
@@ -96,6 +98,7 @@ namespace Assets.Scripts.Items.Utilities
         {
             _UIsignalBus.EquipItem -= Equip;
             _signalBus.Obtain -= ObtainEntity;
+            _signalBus.Lose -= LoseEntity;
             _UIsignalBus.CraftFinished -= CraftFinished;
         }
     }
