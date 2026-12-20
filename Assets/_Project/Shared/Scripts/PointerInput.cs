@@ -1,7 +1,13 @@
+using System;
 using System.Collections.Generic;
+using System.Drawing;
+using System.Linq;
+using UnityEditor;
 using UnityEngine;
+using UnityEngine.Device;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 namespace EcsWebinar.Shared
 {
@@ -10,13 +16,18 @@ namespace EcsWebinar.Shared
     public sealed class PointerInput : MonoBehaviour
     {
         [SerializeField] private Camera worldCamera;
+        public Camera Camera { get => worldCamera; } //TODO: better
         [SerializeField] private float maxDistance = 500f;
+        [SerializeField] private static int dragThreshold;
 
         [Tooltip("Куда можно идти: луч проходит сквозь препятствия до земли, NavMesh сам подтянет точку к краю")]
         [SerializeField] private LayerMask groundMask;
 
         [Tooltip("Куда можно ставить: первая поверхность на пути луча — земля или крыша препятствия")]
         [SerializeField] private LayerMask placementMask;
+
+        [Tooltip("Для юнитов")]
+        [SerializeField] private LayerMask unitMask;
 
         [Tooltip("Насколько поверхность должна смотреть вверх: круче — стенка, ставить нельзя")]
         [SerializeField, Range(0f, 1f)] private float minPlacementUp = 0.7f;
@@ -26,14 +37,57 @@ namespace EcsWebinar.Shared
         [SerializeField] private InputActionReference rightClickAction;
         [SerializeField] private InputActionReference pointAction;
 
-        private readonly Queue<Vector2> pendingClicks = new();
-        private readonly Queue<Vector2> pendingRightClicks = new();
+        public struct ScreenGesture
+        {
+            public readonly Vector2 Start;
+            public Vector2 End;
+            public bool IsDrag => (End - Start).magnitude > dragThreshold;
+            public bool IsFinished;
+            public ScreenGesture(Vector2 start, bool isUnfinished)
+            {
+                Start = start;
+                End = start;
+                IsFinished = !isUnfinished;
+            }
+            public void Finish(Vector2 end)
+            {
+                if (IsFinished)
+                    Debug.LogError("Gesture was already finished!");
+                End = end;
+                IsFinished = true;
+            }
+        }
+        
+        public readonly struct GroundGesture
+        {
+            public readonly Vector3 Start;
+            public readonly Vector3 End;
+            public readonly bool IsDrag;
+
+            public GroundGesture(Vector3 start, Vector3 end, bool isDrag)
+            {
+                Start = start;
+                End = end;
+                IsDrag = isDrag;
+            }
+
+            public GroundGesture(Vector3 start)
+            {
+                Start = start;
+                End = start;
+                IsDrag = false;
+            }
+        }
+
+        private readonly Queue<ScreenGesture> pendingGesturesLeft = new();
+        private readonly Queue<ScreenGesture> pendingGesturesRight = new();
         private readonly List<RaycastResult> uiHits = new();
         private PointerEventData uiPointer;
 
         private void OnEnable()
         {
-            clickAction.action.performed += OnClick;
+            clickAction.action.performed += OnClickStart;
+            clickAction.action.canceled += OnClickEnd;
             rightClickAction.action.performed += OnRightClick;
             clickAction.action.Enable();
             rightClickAction.action.Enable();
@@ -42,69 +96,108 @@ namespace EcsWebinar.Shared
 
         private void OnDisable()
         {
-            clickAction.action.performed -= OnClick;
+            clickAction.action.performed -= OnClickStart;
+            clickAction.action.canceled -= OnClickEnd;
             rightClickAction.action.performed -= OnRightClick;
-            pendingClicks.Clear();
-            pendingRightClicks.Clear();
+            pendingGesturesLeft.Clear();
+            pendingGesturesRight.Clear();
         }
 
         // Click и RightClick — PassThrough: приходят и на нажатие, и на отпускание; берём нажатие.
-        private void OnClick(InputAction.CallbackContext context)
+        private void OnClickStart(InputAction.CallbackContext context)
         {
-            Enqueue(context, pendingClicks);
+            Enqueue(context, pendingGesturesLeft, true);
         }
-
+        private void OnClickEnd(InputAction.CallbackContext context)
+        {
+            FinishGesture(context, pendingGesturesLeft);
+        }
+        
         private void OnRightClick(InputAction.CallbackContext context)
         {
-            Enqueue(context, pendingRightClicks);
+            Enqueue(context, pendingGesturesRight, false);
         }
 
-        private void Enqueue(InputAction.CallbackContext context, Queue<Vector2> queue)
+        private void Enqueue(InputAction.CallbackContext context, Queue<ScreenGesture> queue, bool isUnfinished)
         {
             if (!context.ReadValueAsButton())
                 return;
 
-            queue.Enqueue(pointAction.action.ReadValue<Vector2>());
+            queue.Enqueue(new ScreenGesture(pointAction.action.ReadValue<Vector2>(), isUnfinished));
+        }
+
+        public void FinishGesture(InputAction.CallbackContext context, Queue<ScreenGesture> queue)
+        {
+            if (!context.ReadValueAsButton())
+                return;
+            if (!queue.Any())
+                Debug.LogError("No start found for finished action");
+            else 
+                queue.Last().Finish(pointAction.action.ReadValue<Vector2>());
         }
 
         // Юнит один — важен последний клик, попавший в землю мимо HUD.
-        public bool TryGetGroundClick(out Vector3 point)
+        public bool TryGetGroundGesture(out GroundGesture gesture) 
         {
-            return TryTakeGroundPoint(pendingClicks, out point);
+            return TryTakeGroundGesture(pendingGesturesLeft, out gesture);
         }
 
-        public bool TryGetPlacementClick(out Vector3 point)
-        {
-            return TryTakePoint(pendingRightClicks, placementMask, minPlacementUp, out point);
-        }
-
-        private bool TryTakeGroundPoint(Queue<Vector2> queue, out Vector3 point)
-        {
-            return TryTakePoint(queue, groundMask, 0f, out point);
-        }
-
-        private bool TryTakePoint(Queue<Vector2> queue, LayerMask mask, float minUp, out Vector3 point)
+        public bool TryGetRightClick(out Vector3 point)
         {
             point = default;
+            if (!TryTakeGesture(pendingGesturesRight, placementMask, minPlacementUp, out var gesture))
+                return false;
+            else if (gesture.IsDrag)
+            {
+                Debug.LogError("Drag for right button shouldf not be implemented");
+                return false;
+            }
+            else
+            {
+                point = gesture.Start;
+                return true;
+            }
+        }
+        private bool TryTakeGroundGesture(Queue<ScreenGesture> queue, out GroundGesture gesture)
+        {
+            return TryTakeGesture(queue, groundMask, 0f, out gesture);
+        }
+        private bool TryTakeGesture(Queue<ScreenGesture> queue, LayerMask mask, float minUp, out GroundGesture gesture)
+        {
+            gesture = default;
             var found = false;
             while (queue.Count > 0)
             {
-                var screen = queue.Dequeue();
-                if (IsOverUi(screen))
+                var screenGesture = queue.Dequeue();
+                if (!TryConvertToGround(gesture.Start, mask, minUp, out var hitPointStart))
                     continue;
-
-                var ray = worldCamera.ScreenPointToRay(screen);
-                if (!Physics.Raycast(ray, out var hit, maxDistance, mask))
-                    continue;
-
-                if (hit.normal.y < minUp)
-                    continue;
-
-                point = hit.point;
+                if (!gesture.IsDrag)
+                    gesture = new GroundGesture(hitPointStart);
+                else
+                {
+                    if (!TryConvertToGround(gesture.End, mask, minUp, out var hitPointEnd))
+                        continue;
+                    gesture = new GroundGesture(hitPointStart, hitPointEnd, screenGesture.IsFinished);
+                }
                 found = true;
             }
 
             return found;
+        }
+
+        private bool TryConvertToGround(Vector2 screenPoint, LayerMask mask, float minUp, out Vector3 hitPoint)
+        {
+            hitPoint = default;
+
+            if (IsOverUi(screenPoint))
+                return false;
+            var ray = worldCamera.ScreenPointToRay(screenPoint);
+            if (!Physics.Raycast(ray, out var hit, maxDistance, mask))
+                return false;
+            if (hit.normal.y < minUp)
+                return false;
+            hitPoint = hit.point;
+            return true;
         }
 
         // Не в колбэке: внутри обработки событий Input System EventSystem отвечает неверно.

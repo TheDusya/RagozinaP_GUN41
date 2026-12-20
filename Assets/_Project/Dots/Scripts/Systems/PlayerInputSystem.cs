@@ -16,11 +16,11 @@ namespace EcsWebinar.Dots.Systems
 
         protected override void OnUpdate()
         {
-            var clicked = SystemAPI.ManagedAPI.GetSingleton<PointerRef>().Value.TryGetGroundClick(out var point);
+            var clicked = SystemAPI.ManagedAPI.GetSingleton<PointerRef>().Value.TryGetRightClick(out var point);
             var stop = SystemAPI.ManagedAPI.GetSingleton<StopViewRef>().Value.ConsumeStopClick();
             var speedView = SystemAPI.ManagedAPI.GetSingleton<SpeedViewRef>().Value;
             var speedChanged = speedView.TryConsumeSpeedChange(out var speed);
-            if (!clicked && !stop && !speedChanged)
+            if (!clicked && !stop && !speedChanged) 
                 return;
 
             // IgnoreComponentEnabledState: биты сейчас выключены — мы их как раз и включаем.

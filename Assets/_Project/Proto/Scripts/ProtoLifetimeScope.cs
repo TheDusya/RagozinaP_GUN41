@@ -1,4 +1,5 @@
 using EcsWebinar.Shared;
+using EcsWebinar.Shared.Assets._Project.Shared.Scripts;
 using EcsWebinar.Shared.Beacon;
 using EcsWebinar.Shared.UI;
 using UnityEngine;

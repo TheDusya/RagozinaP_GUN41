@@ -1,4 +1,4 @@
-using EcsWebinar.Proto.Core;
+ using EcsWebinar.Proto.Core;
 using EcsWebinar.Shared;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;

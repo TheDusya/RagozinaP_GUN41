@@ -1,3 +1,4 @@
+using EcsWebinar.Proto.Assets._Project.Proto.Scripts.Selection;
 using EcsWebinar.Proto.Core;
 using EcsWebinar.Shared;
 using EcsWebinar.Shared.UI;
@@ -19,7 +20,7 @@ namespace EcsWebinar.Proto.Movement
 
         public void Run()
         {
-            var clicked = pointer.TryGetGroundClick(out var point);
+            var clicked = pointer.TryGetRightClick(out var point);
             var stop = stopView.ConsumeStopClick();
             var speedChanged = speedView.TryConsumeSpeedChange(out var speed);
 

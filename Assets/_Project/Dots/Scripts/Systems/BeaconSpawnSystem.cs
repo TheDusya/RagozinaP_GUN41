@@ -18,7 +18,7 @@ namespace EcsWebinar.Dots.Systems
         protected override void OnUpdate()
         {
             var pointer = SystemAPI.ManagedAPI.GetSingleton<PointerRef>().Value;
-            if (!pointer.TryGetPlacementClick(out var point))
+            if (!pointer.TryGetRightClick(out var point))
                 return;
 
             var settings = SystemAPI.GetSingleton<BeaconSettings>();

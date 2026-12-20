@@ -23,7 +23,7 @@ namespace EcsWebinar.Proto.Movement
                 move.MovePathPool.DelIfExists(e);
                 move.VelocityPool.Get(e).Value = 0f;
             }
-
+             
             foreach (var e in moveIt)
             {
                 var from = core.PositionPool.Get(e).Value;

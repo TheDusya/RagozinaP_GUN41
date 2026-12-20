@@ -1,4 +1,5 @@
 using System;
+using EcsWebinar.Proto.Assets._Project.Proto.Scripts.Selection;
 using EcsWebinar.Proto.Beacon;
 using EcsWebinar.Proto.Core;
 using EcsWebinar.Proto.Movement;
@@ -10,6 +11,7 @@ using EcsWebinar.Shared.UI;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
 using Leopotam.EcsProto.Unity;
+using UnityEngine;
 using VContainer.Unity;
 
 namespace EcsWebinar.Proto
@@ -26,6 +28,7 @@ namespace EcsWebinar.Proto
         private readonly SceneUnits units;
         private readonly BeaconViewPool beaconViewPool;
         private readonly BeaconConfig beaconConfig;
+        private readonly Camera camera;
 
         private ProtoWorld world;
         private IProtoSystems systems;
@@ -43,6 +46,7 @@ namespace EcsWebinar.Proto
             this.units = units;
             this.beaconViewPool = beaconViewPool;
             this.beaconConfig = beaconConfig;
+            this.camera = pointerInput.Camera;
         }
 
         public void Start()
@@ -55,6 +59,7 @@ namespace EcsWebinar.Proto
                 new MovementModule(),
                 new StepsModule(),
                 new BeaconModule(),
+                new SelectionModule(),
                 new PresentationModule());
 
             world = new ProtoWorld(modules.BuildAspect());

@@ -16,7 +16,7 @@ namespace EcsWebinar.Proto.Beacon
 
         public void Run()
         {
-            if (!pointer.TryGetPlacementClick(out var point))
+            if (!pointer.TryGetRightClick(out var point))
                 return;
 
             core.PositionPool.NewEntity(out var e).Value = point;
