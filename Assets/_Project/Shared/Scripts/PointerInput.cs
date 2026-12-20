@@ -122,7 +122,6 @@ namespace EcsWebinar.Shared
         {
             if (!context.ReadValueAsButton())
                 return;
-
             queue.Enqueue(new ScreenGesture(pointAction.action.ReadValue<Vector2>(), isUnfinished));
         }
 
@@ -169,13 +168,13 @@ namespace EcsWebinar.Shared
             while (queue.Count > 0)
             {
                 var screenGesture = queue.Dequeue();
-                if (!TryConvertToGround(gesture.Start, mask, minUp, out var hitPointStart))
+                if (!TryConvertToGround(screenGesture.Start, mask, minUp, out var hitPointStart))
                     continue;
-                if (!gesture.IsDrag)
+                if (!screenGesture.IsDrag)
                     gesture = new GroundGesture(hitPointStart);
                 else
                 {
-                    if (!TryConvertToGround(gesture.End, mask, minUp, out var hitPointEnd))
+                    if (!TryConvertToGround(screenGesture.End, mask, minUp, out var hitPointEnd))
                         continue;
                     gesture = new GroundGesture(hitPointStart, hitPointEnd, screenGesture.IsFinished);
                 }
