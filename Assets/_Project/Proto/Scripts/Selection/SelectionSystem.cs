@@ -17,13 +17,13 @@ namespace EcsWebinar.Proto.Assets._Project.Proto.Scripts.Selection
         [DI] private readonly CoreAspect core = default;
 
         [DI] private readonly PointerInput pointer = default;
-        [DI] private readonly SelectionAspect select = default;
+        [DI] private readonly SelectionAspect selection = default;
         public void Run()
         {
             if (!pointer.TryGetGroundGesture(out var groundGesture))
                 return;
-            foreach (var el in select.SelectedPool)
-                select.SelectedPool.Del(el);
+            foreach (var el in selection.SelectedPool)
+                selection.SelectedPool.Del(el);
             if (groundGesture.IsDrag) //TODO
             {
                 foreach (var e in playerIt)
@@ -38,9 +38,7 @@ namespace EcsWebinar.Proto.Assets._Project.Proto.Scripts.Selection
                 bool found = false;
                 foreach (var e in playerIt)
                 {
-                    var onScreenUnitPos = pointer.Camera.WorldToScreenPoint(core.PositionPool.Get(e).Value);
-                    var onScreenUnitPos2D = new Vector2 (onScreenUnitPos.x, onScreenUnitPos.y);
-                    var distance = (onScreenUnitPos2D).magnitude;
+                    var distance = (core.PositionPool.Get(e).Value - groundGesture.Start).magnitude;
                     if (distance < min)
                     {
                         closestUnit = e;
@@ -49,7 +47,7 @@ namespace EcsWebinar.Proto.Assets._Project.Proto.Scripts.Selection
                     }
                 }
                 if (found)
-                    select.SelectedPool.Add(closestUnit);
+                    selection.SelectedPool.Add(closestUnit);
             }
         }
     }

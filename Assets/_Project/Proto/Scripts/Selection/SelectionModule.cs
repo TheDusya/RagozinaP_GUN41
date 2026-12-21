@@ -17,7 +17,7 @@ namespace EcsWebinar.Proto.Assets._Project.Proto.Scripts.Selection
         {
             systems
                 .AddSystem(new SelectionSystem(), FramePoint.Simulation)
-                .DelHere<Selected>(default, FramePoint.Cleanup);
+                .AddSystem(new SelectionViewSystem(), FramePoint.Simulation);
         }
 
         public IProtoAspect[] Aspects() => new IProtoAspect[] { new SelectionAspect() };

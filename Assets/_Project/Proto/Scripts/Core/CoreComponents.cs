@@ -1,3 +1,4 @@
+using EcsWebinar.Proto.Assets._Project.Proto.Scripts.Selection;
 using UnityEngine;
 
 namespace EcsWebinar.Proto.Core
@@ -10,5 +11,5 @@ namespace EcsWebinar.Proto.Core
     public struct PlayerUnit { }
 
     // Ссылка на объект Unity в компоненте — нормально для Proto (в DOTS — только в managed-компоненте).
-    public struct UnitViewRef { public ProtoUnitView Value; }
+    public struct UnitViewRef { public ProtoUnitView Value; public SelectionView SelectionView; }
 }

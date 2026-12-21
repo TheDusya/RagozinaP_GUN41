@@ -8,14 +8,28 @@ namespace EcsWebinar.Proto.Assets._Project.Proto.Scripts.Selection
         private Material _selectionMaterial;
         private Material _baseMaterial;
         private Renderer _renderer = null;
+        private bool _isOn;
         private void Awake()
         {
-            _renderer = gameObject.GetComponentInChildren<Renderer>();
-            _baseMaterial = _renderer.material;
-            if (isActiveAndEnabled)
-                Debug.LogError("Selection is on!"); 
+            _renderer = GetComponentInChildren<Renderer>();
+            if (_renderer == null) { enabled = false; return; }
+            _baseMaterial = _renderer.sharedMaterial;
         }
-        private void OnEnable() => _renderer.material = _selectionMaterial;    
-        public void OnDisable() => _renderer.material = _baseMaterial;
+        public void SelectOn()
+        {
+            if (_isOn)
+                return;
+            if (_renderer != null && _selectionMaterial != null)
+                _renderer.material = _selectionMaterial;
+            _isOn = true;
+        }
+        public void SelectOff()
+        {
+            if (!_isOn)
+                return;
+            if (_renderer != null && _baseMaterial != null)
+                _renderer.sharedMaterial = _baseMaterial;
+            _isOn = false;
+        }
     }
 }

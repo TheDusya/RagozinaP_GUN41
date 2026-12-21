@@ -26,9 +26,6 @@ namespace EcsWebinar.Shared
         [Tooltip("Куда можно ставить: первая поверхность на пути луча — земля или крыша препятствия")]
         [SerializeField] private LayerMask placementMask;
 
-        [Tooltip("Для юнитов")]
-        [SerializeField] private LayerMask unitMask;
-
         [Tooltip("Насколько поверхность должна смотреть вверх: круче — стенка, ставить нельзя")]
         [SerializeField, Range(0f, 1f)] private float minPlacementUp = 0.7f;
 
