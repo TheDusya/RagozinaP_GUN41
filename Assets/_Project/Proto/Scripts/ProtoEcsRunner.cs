@@ -24,17 +24,17 @@ namespace EcsWebinar.Proto
         private readonly ISpeedControlView speedView;
         private readonly IStopCommandView stopView;
         private readonly ClickMarker clickMarker;
+        private readonly SelectionBox selectionBox;
         private readonly PathService pathService;
         private readonly SceneUnits units;
         private readonly BeaconViewPool beaconViewPool;
         private readonly BeaconConfig beaconConfig;
-        private readonly Camera camera;
 
         private ProtoWorld world;
         private IProtoSystems systems;
 
         public ProtoEcsRunner(PointerInput pointerInput, IUnitStatusView statusView, ISpeedControlView speedView,
-            IStopCommandView stopView, ClickMarker clickMarker, PathService pathService, SceneUnits units,
+            IStopCommandView stopView, ClickMarker clickMarker, SelectionBox selectionBox, PathService pathService, SceneUnits units,
             BeaconViewPool beaconViewPool, BeaconConfig beaconConfig)
         {
             this.pointerInput = pointerInput;
@@ -42,11 +42,11 @@ namespace EcsWebinar.Proto
             this.speedView = speedView;
             this.stopView = stopView;
             this.clickMarker = clickMarker;
+            this.selectionBox = selectionBox;
             this.pathService = pathService;
             this.units = units;
             this.beaconViewPool = beaconViewPool;
             this.beaconConfig = beaconConfig;
-            this.camera = pointerInput.Camera;
         }
 
         public void Start()
@@ -72,6 +72,7 @@ namespace EcsWebinar.Proto
                 .AddService(speedView, typeof(ISpeedControlView))
                 .AddService(stopView, typeof(IStopCommandView))
                 .AddService(clickMarker)
+                .AddService(selectionBox)
                 .AddService(pathService)
                 .AddService(units)
                 .AddService(beaconViewPool)

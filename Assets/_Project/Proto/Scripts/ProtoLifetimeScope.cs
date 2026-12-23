@@ -1,5 +1,4 @@
 using EcsWebinar.Shared;
-using EcsWebinar.Shared.Assets._Project.Shared.Scripts;
 using EcsWebinar.Shared.Beacon;
 using EcsWebinar.Shared.UI;
 using UnityEngine;
@@ -13,6 +12,7 @@ namespace EcsWebinar.Proto
         [SerializeField] private PointerInput pointerInput;
         [SerializeField] private UnitHud hud;
         [SerializeField] private ClickMarker clickMarker;
+        [SerializeField] private SelectionBox selectionBox;
         [SerializeField] private BeaconViewPool beaconViewPool;
         [SerializeField] private BeaconConfig beaconConfig;
         [SerializeField] private ProtoUnitView[] units;
@@ -24,6 +24,7 @@ namespace EcsWebinar.Proto
             builder.RegisterComponent(hud.Speed).As<ISpeedControlView>();
             builder.RegisterComponent(hud.Stop).As<IStopCommandView>();
             builder.RegisterComponent(clickMarker);
+            builder.RegisterComponent(selectionBox);
             builder.RegisterComponent(beaconViewPool);
             builder.RegisterInstance(beaconConfig);
             builder.Register<PathService>(Lifetime.Singleton);

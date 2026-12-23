@@ -20,7 +20,7 @@ namespace EcsWebinar.Proto.Movement
         [DI] private readonly IStopCommandView stopView = default;
         [DI] private readonly ISpeedControlView speedView = default;
 
-        [DI] private readonly ProtoIt playerIt = new(It.Inc<PlayerUnit, MoveSpeed, Selected>()); //TODO SELECTED
+        [DI] private readonly ProtoIt playerIt = new(It.Inc<PlayerUnit, MoveSpeed, Selected>());
         private const float Spacing = 1f;
         private readonly List<ProtoEntity> selectedBuffer = new();
 

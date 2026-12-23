@@ -1,3 +1,4 @@
+using EcsWebinar.Proto.Assets._Project.Proto.Scripts.Selection;
 using EcsWebinar.Proto.Core;
 using EcsWebinar.Proto.Movement;
 using EcsWebinar.Proto.Steps;
@@ -14,6 +15,7 @@ namespace EcsWebinar.Proto.Presentation
         [DI] private readonly CoreAspect core = default;
         [DI] private readonly MovementAspect move = default;
         [DI] private readonly StepsAspect steps = default;
+        [DI] private readonly SelectionAspect selection = default;
         [DI] private readonly IUnitStatusView statusView = default;
         [DI] private readonly ISpeedControlView speedView = default;
 
@@ -21,13 +23,26 @@ namespace EcsWebinar.Proto.Presentation
 
         public void Run()
         {
+            bool moving = false;
+            float left = 0;
+            int movingCount = 0;
+            int selectedCount = 0;
+            int stepsCount = 0;
+            float avgSpeed = 0;
             foreach (var e in playerIt)
             {
-                var moving = move.MovePathPool.Has(e);
-                var left = moving ? RemainingDistance(e) : 0f;
-                statusView.Show(moving, left, steps.StepCounterPool.Get(e).Value);
-                speedView.ShowSpeed(move.MoveSpeedPool.Get(e).Value);
+                if (move.MovePathPool.Has(e))
+                {
+                    moving = true;
+                    movingCount++;
+                    left += RemainingDistance(e);
+                    stepsCount += steps.StepCounterPool.Get(e).Value;
+                    avgSpeed += move.MoveSpeedPool.Get(e).Value;
+                }
+                if (selection.SelectedPool.Has(e))
+                    selectedCount++;
             }
+            statusView.Show(moving, left/movingCount, movingCount, selectedCount, stepsCount);
         }
 
         private float RemainingDistance(ProtoEntity e)

@@ -18,7 +18,7 @@ namespace EcsWebinar.Shared
         [SerializeField] private Camera worldCamera;
         public Camera Camera { get => worldCamera; } //TODO: better
         [SerializeField] private float maxDistance = 500f;
-        [SerializeField] private static int dragThreshold;
+        private static float dragThreshold = 15f;
 
         [Tooltip("Куда можно идти: луч проходит сквозь препятствия до земли, NavMesh сам подтянет точку к краю")]
         [SerializeField] private LayerMask groundMask;
@@ -34,7 +34,7 @@ namespace EcsWebinar.Shared
         [SerializeField] private InputActionReference rightClickAction;
         [SerializeField] private InputActionReference pointAction;
 
-        public struct ScreenGesture
+        public class ScreenGesture
         {
             public readonly Vector2 Start;
             public Vector2 End;
@@ -55,7 +55,7 @@ namespace EcsWebinar.Shared
             }
         }
         
-        public readonly struct GroundGesture
+        public class GroundGesture
         {
             public readonly Vector3 Start;
             public readonly Vector3 End;
@@ -124,18 +124,33 @@ namespace EcsWebinar.Shared
 
         public void FinishGesture(InputAction.CallbackContext context, Queue<ScreenGesture> queue)
         {
-            if (!context.ReadValueAsButton())
+            if (context.ReadValueAsButton())
                 return;
             if (!queue.Any())
-                Debug.LogError("No start found for finished action");
-            else 
-                queue.Last().Finish(pointAction.action.ReadValue<Vector2>());
+                return;
+            queue.Last().Finish(pointAction.action.ReadValue<Vector2>());
+            if (queue.Last().IsDrag)
+                queue.Clear();
         }
 
         // Юнит один — важен последний клик, попавший в землю мимо HUD.
         public bool TryGetGroundGesture(out GroundGesture gesture) 
         {
             return TryTakeGroundGesture(pendingGesturesLeft, out gesture);
+        }
+        public bool TryPeekCurrentGesture(out ScreenGesture gesture)
+        {
+            gesture = default;
+            if (pendingGesturesLeft.Count == 0) 
+                return false;
+
+            var last = pendingGesturesLeft.Last();
+            if (last.IsFinished) 
+                return false;
+
+            last.End = pointAction.action.ReadValue<Vector2>();
+            gesture = last;
+            return true;
         }
 
         public bool TryGetRightClick(out Vector3 point)
@@ -144,10 +159,7 @@ namespace EcsWebinar.Shared
             if (!TryTakeGesture(pendingGesturesRight, placementMask, minPlacementUp, out var gesture))
                 return false;
             else if (gesture.IsDrag)
-            {
-                Debug.LogError("Drag for right button shouldf not be implemented");
                 return false;
-            }
             else
             {
                 point = gesture.Start;
@@ -162,9 +174,13 @@ namespace EcsWebinar.Shared
         {
             gesture = default;
             var found = false;
+
             while (queue.Count > 0)
             {
-                var screenGesture = queue.Dequeue();
+                var screenGesture = queue.Peek();
+                if (!screenGesture.IsFinished)
+                    break;
+                queue.Dequeue();
                 if (!TryConvertToGround(screenGesture.Start, mask, minUp, out var hitPointStart))
                     continue;
                 if (!screenGesture.IsDrag)
@@ -173,11 +189,10 @@ namespace EcsWebinar.Shared
                 {
                     if (!TryConvertToGround(screenGesture.End, mask, minUp, out var hitPointEnd))
                         continue;
-                    gesture = new GroundGesture(hitPointStart, hitPointEnd, screenGesture.IsFinished);
+                    gesture = new GroundGesture(hitPointStart, hitPointEnd, true);
                 }
                 found = true;
             }
-
             return found;
         }
 

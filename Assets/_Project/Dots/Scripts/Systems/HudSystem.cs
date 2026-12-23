@@ -28,7 +28,7 @@ namespace EcsWebinar.Dots.Systems
             {
                 var isMoving = moving.ValueRO;
                 var left = isMoving ? RemainingDistance(transform.ValueRO.Position, state.ValueRO.Index, path) : 0f;
-                statusView.Show(isMoving, left, steps.ValueRO.Value);
+                //statusView.Show(isMoving, left, steps.ValueRO.Value); //not now
                 speedView.ShowSpeed(speed.ValueRO.Value);
             }
         }
