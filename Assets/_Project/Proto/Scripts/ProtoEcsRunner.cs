@@ -1,17 +1,14 @@
 using System;
 using EcsWebinar.Proto.Assets._Project.Proto.Scripts.Selection;
-using EcsWebinar.Proto.Beacon;
 using EcsWebinar.Proto.Core;
 using EcsWebinar.Proto.Movement;
 using EcsWebinar.Proto.Presentation;
 using EcsWebinar.Proto.Steps;
 using EcsWebinar.Shared;
-using EcsWebinar.Shared.Beacon;
 using EcsWebinar.Shared.UI;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
 using Leopotam.EcsProto.Unity;
-using UnityEngine;
 using VContainer.Unity;
 
 namespace EcsWebinar.Proto
@@ -27,15 +24,14 @@ namespace EcsWebinar.Proto
         private readonly SelectionBox selectionBox;
         private readonly PathService pathService;
         private readonly SceneUnits units;
-        private readonly BeaconViewPool beaconViewPool;
-        private readonly BeaconConfig beaconConfig;
+        //private readonly BeaconViewPool beaconViewPool;
+        //private readonly BeaconConfig beaconConfig;
 
         private ProtoWorld world;
         private IProtoSystems systems;
 
         public ProtoEcsRunner(PointerInput pointerInput, IUnitStatusView statusView, ISpeedControlView speedView,
-            IStopCommandView stopView, ClickMarker clickMarker, SelectionBox selectionBox, PathService pathService, SceneUnits units,
-            BeaconViewPool beaconViewPool, BeaconConfig beaconConfig)
+            IStopCommandView stopView, ClickMarker clickMarker, SelectionBox selectionBox, PathService pathService, SceneUnits units)
         {
             this.pointerInput = pointerInput;
             this.statusView = statusView;
@@ -45,8 +41,8 @@ namespace EcsWebinar.Proto
             this.selectionBox = selectionBox;
             this.pathService = pathService;
             this.units = units;
-            this.beaconViewPool = beaconViewPool;
-            this.beaconConfig = beaconConfig;
+            //this.beaconViewPool = beaconViewPool;
+            //this.beaconConfig = beaconConfig;
         }
 
         public void Start()
@@ -58,7 +54,7 @@ namespace EcsWebinar.Proto
                 new CoreModule(),
                 new MovementModule(),
                 new StepsModule(),
-                new BeaconModule(),
+                //new BeaconModule(), //disabled
                 new SelectionModule(),
                 new PresentationModule());
 
@@ -75,8 +71,8 @@ namespace EcsWebinar.Proto
                 .AddService(selectionBox)
                 .AddService(pathService)
                 .AddService(units)
-                .AddService(beaconViewPool)
-                .AddService(beaconConfig)
+                //.AddService(beaconViewPool)
+                //.AddService(beaconConfig)
                 .Init();
         }
 
