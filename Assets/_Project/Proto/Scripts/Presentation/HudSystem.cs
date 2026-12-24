@@ -2,10 +2,12 @@ using EcsWebinar.Proto.Assets._Project.Proto.Scripts.Selection;
 using EcsWebinar.Proto.Core;
 using EcsWebinar.Proto.Movement;
 using EcsWebinar.Proto.Steps;
+using EcsWebinar.Proto.UnitLifecycle;
 using EcsWebinar.Shared;
 using EcsWebinar.Shared.UI;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
+using System;
 
 namespace EcsWebinar.Proto.Presentation
 {
@@ -18,6 +20,7 @@ namespace EcsWebinar.Proto.Presentation
         [DI] private readonly SelectionAspect selection = default;
         [DI] private readonly IUnitStatusView statusView = default;
         [DI] private readonly ISpeedControlView speedView = default;
+        [DI] private readonly UnitViewPool unitViewPool = default;
 
         [DI] private readonly ProtoIt playerIt = new(It.Inc<PlayerUnit, Position, StepCounter, MoveSpeed>());
 
@@ -28,7 +31,7 @@ namespace EcsWebinar.Proto.Presentation
             int movingCount = 0;
             int selectedCount = 0;
             int stepsCount = 0;
-            float avgSpeed = 0;
+            float totalSpeed = 0;
             foreach (var e in playerIt)
             {
                 if (move.MovePathPool.Has(e))
@@ -37,12 +40,13 @@ namespace EcsWebinar.Proto.Presentation
                     movingCount++;
                     left += RemainingDistance(e);
                     stepsCount += steps.StepCounterPool.Get(e).Value;
-                    avgSpeed += move.MoveSpeedPool.Get(e).Value;
+                    totalSpeed += move.MoveSpeedPool.Get(e).Value;
                 }
                 if (selection.SelectedPool.Has(e))
                     selectedCount++;
             }
-            statusView.Show(moving, left/movingCount, movingCount, selectedCount, stepsCount);
+            statusView.Show(moving, left/movingCount, movingCount, selectedCount, stepsCount, unitViewPool.LeftCount);
+            speedView.ShowSpeed(totalSpeed == 0 ? 0 : totalSpeed/movingCount);
         }
 
         private float RemainingDistance(ProtoEntity e)

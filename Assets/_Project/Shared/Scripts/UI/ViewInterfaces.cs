@@ -4,7 +4,7 @@ namespace EcsWebinar.Shared.UI
 
     public interface IUnitStatusView
     {
-        void Show(bool moving, float distanceLeft, int movingCount, int selectedCount, int steps);
+        void Show(bool moving, float distanceLeft, int movingCount, int selectedCount, int steps, int leftInPool);
     }
 
     public interface ISpeedControlView

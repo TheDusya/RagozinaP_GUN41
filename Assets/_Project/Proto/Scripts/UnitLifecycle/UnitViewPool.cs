@@ -8,17 +8,19 @@ namespace EcsWebinar.Proto.UnitLifecycle
     public sealed class UnitViewPool : MonoBehaviour
     {
         [SerializeField] private SelectableUnitView prefab;
-        [SerializeField] private int prewarmCount = 20;
-        [SerializeField] private int maxSize = 100;
+        [SerializeField] private int prewarmCount = 10;
+        [SerializeField] private int maxSize = 20;
 
         private ObjectPool<SelectableUnitView> pool;
         private Transform root;
         private readonly Dictionary<int, SelectableUnitView> active = new();
         private int nextHandle = 1;
+        private int precreated = 0;
 
         public int CountInactive => pool?.CountInactive ?? 0;
         public int CountAll => pool?.CountAll ?? 0;
         public int CountActive => active.Count;
+        public int LeftCount => maxSize - CountActive + precreated;
 
         private void Awake()
         {
@@ -91,6 +93,7 @@ namespace EcsWebinar.Proto.UnitLifecycle
 
             var handle = nextHandle++;
             active[handle] = view;
+            precreated++;
             return handle;
         }
         public bool TryGetView(int handle, out SelectableUnitView view)
