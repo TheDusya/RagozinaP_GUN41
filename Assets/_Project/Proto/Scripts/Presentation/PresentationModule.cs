@@ -4,7 +4,6 @@ using EcsWebinar.Proto.Core;
 using EcsWebinar.Proto.Movement;
 using EcsWebinar.Proto.Steps;
 using Leopotam.EcsProto;
-using UnityEditor;
 
 namespace EcsWebinar.Proto.Presentation
 {

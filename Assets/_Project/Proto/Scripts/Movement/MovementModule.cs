@@ -1,9 +1,7 @@
-using EcsWebinar.Proto.Beacon;
 using EcsWebinar.Proto.Core;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
 using System;
-using static EcsWebinar.Proto.Assets._Project.Proto.Scripts.UnitLifecycle.UnitLifecycleComponents;
 
 namespace EcsWebinar.Proto.Movement
 {
@@ -27,6 +25,7 @@ namespace EcsWebinar.Proto.Movement
                 .AddSystem(new PlayerInputSystem(), FramePoint.Simulation)
                 .AddSystem(new OrderSystem(), FramePoint.Simulation)
                 .AddSystem(new MovementSystem(), FramePoint.Simulation)
+                .AddSystem(new PushSystem(), FramePoint.Simulation)
                 // Cleanup — после презентеров: они успевают прочитать события этого кадра.
                 .DelHere<MoveOrder>(default, FramePoint.Cleanup)
                 .DelHere<StopOrder>(default, FramePoint.Cleanup)
