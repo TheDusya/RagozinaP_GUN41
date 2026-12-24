@@ -17,4 +17,14 @@ namespace EcsWebinar.Shared.UI
     {
         bool ConsumeStopClick();
     }
+
+    public interface ISpawnCommandView
+    {
+        bool ConsumeSpawnClick();
+    }
+
+    public interface IDespawnCommandView
+    {
+        bool ConsumeDespawnClick();
+    }
 }

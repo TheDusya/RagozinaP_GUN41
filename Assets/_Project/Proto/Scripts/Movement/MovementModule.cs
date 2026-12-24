@@ -1,7 +1,9 @@
-using System;
+using EcsWebinar.Proto.Beacon;
 using EcsWebinar.Proto.Core;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
+using System;
+using static EcsWebinar.Proto.Assets._Project.Proto.Scripts.UnitLifecycle.UnitLifecycleComponents;
 
 namespace EcsWebinar.Proto.Movement
 {

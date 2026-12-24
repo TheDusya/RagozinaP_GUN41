@@ -11,5 +11,5 @@ namespace EcsWebinar.Proto.Core
     public struct PlayerUnit { }
 
     // Ссылка на объект Unity в компоненте — нормально для Proto (в DOTS — только в managed-компоненте).
-    public struct UnitViewRef { public ProtoUnitView Value; public SelectionView SelectionView; }
+    public struct UnitViewRef { public ProtoUnitView Value; public SelectionView SelectionView; public int Handle; }
 }

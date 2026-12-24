@@ -1,6 +1,8 @@
-using System;
+using EcsWebinar.Proto.UnitLifecycle;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
+using System;
+using static EcsWebinar.Proto.Assets._Project.Proto.Scripts.UnitLifecycle.UnitLifecycleComponents;
 
 namespace EcsWebinar.Proto.Core
 {
@@ -11,6 +13,7 @@ namespace EcsWebinar.Proto.Core
         public ProtoPool<Rotation> RotationPool;
         public ProtoPool<PlayerUnit> PlayerUnitPool;
         public ProtoPool<UnitViewRef> ViewPool;
+        public ProtoPool<DespawnOrder> DespawnPool;
     }
 
     public sealed class CoreModule : IProtoModule
@@ -18,10 +21,10 @@ namespace EcsWebinar.Proto.Core
         public void Init(IProtoSystems systems)
         {
             systems.AddSystem(new UnitSpawnSystem(), FramePoint.Simulation);
+                //.DelHere<DespawnOrder>(default, FramePoint.Cleanup);
         }
 
         public IProtoAspect[] Aspects() => new IProtoAspect[] { new CoreAspect() };
-
         public Type[] Dependencies() => null;
     }
 }

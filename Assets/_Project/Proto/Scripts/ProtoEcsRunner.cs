@@ -4,6 +4,7 @@ using EcsWebinar.Proto.Core;
 using EcsWebinar.Proto.Movement;
 using EcsWebinar.Proto.Presentation;
 using EcsWebinar.Proto.Steps;
+using EcsWebinar.Proto.UnitLifecycle;
 using EcsWebinar.Shared;
 using EcsWebinar.Shared.UI;
 using Leopotam.EcsProto;
@@ -20,10 +21,13 @@ namespace EcsWebinar.Proto
         private readonly IUnitStatusView statusView;
         private readonly ISpeedControlView speedView;
         private readonly IStopCommandView stopView;
+        private readonly ISpawnCommandView spawnView;
+        private readonly IDespawnCommandView despawnView;
         private readonly ClickMarker clickMarker;
         private readonly SelectionBox selectionBox;
         private readonly PathService pathService;
         private readonly SceneUnits units;
+        private readonly UnitViewPool unitViewPool;
         //private readonly BeaconViewPool beaconViewPool;
         //private readonly BeaconConfig beaconConfig;
 
@@ -31,16 +35,20 @@ namespace EcsWebinar.Proto
         private IProtoSystems systems;
 
         public ProtoEcsRunner(PointerInput pointerInput, IUnitStatusView statusView, ISpeedControlView speedView,
-            IStopCommandView stopView, ClickMarker clickMarker, SelectionBox selectionBox, PathService pathService, SceneUnits units)
+            IStopCommandView stopView, ISpawnCommandView spawnView, IDespawnCommandView despawnView, ClickMarker clickMarker, 
+            SelectionBox selectionBox, PathService pathService, SceneUnits units, UnitViewPool unitViewPool)
         {
             this.pointerInput = pointerInput;
             this.statusView = statusView;
             this.speedView = speedView;
             this.stopView = stopView;
+            this.spawnView = spawnView;
+            this.despawnView = despawnView;
             this.clickMarker = clickMarker;
             this.selectionBox = selectionBox;
             this.pathService = pathService;
             this.units = units;
+            this.unitViewPool = unitViewPool;
             //this.beaconViewPool = beaconViewPool;
             //this.beaconConfig = beaconConfig;
         }
@@ -61,16 +69,19 @@ namespace EcsWebinar.Proto
             world = new ProtoWorld(modules.BuildAspect());
             systems = new ProtoSystems(world);
             systems
-                .AddModule(modules.BuildModule())
                 // Ключ — тип, под которым их ищет [DI].
                 .AddService(pointerInput)
                 .AddService(statusView, typeof(IUnitStatusView))
                 .AddService(speedView, typeof(ISpeedControlView))
                 .AddService(stopView, typeof(IStopCommandView))
+                .AddService(spawnView, typeof(ISpawnCommandView))
+                .AddService(despawnView, typeof(IDespawnCommandView))
                 .AddService(clickMarker)
                 .AddService(selectionBox)
                 .AddService(pathService)
                 .AddService(units)
+                .AddService(unitViewPool)
+                .AddModule(modules.BuildModule())
                 //.AddService(beaconViewPool)
                 //.AddService(beaconConfig)
                 .Init();

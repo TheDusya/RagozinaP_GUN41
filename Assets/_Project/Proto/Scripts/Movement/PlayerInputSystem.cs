@@ -1,5 +1,6 @@
 using EcsWebinar.Proto.Assets._Project.Proto.Scripts.Selection;
 using EcsWebinar.Proto.Core;
+using EcsWebinar.Proto.UnitLifecycle;
 using EcsWebinar.Shared;
 using EcsWebinar.Shared.UI;
 using Leopotam.EcsProto;
@@ -18,6 +19,8 @@ namespace EcsWebinar.Proto.Movement
         [DI] private readonly MovementAspect move = default;
         [DI] private readonly PointerInput pointer = default;
         [DI] private readonly IStopCommandView stopView = default;
+        [DI] private readonly ISpawnCommandView spawnView = default;
+        [DI] private readonly IDespawnCommandView despawnView = default;
         [DI] private readonly ISpeedControlView speedView = default;
 
         [DI] private readonly ProtoIt playerIt = new(It.Inc<PlayerUnit, MoveSpeed, Selected>());
@@ -28,12 +31,18 @@ namespace EcsWebinar.Proto.Movement
         {
             var clicked = pointer.TryGetRightClick(out var point);
             var stop = stopView.ConsumeStopClick();
+            var spawn = spawnView.ConsumeSpawnClick();
+            var despawn = despawnView.ConsumeDespawnClick();
             var speedChanged = speedView.TryConsumeSpeedChange(out var speed);
 
             selectedBuffer.Clear();
             foreach (var e in playerIt)
                 selectedBuffer.Add(e);
-
+            if (spawn)
+            {
+                core.PlayerUnitPool.NewEntity();
+                Debug.Log("spaawwn");
+            }
             foreach (var e in playerIt)
             {
                 if (speedChanged)
@@ -48,6 +57,8 @@ namespace EcsWebinar.Proto.Movement
                     var target = TryGetFormationTarget(e, point);
                     move.MoveOrderPool.GetOrAdd(e).Point = target;
                 }
+                if (despawn)
+                    core.DespawnPool.Add(e);
             }
         }
 
