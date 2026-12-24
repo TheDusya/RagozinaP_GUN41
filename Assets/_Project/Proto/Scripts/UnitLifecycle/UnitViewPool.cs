@@ -1,4 +1,6 @@
-﻿using System.Collections.Generic;
+﻿using EcsWebinar.Proto.Assets._Project.Proto.Scripts.Selection;
+using Mono.Cecil.Cil;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Pool;
 
@@ -6,13 +8,13 @@ namespace EcsWebinar.Proto.UnitLifecycle
 {
     public sealed class UnitViewPool : MonoBehaviour
     {
-        [SerializeField] private ProtoUnitView prefab;
+        [SerializeField] private SelectableUnitView prefab;
         [SerializeField] private int prewarmCount = 20;
         [SerializeField] private int maxSize = 100;
 
-        private ObjectPool<ProtoUnitView> pool;
+        private ObjectPool<SelectableUnitView> pool;
         private Transform root;
-        private readonly Dictionary<int, ProtoUnitView> active = new();
+        private readonly Dictionary<int, SelectableUnitView> active = new();
         private int nextHandle = 1;
 
         public int CountInactive => pool?.CountInactive ?? 0;
@@ -24,7 +26,7 @@ namespace EcsWebinar.Proto.UnitLifecycle
             root = new GameObject("UnitViews").transform;
             root.SetParent(transform, false);
 
-            pool = new ObjectPool<ProtoUnitView>(
+            pool = new ObjectPool<SelectableUnitView>(
                 createFunc: () => Instantiate(prefab, root),
                 actionOnGet: view => view.gameObject.SetActive(true),
                 actionOnRelease: view =>
@@ -42,7 +44,7 @@ namespace EcsWebinar.Proto.UnitLifecycle
 
         private void Prewarm()
         {
-            var warm = new List<ProtoUnitView>(prewarmCount);
+            var warm = new List<SelectableUnitView>(prewarmCount);
             for (var i = 0; i < prewarmCount; i++)
                 warm.Add(pool.Get());
 
@@ -50,19 +52,21 @@ namespace EcsWebinar.Proto.UnitLifecycle
                 pool.Release(view);
         }
 
-        public int Show(Vector3 position)
+        public int Show(Vector3 position, out SelectableUnitView view)
         {
+            view = null;
             if (pool.CountInactive == 0 && pool.CountAll >= maxSize)
             {
                 Debug.LogWarning($"UnitViewPool is full ({maxSize})");
                 return 0;
             }
 
-            var view = pool.Get();
+            view = pool.Get();
             view.transform.position = position;
 
             var handle = nextHandle++;
             active[handle] = view;
+            view.SelectOff();
             return handle;
         }
 
@@ -81,7 +85,7 @@ namespace EcsWebinar.Proto.UnitLifecycle
             pool.Release(view);
         }
 
-        public int RegisterExisting(ProtoUnitView view)
+        public int RegisterExisting(SelectableUnitView view)
         {
             if (view == null)
                 return 0;
@@ -90,7 +94,7 @@ namespace EcsWebinar.Proto.UnitLifecycle
             active[handle] = view;
             return handle;
         }
-        public bool TryGetView(int handle, out ProtoUnitView view)
+        public bool TryGetView(int handle, out SelectableUnitView view)
         {
             return active.TryGetValue(handle, out view);
         }

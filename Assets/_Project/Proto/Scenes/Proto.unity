@@ -1656,138 +1656,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Unit_Player_1
       objectReference: {fileID: 0}
-    - target: {fileID: 1641395548878890374, guid: 25a9230696e03ab48b8d640b0518ba4b, type: 3}
-      propertyPath: m_Layer
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: 6915054040026599425, guid: 25a9230696e03ab48b8d640b0518ba4b, type: 3}
-      propertyPath: m_Layer
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: 6915054040026599427, guid: 25a9230696e03ab48b8d640b0518ba4b, type: 3}
-      propertyPath: m_Layer
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: 6915054040026599429, guid: 25a9230696e03ab48b8d640b0518ba4b, type: 3}
-      propertyPath: m_Layer
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: 6915054040026599431, guid: 25a9230696e03ab48b8d640b0518ba4b, type: 3}
-      propertyPath: m_Layer
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: 6915054040026599433, guid: 25a9230696e03ab48b8d640b0518ba4b, type: 3}
-      propertyPath: m_Layer
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: 6915054040026599435, guid: 25a9230696e03ab48b8d640b0518ba4b, type: 3}
-      propertyPath: m_Layer
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: 6915054040026599437, guid: 25a9230696e03ab48b8d640b0518ba4b, type: 3}
-      propertyPath: m_Layer
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: 6915054040026599439, guid: 25a9230696e03ab48b8d640b0518ba4b, type: 3}
-      propertyPath: m_Layer
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: 6915054040026599441, guid: 25a9230696e03ab48b8d640b0518ba4b, type: 3}
-      propertyPath: m_Layer
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: 6915054040026599443, guid: 25a9230696e03ab48b8d640b0518ba4b, type: 3}
-      propertyPath: m_Layer
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: 6915054040026599445, guid: 25a9230696e03ab48b8d640b0518ba4b, type: 3}
-      propertyPath: m_Layer
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: 6915054040026599447, guid: 25a9230696e03ab48b8d640b0518ba4b, type: 3}
-      propertyPath: m_Layer
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: 6915054040026599449, guid: 25a9230696e03ab48b8d640b0518ba4b, type: 3}
-      propertyPath: m_Layer
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: 6915054040026599451, guid: 25a9230696e03ab48b8d640b0518ba4b, type: 3}
-      propertyPath: m_Layer
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: 6915054040026599453, guid: 25a9230696e03ab48b8d640b0518ba4b, type: 3}
-      propertyPath: m_Layer
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: 6915054040026599455, guid: 25a9230696e03ab48b8d640b0518ba4b, type: 3}
-      propertyPath: m_Layer
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: 6915054040026599521, guid: 25a9230696e03ab48b8d640b0518ba4b, type: 3}
-      propertyPath: m_Layer
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: 6915054040026599523, guid: 25a9230696e03ab48b8d640b0518ba4b, type: 3}
-      propertyPath: m_Layer
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: 6915054040026599525, guid: 25a9230696e03ab48b8d640b0518ba4b, type: 3}
-      propertyPath: m_Layer
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: 6915054040026599527, guid: 25a9230696e03ab48b8d640b0518ba4b, type: 3}
-      propertyPath: m_Layer
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: 6915054040026599529, guid: 25a9230696e03ab48b8d640b0518ba4b, type: 3}
-      propertyPath: m_Layer
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: 6915054040026599531, guid: 25a9230696e03ab48b8d640b0518ba4b, type: 3}
-      propertyPath: m_Layer
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: 6915054040026599533, guid: 25a9230696e03ab48b8d640b0518ba4b, type: 3}
-      propertyPath: m_Layer
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: 6915054040026599535, guid: 25a9230696e03ab48b8d640b0518ba4b, type: 3}
-      propertyPath: m_Layer
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: 6915054040026599537, guid: 25a9230696e03ab48b8d640b0518ba4b, type: 3}
-      propertyPath: m_Layer
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: 6915054040026599539, guid: 25a9230696e03ab48b8d640b0518ba4b, type: 3}
-      propertyPath: m_Layer
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: 6915054040026599541, guid: 25a9230696e03ab48b8d640b0518ba4b, type: 3}
-      propertyPath: m_Layer
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: 6915054040026599543, guid: 25a9230696e03ab48b8d640b0518ba4b, type: 3}
-      propertyPath: m_Layer
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: 6915054040026599545, guid: 25a9230696e03ab48b8d640b0518ba4b, type: 3}
-      propertyPath: m_Layer
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: 6915054040026599547, guid: 25a9230696e03ab48b8d640b0518ba4b, type: 3}
-      propertyPath: m_Layer
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: 6915054040026599549, guid: 25a9230696e03ab48b8d640b0518ba4b, type: 3}
-      propertyPath: m_Layer
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: 6915054040026599551, guid: 25a9230696e03ab48b8d640b0518ba4b, type: 3}
-      propertyPath: m_Layer
-      value: 30
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1798,17 +1666,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 988256385588036574, guid: 25a9230696e03ab48b8d640b0518ba4b, type: 3}
   m_PrefabInstance: {fileID: 197700411}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &197700413 stripped
+--- !u!114 &197700414 stripped
 MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8417812057438724414, guid: 25a9230696e03ab48b8d640b0518ba4b, type: 3}
+  m_CorrespondingSourceObject: {fileID: 4767503720279667289, guid: 25a9230696e03ab48b8d640b0518ba4b, type: 3}
   m_PrefabInstance: {fileID: 197700411}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5b70ee4eeb5075a4ca527532c95f64f0, type: 3}
+  m_Script: {fileID: 11500000, guid: f52e5bc91958efa41a0640429f3f83df, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: EcsWebinar.Proto::EcsWebinar.Proto.ProtoUnitView
+  m_EditorClassIdentifier: EcsWebinar.Proto::EcsWebinar.Proto.Assets._Project.Proto.Scripts.Selection.SelectionView
 --- !u!1 &201953247
 GameObject:
   m_ObjectHideFlags: 0
@@ -4474,17 +4342,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 988256385588036574, guid: 25a9230696e03ab48b8d640b0518ba4b, type: 3}
   m_PrefabInstance: {fileID: 1478636812}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &561859438 stripped
+--- !u!114 &561859439 stripped
 MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8417812057438724414, guid: 25a9230696e03ab48b8d640b0518ba4b, type: 3}
+  m_CorrespondingSourceObject: {fileID: 4767503720279667289, guid: 25a9230696e03ab48b8d640b0518ba4b, type: 3}
   m_PrefabInstance: {fileID: 1478636812}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5b70ee4eeb5075a4ca527532c95f64f0, type: 3}
+  m_Script: {fileID: 11500000, guid: f52e5bc91958efa41a0640429f3f83df, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: EcsWebinar.Proto::EcsWebinar.Proto.ProtoUnitView
+  m_EditorClassIdentifier: EcsWebinar.Proto::EcsWebinar.Proto.Assets._Project.Proto.Scripts.Selection.SelectionView
 --- !u!1001 &566058724
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4701,16 +4569,14 @@ MonoBehaviour:
   hud: {fileID: 1362926559}
   clickMarker: {fileID: 1693167866}
   selectionBox: {fileID: 1261042052}
-  beaconViewPool: {fileID: 1706334069}
-  unitViewPool: {fileID: 0}
-  beaconConfig: {fileID: 11400000, guid: b2c8d41aa984e4e449370a45cc44ff2f, type: 2}
+  unitViewPool: {fileID: 1654165278}
   units:
-  - {fileID: 197700413}
-  - {fileID: 561859438}
-  - {fileID: 778499215}
-  - {fileID: 1356461711}
-  - {fileID: 852246896}
-  - {fileID: 1173729397}
+  - {fileID: 197700414}
+  - {fileID: 561859439}
+  - {fileID: 1612410095}
+  - {fileID: 1764606537}
+  - {fileID: 852246897}
+  - {fileID: 1173729398}
 --- !u!1001 &619637289
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5731,17 +5597,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 988256385588036574, guid: 25a9230696e03ab48b8d640b0518ba4b, type: 3}
   m_PrefabInstance: {fileID: 894967955}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &778499215 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8417812057438724414, guid: 25a9230696e03ab48b8d640b0518ba4b, type: 3}
-  m_PrefabInstance: {fileID: 894967955}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5b70ee4eeb5075a4ca527532c95f64f0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: EcsWebinar.Proto::EcsWebinar.Proto.ProtoUnitView
 --- !u!1001 &821950871
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6188,17 +6043,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 988256385588036574, guid: 25a9230696e03ab48b8d640b0518ba4b, type: 3}
   m_PrefabInstance: {fileID: 1516534690}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &852246896 stripped
+--- !u!114 &852246897 stripped
 MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8417812057438724414, guid: 25a9230696e03ab48b8d640b0518ba4b, type: 3}
+  m_CorrespondingSourceObject: {fileID: 4767503720279667289, guid: 25a9230696e03ab48b8d640b0518ba4b, type: 3}
   m_PrefabInstance: {fileID: 1516534690}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5b70ee4eeb5075a4ca527532c95f64f0, type: 3}
+  m_Script: {fileID: 11500000, guid: f52e5bc91958efa41a0640429f3f83df, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: EcsWebinar.Proto::EcsWebinar.Proto.ProtoUnitView
+  m_EditorClassIdentifier: EcsWebinar.Proto::EcsWebinar.Proto.Assets._Project.Proto.Scripts.Selection.SelectionView
 --- !u!1001 &863356065
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8712,17 +8567,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 988256385588036574, guid: 25a9230696e03ab48b8d640b0518ba4b, type: 3}
   m_PrefabInstance: {fileID: 1173729395}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1173729397 stripped
+--- !u!114 &1173729398 stripped
 MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8417812057438724414, guid: 25a9230696e03ab48b8d640b0518ba4b, type: 3}
+  m_CorrespondingSourceObject: {fileID: 4767503720279667289, guid: 25a9230696e03ab48b8d640b0518ba4b, type: 3}
   m_PrefabInstance: {fileID: 1173729395}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5b70ee4eeb5075a4ca527532c95f64f0, type: 3}
+  m_Script: {fileID: 11500000, guid: f52e5bc91958efa41a0640429f3f83df, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: EcsWebinar.Proto::EcsWebinar.Proto.ProtoUnitView
+  m_EditorClassIdentifier: EcsWebinar.Proto::EcsWebinar.Proto.Assets._Project.Proto.Scripts.Selection.SelectionView
 --- !u!1001 &1177728644
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9966,17 +9821,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 988256385588036574, guid: 25a9230696e03ab48b8d640b0518ba4b, type: 3}
   m_PrefabInstance: {fileID: 1149138598}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1356461711 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8417812057438724414, guid: 25a9230696e03ab48b8d640b0518ba4b, type: 3}
-  m_PrefabInstance: {fileID: 1149138598}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5b70ee4eeb5075a4ca527532c95f64f0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: EcsWebinar.Proto::EcsWebinar.Proto.ProtoUnitView
 --- !u!1001 &1362926557
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12499,6 +12343,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5009177971140351777, guid: ed3b7e8f9a8ee47049c077a11a511173, type: 3}
   m_PrefabInstance: {fileID: 1609991447}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1612410095 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4767503720279667289, guid: 25a9230696e03ab48b8d640b0518ba4b, type: 3}
+  m_PrefabInstance: {fileID: 894967955}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f52e5bc91958efa41a0640429f3f83df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: EcsWebinar.Proto::EcsWebinar.Proto.Assets._Project.Proto.Scripts.Selection.SelectionView
 --- !u!1001 &1618998919
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12625,7 +12480,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: db0e7fc6600e8f446a417679cead8cc0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: EcsWebinar.Proto::EcsWebinar.Proto.UnitLifecycle.UnitViewPool
-  prefab: {fileID: 8417812057438724414, guid: 25a9230696e03ab48b8d640b0518ba4b, type: 3}
+  prefab: {fileID: 4767503720279667289, guid: 25a9230696e03ab48b8d640b0518ba4b, type: 3}
   prewarmCount: 10
   maxSize: 20
 --- !u!1001 &1657023344
@@ -13339,55 +13194,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: EcsWebinar.Shared::EcsWebinar.Shared.UI.SpawnButtonView
   button: {fileID: 1693385358}
---- !u!1 &1706334067
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1706334068}
-  - component: {fileID: 1706334069}
-  m_Layer: 0
-  m_Name: BeaconPool
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1706334068
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1706334067}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 2052686189}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1706334069
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1706334067}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c97878bddfdfe9d4ba4baef0eb0f2856, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: EcsWebinar.Shared::EcsWebinar.Shared.Beacon.BeaconViewPool
-  prefab: {fileID: 4794168827377241380, guid: 106b3076dae521540b6fd4b849bd61a1, type: 3}
-  defaultCapacity: 8
-  maxSize: 64
-  popDuration: 0.25
-  popEase: 26
 --- !u!1 &1718016555
 GameObject:
   m_ObjectHideFlags: 0
@@ -13585,6 +13391,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5009177971140351777, guid: 10f1bf41765e249159189508bfe07030, type: 3}
   m_PrefabInstance: {fileID: 1739774575}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1764606537 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4767503720279667289, guid: 25a9230696e03ab48b8d640b0518ba4b, type: 3}
+  m_PrefabInstance: {fileID: 1149138598}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f52e5bc91958efa41a0640429f3f83df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: EcsWebinar.Proto::EcsWebinar.Proto.Assets._Project.Proto.Scripts.Selection.SelectionView
 --- !u!1 &1772601724
 GameObject:
   m_ObjectHideFlags: 0
@@ -15078,7 +14895,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1706334068}
   - {fileID: 1654165277}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

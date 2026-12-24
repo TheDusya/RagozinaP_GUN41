@@ -2,7 +2,7 @@
 
 namespace EcsWebinar.Proto.Assets._Project.Proto.Scripts.Selection
 {
-    public class SelectionView : MonoBehaviour
+    public class SelectableUnitView : ProtoUnitView
     {
         [SerializeField]
         private Material _selectionMaterial;

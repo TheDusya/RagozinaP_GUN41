@@ -11,7 +11,7 @@ namespace EcsWebinar.Proto.UnitLifecycle
     // навешивают сами (MovementInitSystem, StepsInitSystem).
     public sealed class UnitSpawnSystem : IProtoInitSystem, IProtoRunSystem
     {
-        private const float searchRadius = 20f;
+        private const float searchRadius = 10f;
         [DI] private readonly CoreAspect core = default;
         [DI] private readonly UnitViewPool unitViewPool = default;
         [DI] private readonly SceneUnits sceneUnits = default;
@@ -46,12 +46,15 @@ namespace EcsWebinar.Proto.UnitLifecycle
             foreach (var e in newUnitsIt)
             {
                 if (!TryGetAnyPoint(Vector3.zero, searchRadius, out var pos))
-                    return;
-                core.PositionPool.GetOrAdd(e).Value = pos;
-                var handle = unitViewPool.Show(pos);
+                    continue;
+                var handle = unitViewPool.Show(pos, out var view);
                 if (handle == 0)
                     continue;
-                core.ViewPool.GetOrAdd(e).Handle = handle;
+                core.PositionPool.GetOrAdd(e).Value = pos;
+                core.RotationPool.Add(e).Value = default;
+                ref var viewRef = ref core.ViewPool.GetOrAdd(e);
+                viewRef.Handle = handle;
+                viewRef.Value = view;
             }
         }
 

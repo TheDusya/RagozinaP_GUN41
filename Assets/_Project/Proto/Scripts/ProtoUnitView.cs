@@ -4,10 +4,10 @@ using UnityEngine;
 
 namespace EcsWebinar.Proto
 {
-    public sealed class ProtoUnitView : MonoBehaviour
+    public class ProtoUnitView : MonoBehaviour
     {
-        [SerializeField] private float moveSpeed = 3.5f;
-        [SerializeField] private UnitAnimator unitAnimator;
+        [SerializeField] protected float moveSpeed = 3.5f;
+        [SerializeField] protected UnitAnimator unitAnimator;
 
         // Упакованная ссылка (id + поколение): удалённую сущность TryUnpack не вернёт.
         public ProtoPackedEntity Entity { get; set; }

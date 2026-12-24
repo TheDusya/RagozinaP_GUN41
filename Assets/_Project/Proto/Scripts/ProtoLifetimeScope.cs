@@ -1,3 +1,4 @@
+using EcsWebinar.Proto.Assets._Project.Proto.Scripts.Selection;
 using EcsWebinar.Proto.UnitLifecycle;
 using EcsWebinar.Shared;
 using EcsWebinar.Shared.Beacon;
@@ -14,10 +15,8 @@ namespace EcsWebinar.Proto
         [SerializeField] private UnitHud hud;
         [SerializeField] private ClickMarker clickMarker;
         [SerializeField] private SelectionBox selectionBox;
-        [SerializeField] private BeaconViewPool beaconViewPool;
         [SerializeField] private UnitViewPool unitViewPool;
-        [SerializeField] private BeaconConfig beaconConfig;
-        [SerializeField] private ProtoUnitView[] units;
+        [SerializeField] private SelectableUnitView[] units;
 
         protected override void Configure(IContainerBuilder builder)
         {
@@ -29,9 +28,7 @@ namespace EcsWebinar.Proto
             builder.RegisterComponent(hud.Despawn).As<IDespawnCommandView>();
             builder.RegisterComponent(clickMarker);
             builder.RegisterComponent(selectionBox);
-            builder.RegisterComponent(beaconViewPool);
             builder.RegisterComponent(unitViewPool);
-            builder.RegisterInstance(beaconConfig);
             builder.Register<PathService>(Lifetime.Singleton);
             builder.RegisterInstance(new SceneUnits(units));
 
@@ -41,9 +38,9 @@ namespace EcsWebinar.Proto
 
     public sealed class SceneUnits
     {
-        public readonly ProtoUnitView[] Views;
+        public readonly SelectableUnitView[] Views;
 
-        public SceneUnits(ProtoUnitView[] views)
+        public SceneUnits(SelectableUnitView[] views)
         {
             Views = views;
         }

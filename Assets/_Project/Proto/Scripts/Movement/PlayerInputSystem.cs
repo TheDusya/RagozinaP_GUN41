@@ -41,7 +41,6 @@ namespace EcsWebinar.Proto.Movement
             if (spawn)
             {
                 core.PlayerUnitPool.NewEntity();
-                Debug.Log("spaawwn");
             }
             foreach (var e in playerIt)
             {

@@ -19,10 +19,10 @@ namespace EcsWebinar.Proto.Assets._Project.Proto.Scripts.Selection
             {
                 ref var unit = ref core.ViewPool.Get(e);
                 var unitView = unit.Value;
-                if (!unitView.gameObject.TryGetComponent<SelectionView>(out var selectionView))
+                if (!unitView.gameObject.TryGetComponent<SelectableUnitView>(out var selectionView))
                     Debug.LogError("No selectionView components found!");
                 selectionView.SelectOn();
-                unit.SelectionView = selectionView;
+                unit.Value = selectionView;
             }
         }
 
@@ -31,13 +31,13 @@ namespace EcsWebinar.Proto.Assets._Project.Proto.Scripts.Selection
             foreach (var e in selectedIt)
             {
                 var view = core.ViewPool.Get(e);
-                view.SelectionView.SelectOn();
+                view.Value.SelectOn();
             }
 
             foreach (var e in unselectedIt)
             {
                 var view = core.ViewPool.Get(e);
-                view.SelectionView.SelectOff();
+                view.Value.SelectOff();
             }
         }
     }
