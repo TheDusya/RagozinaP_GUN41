@@ -45,8 +45,8 @@ namespace EcsWebinar.Proto.Presentation
                 if (selection.SelectedPool.Has(e))
                     selectedCount++;
             }
-            statusView.Show(moving, left/movingCount, movingCount, selectedCount, stepsCount, unitViewPool.LeftCount);
-            speedView.ShowSpeed(totalSpeed == 0 ? 0 : totalSpeed/movingCount);
+            statusView.Show(moving, movingCount == 0 ? left : left/movingCount, movingCount, selectedCount, stepsCount, unitViewPool.LeftCount);
+            speedView.ShowSpeed(movingCount == 0 ? 0 : totalSpeed/movingCount);
         }
 
         private float RemainingDistance(ProtoEntity e)
